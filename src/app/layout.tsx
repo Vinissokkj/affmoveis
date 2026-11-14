@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { HomeMotion } from "@/components/home/HomeMotion";
+import { JsonLd } from "@/components/JsonLd";
+import { openGraphBase, organizationJsonLd, siteUrl } from "@/lib/seo";
+import "./globals.css";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const descricao =
+  "Indústria de mobiliário escolar e institucional em Rio de Janeiro, fabricante desde 1996. Conjuntos escolares, móveis de aço e madeira para escolas, secretarias de educação e órgãos públicos.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "AFFMOVEIS — Mobiliário escolar e institucional",
+    template: "%s | AFFMOVEIS",
+  },
+  description: descricao,
+  openGraph: {
+    ...openGraphBase,
+    title: "AFFMOVEIS — Mobiliário escolar e institucional",
+    description: descricao,
+  },
+  formatDetection: { telephone: false },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="pt-BR"
+      className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">
+        <JsonLd data={organizationJsonLd()} />
+        <HomeMotion />
+        <Header />
+        <main id="conteudo" data-home-root="" className="relative flex-1 overflow-x-clip">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

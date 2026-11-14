@@ -1,0 +1,319 @@
+import type { Metadata } from "next";
+import { cacheLife } from "next/cache";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Suspense } from "react";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { FinalCta } from "@/components/FinalCta";
+import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
+import { SplitText } from "@/components/home/SplitText";
+import { JsonLd } from "@/components/JsonLd";
+import { ProductCard } from "@/components/ProductCard";
+import { ProductGallery } from "@/components/product/ProductGallery";
+import { ProductOptions } from "@/components/product/ProductOptions";
+import { ProductTabs } from "@/components/product/ProductTabs";
+import { Container } from "@/components/ui/Container";
+import { Tag } from "@/components/ui/Tag";
+import {
+  coresEstrutura,
+  coresTampo,
+  getLinha,
+  getProduto,
+  produtos,
+  type Medida,
+  type Produto,
+} from "@/content/products";
+import { empresa } from "@/content/site";
+import { cn } from "@/lib/cn";
+import { openGraphBase, semPlaceholders, siteUrl } from "@/lib/seo";
+
+/** Produto — Página de detalhe em tema 100% claro (Branco & Azul) com grade arquitetônica. */
+
+export function generateStaticParams() {
+  return produtos.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/produtos/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const produto = getProduto(slug);
+  if (!produto) return {};
+  const description = semPlaceholders(
+    `${produto.nome}: ${produto.resumo}. Fabricação própria em Rio de Janeiro. Solicite orçamento à AFFMOVEIS.`,
+  );
+  return {
+    title: `${produto.nome} (COD. ${produto.codigo})`,
+    description,
+    alternates: { canonical: `/produtos/${produto.slug}` },
+    openGraph: {
+      ...openGraphBase,
+      title: produto.nome,
+      description,
+      url: `/produtos/${produto.slug}`,
+      ...(produto.imagem ? { images: [{ url: produto.imagem.src, alt: produto.imagem.alt }] } : {}),
+    },
+  };
+}
+
+function TabelaMedidas({ linhas }: { linhas: Medida[] }) {
+  return (
+    <dl className="flex flex-1 flex-col gap-2xs">
+      {linhas.map((m) => (
+        <div key={m.rotulo} className="flex items-start justify-between gap-md border-b border-default px-xs py-sm type-body">
+          <dt className="text-secondary">{m.rotulo}</dt>
+          <dd className="text-right type-body-strong text-primary">{m.valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function TextoPendente({ children }: { children: string }) {
+  return <p className="max-w-[720px] type-body text-secondary">{children}</p>;
+}
+
+function abas(p: Produto) {
+  return [
+    {
+      id: "medidas",
+      label: "Medidas técnicas",
+      content: (
+        <div className="flex flex-col gap-lg">
+          <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
+            <TabelaMedidas linhas={p.medidas[0]} />
+            <TabelaMedidas linhas={p.medidas[1]} />
+          </div>
+          <p className="type-caption text-secondary">{p.medidasNota}</p>
+        </div>
+      ),
+    },
+    { id: "materiais", label: "Materiais e acabamento", content: <TextoPendente>{p.materiaisAcabamento}</TextoPendente> },
+    { id: "normas", label: "Normas e conformidade", content: <TextoPendente>{p.normas}</TextoPendente> },
+    { id: "garantia", label: "Garantia", content: <TextoPendente>{p.garantia}</TextoPendente> },
+    {
+      id: "downloads",
+      label: "Downloads",
+      content: (
+        <ul className="flex flex-col gap-xs type-body">
+          {p.downloads.map((d) => (
+            <li key={d.rotulo}>
+              {d.href ? (
+                <a href={d.href} className="type-body-strong text-link underline-offset-2 hover:underline" download>
+                  {d.rotulo}
+                </a>
+              ) : (
+                <span className="text-secondary">{d.rotulo}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+  ];
+}
+
+function ProdutoSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Carregando produto">
+      <div className="border-b border-dashed border-cream bg-page">
+        <Container className="py-md lg:border-x lg:border-dashed lg:border-cream">
+          <div className="h-5 w-64 animate-pulse rounded-sm bg-subtle" />
+        </Container>
+      </div>
+      <div className="border-b border-dashed border-cream bg-page">
+        <Container className="flex flex-col gap-xl py-xl lg:flex-row lg:items-start lg:gap-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+          <div className="aspect-[640/520] w-full animate-pulse rounded-lg border border-default bg-subtle/60 lg:w-[640px] lg:shrink-0" />
+          <div className="flex min-w-0 flex-1 flex-col gap-md">
+            <div className="h-4 w-32 animate-pulse rounded-sm bg-subtle" />
+            <div className="h-10 w-3/4 animate-pulse rounded-sm bg-subtle" />
+            <div className="h-20 w-full animate-pulse rounded-sm bg-subtle" />
+            <div className="h-72 w-full animate-pulse rounded-lg border border-default bg-subtle/60" />
+          </div>
+        </Container>
+      </div>
+      <div className="border-b border-dashed border-cream bg-page">
+        <Container className="py-xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+          <div className="h-56 animate-pulse rounded-lg border border-default bg-subtle/60" />
+        </Container>
+      </div>
+    </div>
+  );
+}
+
+async function ProdutoConteudo({ slug }: { slug: string }) {
+  "use cache";
+  cacheLife("max");
+
+  const produto = getProduto(slug);
+  if (!produto) return null;
+
+  const linha = getLinha(produto.linha);
+  const relacionados = produto.relacionados
+    .map((s) => getProduto(s))
+    .filter((r): r is Produto => Boolean(r));
+  const estruturas = coresEstrutura.filter((c) => produto.coresEstrutura.includes(c.slug));
+  const tampos = coresTampo.filter((c) => produto.coresTampo.includes(c.slug));
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: produto.nome,
+    sku: produto.codigo,
+    description: semPlaceholders(`${produto.resumo}. ${produto.descricao}`),
+    category: linha?.nome,
+    url: `${siteUrl}/produtos/${produto.slug}`,
+    brand: { "@type": "Brand", name: "AFFMOVEIS" },
+    manufacturer: { "@type": "Organization", name: "AFFMOVEIS", url: siteUrl },
+    ...(produto.imagem ? { image: `${siteUrl}${produto.imagem.src}` } : {}),
+  };
+
+  return (
+    <>
+      <JsonLd data={productJsonLd} />
+      <div className="border-b border-dashed border-cream bg-page">
+        <Container className="py-md lg:border-x lg:border-dashed lg:border-cream">
+          <Breadcrumb
+            items={[
+              { label: "Início", href: "/" },
+              { label: "Produtos", href: "/produtos" },
+              ...(linha ? [{ label: linha.nome, href: `/produtos?categoria=${linha.slug}` }] : []),
+              { label: produto.nome },
+            ]}
+          />
+        </Container>
+      </div>
+
+      {/* Galeria + informações */}
+      <section className="border-b border-dashed border-cream bg-page">
+        <Container className="flex flex-col gap-xl py-xl lg:flex-row lg:items-start lg:gap-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+          <ProductGallery nome={produto.nome} imagem={produto.imagem} vistas={produto.galeria} />
+
+          <div className="flex min-w-0 flex-1 flex-col gap-md">
+            <Eyebrow>{`COD. ${produto.codigo}`}</Eyebrow>
+            <h1 className="font-sans text-3xl leading-[1.1] font-semibold tracking-[-0.02em] text-primary md:text-4xl">
+              <span className="sr-only">{produto.nome}</span>
+              <SplitText texto={produto.nome} />
+            </h1>
+            <p className="type-body-lg text-secondary">{produto.descricao}</p>
+            {produto.tags.length > 0 && (
+              <ul className="flex flex-wrap gap-xs" aria-label="Características">
+                {produto.tags.map((t) => (
+                  <li key={t}>
+                    <Tag>{t}</Tag>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ProductOptions
+              produto={{ slug: produto.slug, codigo: produto.codigo, nome: produto.nome }}
+              estruturas={estruturas}
+              tampos={tampos}
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* Detalhes em abas */}
+      <section aria-label="Detalhes técnicos" className="border-b border-dashed border-cream bg-page">
+        <Container className="py-xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+          <div
+            data-reveal="up"
+            className="rounded-lg border border-default bg-page p-lg shadow-card-hover md:p-xl"
+          >
+            <ProductTabs tabs={abas(produto)} />
+          </div>
+        </Container>
+      </section>
+
+      {/* Relacionados */}
+      {relacionados.length > 0 && (
+        <section aria-labelledby="relacionados-titulo" className="border-b border-dashed border-cream bg-page">
+          <Container className="flex flex-col gap-lg py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+            <div className="flex flex-col gap-xs">
+              <Eyebrow>Complete o ambiente</Eyebrow>
+              <h2
+                id="relacionados-titulo"
+                className="font-sans text-2xl font-semibold text-primary md:text-3xl"
+              >
+                Itens que costumam ser pedidos juntos
+              </h2>
+            </div>
+            <ul className="grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
+              {relacionados.map((r, i) => (
+                <li key={r.slug} className="flex">
+                  <ProductCard produto={r} index={i} className="w-full" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
+      )}
+    </>
+  );
+}
+
+async function ProdutoDetalhes({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!getProduto(slug)) notFound();
+  return <ProdutoConteudo slug={slug} />;
+}
+
+export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
+  return (
+    <div className="bg-page text-primary">
+      <Suspense fallback={<ProdutoSkeleton />}>
+        <ProdutoDetalhes params={params} />
+      </Suspense>
+
+      {/* Padrão Fabril AFFMOVEIS (estático e compartilhado no App Shell) */}
+      <section aria-labelledby="padrao-fabril-titulo" className="border-b border-dashed border-cream bg-subtle/50">
+        <Container className="flex flex-col gap-xl py-2xl lg:flex-row lg:items-center lg:justify-between lg:border-x lg:border-dashed lg:border-cream">
+          <div className="flex max-w-[540px] flex-col gap-sm" data-reveal="up">
+            <Eyebrow>Padrão Fabril AFFMOVEIS</Eyebrow>
+            <h2
+              id="padrao-fabril-titulo"
+              className="font-sans text-2xl font-semibold text-primary md:text-3xl"
+            >
+              Fabricação própria da chapa ao acabamento
+            </h2>
+            <p className="type-body text-secondary">
+              Estrutura tubular produzida em fábrica com preparação química e revestimento epóxi-pó para uso contínuo em
+              ambientes escolares e institucionais.
+            </p>
+            <Link
+              href="/qualidade"
+              className={cn(
+                "hm-btn mt-xs inline-flex min-h-11 items-center gap-xs self-start rounded-md border border-brand bg-page px-lg py-sm text-primary",
+                CAPS,
+              )}
+            >
+              <span>Ver padrão de qualidade</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <dl className="grid flex-1 gap-md sm:grid-cols-3">
+            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+              <dt className={cn("text-link", CAPS)}>Aço estrutural</dt>
+              <dd className="mt-xs font-sans text-xl font-semibold text-primary">SAE/ABNT 1006</dd>
+              <dd className="mt-2xs type-body-sm text-secondary">Parede de 1,6 mm</dd>
+            </div>
+            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+              <dt className={cn("text-link", CAPS)}>Ensaios de pintura</dt>
+              <dd className="mt-xs font-sans text-xl font-semibold text-primary">NBR 8094 / 8095</dd>
+              <dd className="mt-2xs type-body-sm text-secondary">Névoa salina e câmara úmida</dd>
+            </div>
+            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+              <dt className={cn("text-link", CAPS)}>Parque fabril</dt>
+              <dd className="mt-xs font-sans text-xl font-semibold text-primary">
+                {empresa.cidade} · {empresa.uf}
+              </dd>
+              <dd className="mt-2xs type-body-sm text-secondary">Ativa desde {empresa.fundacao}</dd>
+            </div>
+          </dl>
+        </Container>
+      </section>
+
+      <FinalCta />
+    </div>
+  );
+}

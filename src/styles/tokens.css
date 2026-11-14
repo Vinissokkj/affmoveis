@@ -1,0 +1,230 @@
+/*
+ * Tokens de design da AFFMOVEIS — Sistema 100% Tema Claro (Branco & Azul da Logo).
+ *
+ * Camadas:
+ *   1. :root  → CSS variables primitivas e semânticas (foco em contraste AAA e limpeza arquitetônica).
+ *   2. @theme → expõe ao Tailwind APENAS os tokens semânticos, espaçamento, raios e sombra.
+ *      A paleta padrão do Tailwind é removida (--color-*: initial) para impedir cores fora dos tokens.
+ *
+ * Componentes devem usar somente as classes semânticas:
+ *   bg-page, bg-subtle, bg-cream, bg-info, bg-brand, bg-action, bg-action-hover, bg-accent
+ *   text-primary, text-secondary, text-brand, text-on-brand, text-on-action, text-on-action-hover, text-link, text-success, text-error
+ *   border-default, border-cream, border-brand, border-focus
+ */
+
+:root {
+  /* ---------- Cores primitivas (Branco & Azul AFFMOVEIS) ---------- */
+  --navy-950: #091e34;
+  --navy-900: #0b2a4a;
+  --navy-800: #0b2a4a;
+  --blue-600: #165b8c;
+  --blue-500: #1d70ab;
+  --blue-100: #eaf2f8;
+  --ice-100: #f4f7fb;
+  --ice-200: #d5e0ec;
+  --yellow-500: #f5c518;
+  --gray-900: #091e34;
+  --gray-600: #47586b;
+  --gray-300: #c2cfde;
+  --gray-100: #f8fafc;
+  --white: #ffffff;
+  --green-700: #157347;
+  --red-700: #b42318;
+
+  /* ---------- Cores semânticas (100% Tema Claro) ---------- */
+  --color-bg-page: var(--white);
+  --color-bg-subtle: var(--gray-100);
+  --color-bg-cream: var(--ice-100);
+  --color-bg-brand: var(--navy-800);
+  --color-bg-brand-deep: var(--navy-900);
+  --color-bg-brand-darker: var(--navy-950);
+  --color-bg-info: var(--blue-100);
+  --color-bg-action: var(--navy-800);
+  --color-bg-action-hover: var(--blue-600);
+  --color-bg-accent: var(--yellow-500);
+
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-600);
+  --color-text-on-brand: var(--white);
+  --color-text-on-action: var(--white);
+  --color-text-on-action-hover: var(--white);
+  --color-text-link: var(--blue-600);
+  --color-text-success: var(--green-700);
+  --color-text-error: var(--red-700);
+
+  --color-border-default: var(--gray-300);
+  --color-border-input: #7e92a8;
+  --color-border-cream: var(--ice-200);
+  --color-border-brand: var(--navy-800);
+  --color-border-focus: var(--blue-600);
+}
+
+@theme {
+  /* Remove a paleta, raios e sombras padrão do Tailwind: só tokens do projeto. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* ---------- Cores semânticas por utilitário ---------- */
+  --background-color-page: var(--color-bg-page);
+  --background-color-subtle: var(--color-bg-subtle);
+  --background-color-cream: var(--color-bg-cream);
+  --background-color-brand: var(--color-bg-brand);
+  --background-color-brand-deep: var(--color-bg-brand-deep);
+  --background-color-brand-darker: var(--color-bg-brand-darker);
+  --background-color-info: var(--color-bg-info);
+  --background-color-action: var(--color-bg-action);
+  --background-color-action-hover: var(--color-bg-action-hover);
+  --background-color-accent: var(--color-bg-accent);
+  --background-color-error: var(--color-text-error);
+  --background-color-link: var(--color-text-link);
+
+  --text-color-primary: var(--color-text-primary);
+  --text-color-secondary: var(--color-text-secondary);
+  --text-color-brand: var(--color-bg-brand);
+  --text-color-on-brand: var(--color-text-on-brand);
+  --text-color-on-action: var(--color-text-on-action);
+  --text-color-on-action-hover: var(--color-text-on-action-hover);
+  --text-color-link: var(--color-text-link);
+  --text-color-success: var(--color-text-success);
+  --text-color-error: var(--color-text-error);
+
+  --border-color-default: var(--color-border-default);
+  --border-color-input: var(--color-border-input);
+  --border-color-cream: var(--color-border-cream);
+  --border-color-brand: var(--color-border-brand);
+  --border-color-on-brand: var(--color-text-on-brand);
+  --border-color-focus: var(--color-border-focus);
+  --border-color-error: var(--color-text-error);
+
+  /* ---------- Espaçamento (px) ---------- */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 96px;
+
+  /* ---------- Raios (px) ---------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-full: 999px;
+
+  /* ---------- Sombra ---------- */
+  --shadow-xs: 0 1px 2px 0 rgb(11 42 74 / 0.05);
+  --shadow-card-hover: 0 10px 28px -8px rgb(11 42 74 / 0.08);
+
+  /* ---------- Layout ---------- */
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+  --container-site: 1312px;
+}
+
+/* Fontes: as variáveis --font-inter e --font-cormorant são criadas pelo next/font no <html>. */
+@theme inline {
+  --font-display: var(--font-inter), "Arial", sans-serif;
+  --font-sans: var(--font-inter), "Arial", sans-serif;
+  --font-editorial: var(--font-cormorant), Georgia, serif;
+}
+
+/* ---------- Tipografia ---------- */
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 3.5rem;
+  font-weight: 800;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  font-weight: 700;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 700;
+}
+@utility type-h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 400;
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.625rem;
+  font-weight: 400;
+}
+@utility type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  font-weight: 400;
+}
+@utility type-body-strong {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+@utility type-label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility type-button {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+@utility type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+}
+@utility type-editorial-hero {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@utility type-editorial-h2 {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+@utility type-editorial-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
