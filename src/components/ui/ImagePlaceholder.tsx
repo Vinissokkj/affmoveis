@@ -41,7 +41,7 @@ export function ImagePlaceholder({
         {fit === "contain" && !compact && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto h-3 w-1/2 rounded-full bg-brand/15 blur-md"
+            className="pointer-events-none absolute inset-x-0 bottom-3 mx-auto h-4 w-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(11_42_74/0.18),transparent)]"
           />
         )}
         <Image

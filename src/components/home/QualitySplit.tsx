@@ -236,7 +236,7 @@ export function QualitySplit({
                   <div className="product-stage relative flex h-56 items-center justify-center rounded-md sm:h-60">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3 h-4 w-36 rounded-full bg-brand/12 blur-md"
+                      className="pointer-events-none absolute bottom-3 h-5 w-36 rounded-full bg-[radial-gradient(closest-side,rgb(11_42_74/0.16),transparent)]"
                     />
                     <div key={produto.slug} className="hm-swap relative size-full mix-blend-multiply">
                       <Image

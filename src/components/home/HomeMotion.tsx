@@ -4,17 +4,16 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Motor global de animação da AFFMOVEIS (sem bibliotecas externas).
+ * Motor global de animação da AFFMOVEIS (sem bibliotecas externas), otimizado para performance:
  *
  * O que ele faz, sempre dentro de [data-home-root]:
- *   1. Header elevado ao rolar (.site-header[data-scrolled]) e transparente somente se houver [data-hero="dark"].
+ *   1. Header elevado ao rolar (.site-header[data-scrolled]).
  *   2. Revelação na rolagem: [data-reveal] recebe data-in ao entrar na tela (inclusive nós dinâmicos via MutationObserver).
- *   3. Parallax: [data-parallax="0.1"] desloca o elemento conforme a posição na tela
- *      (data-parallax-axis="x" para o eixo horizontal).
- *   4. Progresso: --hero-p no hero (0 → 1) e --scroll-p na página (0 → 1).
- *   5. Rolagem suave com inércia (roda do mouse) e rolagem animada dos links de âncora.
+ *   3. Parallax leve sem layout thrashing: [data-parallax="0.1"] usa posições cacheadas fora do loop de scroll.
+ *   4. Progresso: --hero-p no hero (0 → 1) e --scroll-p apenas no indicador .hm-rail-fill (0 → 1).
+ *   5. Rolagem 100% nativa (compositor thread, sem interceptar wheel) e âncoras suaves com gestão de foco.
  *
- * Com "reduzir movimento" ativado no sistema, só o item 1 roda.
+ * Com "reduzir movimento" ativado no sistema, só o item 1 e o foco de âncoras rodam.
  * Os estilos correspondentes estão em src/styles/home-motion.css.
  */
 
@@ -22,6 +21,8 @@ type ItemParallax = {
   el: HTMLElement;
   velocidade: number;
   eixoX: boolean;
+  topoDoc: number;
+  altura: number;
   atual: number;
   visivel: boolean;
 };
@@ -38,6 +39,7 @@ export function HomeMotion() {
 
     const header = document.querySelector<HTMLElement>(".site-header");
     const hero = raiz.querySelector<HTMLElement>("[data-hero]");
+    const railFill = raiz.querySelector<HTMLElement>(".hm-rail-fill");
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let headerH = header?.offsetHeight ?? 0;
@@ -46,12 +48,25 @@ export function HomeMotion() {
     let maxScroll = Math.max(0, html.scrollHeight - viewportH);
     let scrolledAtual: boolean | null = null;
 
+    const itens: ItemParallax[] = [];
+    const porElemento = new Map<Element, ItemParallax>();
+
+    const medirItemParallax = (item: ItemParallax, scrollY: number) => {
+      const r = item.el.getBoundingClientRect();
+      item.topoDoc = r.top + scrollY - (item.eixoX ? 0 : item.atual);
+      item.altura = r.height;
+    };
+
     const medirLayout = () => {
+      const y = window.scrollY;
       headerH = header?.offsetHeight ?? 0;
       heroH = hero?.offsetHeight ?? 0;
       viewportH = window.innerHeight;
       maxScroll = Math.max(0, html.scrollHeight - viewportH);
       if (header) html.style.setProperty("--header-h", `${headerH}px`);
+      for (const item of itens) {
+        medirItemParallax(item, y);
+      }
     };
     medirLayout();
 
@@ -127,8 +142,10 @@ export function HomeMotion() {
     html.dataset.homeMotion = "on";
 
     // ---------- 3. Parallax ----------
-    const itens: ItemParallax[] = [];
-    const porElemento = new Map<Element, ItemParallax>();
+    let quadro = 0;
+    function pedirQuadro() {
+      if (!quadro) quadro = window.requestAnimationFrame(desenhar);
+    }
 
     const observadorParallax = new IntersectionObserver(
       (entradas) => {
@@ -138,7 +155,7 @@ export function HomeMotion() {
         }
         pedirQuadro();
       },
-      { rootMargin: "35% 0px 35% 0px" },
+      { rootMargin: "25% 0px 25% 0px" },
     );
 
     const registrarParallax = (el: HTMLElement) => {
@@ -147,9 +164,12 @@ export function HomeMotion() {
         el,
         velocidade: Number.parseFloat(el.dataset.parallax ?? "0") || 0,
         eixoX: el.dataset.parallaxAxis === "x",
+        topoDoc: 0,
+        altura: 0,
         atual: 0,
         visivel: false,
       };
+      medirItemParallax(item, window.scrollY);
       itens.push(item);
       porElemento.set(el, item);
       observadorParallax.observe(el);
@@ -178,7 +198,7 @@ export function HomeMotion() {
     });
     observadorMutacao.observe(raiz, { childList: true, subtree: true });
 
-    // Mantém métricas de altura em cache sem forçar layout dentro do loop de animação.
+    // Mantém métricas de altura em cache sem forçar layout dentro do loop de scroll.
     const observadorResize =
       typeof ResizeObserver !== "undefined"
         ? new ResizeObserver(() => {
@@ -195,135 +215,57 @@ export function HomeMotion() {
     // Em telas pequenas o parallax fica desligado (colunas empilhadas, pouco espaço).
     const telaLarga = window.matchMedia("(min-width: 768px)");
 
-    // ---------- 5. Rolagem suave ----------
-    const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let alvo = window.scrollY;
-    let posicao = window.scrollY;
-    let rolando = false;
-    let fator = 0.1;
     let ultimoHeroP = "";
     let ultimoScrollP = "";
-    html.style.scrollBehavior = "auto";
 
-    let quadro = 0;
-    function pedirQuadro() {
-      if (!quadro) quadro = window.requestAnimationFrame(desenhar);
-    }
-
-    let ultimoQuadro = 0;
-    const suavizar = (taxa: number, dt: number) => 1 - Math.pow(1 - taxa, dt / 16.67);
-
-    function desenhar(agora: number) {
+    function desenhar() {
       quadro = 0;
-      let emMovimento = false;
-      const dt = ultimoQuadro ? limitar(agora - ultimoQuadro, 1, 64) : 16.67;
-      ultimoQuadro = agora;
-
-      // 1) Leitura em lote (antes de escrever transforms)
-      const ativo = telaLarga.matches;
-      const leiturasParallax: { item: ItemParallax; distancia: number }[] = [];
-      for (const item of itens) {
-        if (!item.visivel && item.atual === 0) continue;
-        const r = item.el.getBoundingClientRect();
-        const topoNatural = item.eixoX ? r.top : r.top - item.atual;
-        const distancia = topoNatural + r.height / 2 - viewportH / 2;
-        leiturasParallax.push({ item, distancia });
-      }
-
-      // 2) Escritas de rolagem e variáveis CSS
-      if (rolando) {
-        posicao += (alvo - posicao) * suavizar(fator, dt);
-        if (Math.abs(alvo - posicao) < 0.5) {
-          posicao = alvo;
-          rolando = false;
-        } else {
-          emMovimento = true;
-        }
-        window.scrollTo(0, posicao);
-      }
-
-      const y = rolando ? posicao : window.scrollY;
+      const y = window.scrollY;
       atualizarHeader(y);
 
-      if (hero) {
-        const p = limitar(y / Math.max(1, heroH), 0, 1).toFixed(4);
+      if (hero && (y <= heroH * 1.2 || ultimoHeroP !== "1.000")) {
+        const p = limitar(y / Math.max(1, heroH), 0, 1).toFixed(3);
         if (p !== ultimoHeroP) {
           ultimoHeroP = p;
           hero.style.setProperty("--hero-p", p);
         }
       }
 
-      const scrollP = (maxScroll > 0 ? limitar(y / maxScroll, 0, 1) : 0).toFixed(4);
-      if (scrollP !== ultimoScrollP) {
-        ultimoScrollP = scrollP;
-        raiz!.style.setProperty("--scroll-p", scrollP);
+      if (railFill) {
+        const scrollP = (maxScroll > 0 ? limitar(y / maxScroll, 0, 1) : 0).toFixed(3);
+        if (scrollP !== ultimoScrollP) {
+          ultimoScrollP = scrollP;
+          railFill.style.setProperty("--scroll-p", scrollP);
+        }
       }
 
-      for (const { item, distancia } of leiturasParallax) {
-        const destino = ativo && item.visivel ? distancia * item.velocidade : 0;
-        item.atual += (destino - item.atual) * suavizar(0.14, dt);
-        if (Math.abs(destino - item.atual) < 0.1) item.atual = destino;
-        else emMovimento = true;
+      const ativo = telaLarga.matches;
+      for (const item of itens) {
+        if (!item.visivel && item.atual === 0) continue;
+        const topoTela = item.topoDoc - y;
+        const distancia = topoTela + item.altura / 2 - viewportH / 2;
+        const destino = ativo && item.visivel ? Math.round(distancia * item.velocidade * 10) / 10 : 0;
+        if (destino === item.atual) continue;
+        item.atual = destino;
         item.el.style.transform =
-          item.atual === 0 && !item.visivel
+          destino === 0
             ? ""
             : item.eixoX
-              ? `translate3d(${item.atual.toFixed(2)}px, 0, 0)`
-              : `translate3d(0, ${item.atual.toFixed(2)}px, 0)`;
+              ? `translate3d(${destino}px, 0, 0)`
+              : `translate3d(0, ${destino}px, 0)`;
       }
-
-      if (emMovimento) pedirQuadro();
-      else ultimoQuadro = 0;
     }
 
     const aoRolar = () => {
-      if (!rolando) {
-        alvo = window.scrollY;
-        posicao = window.scrollY;
-      }
       pedirQuadro();
     };
 
-    const temAncestralRolavel = (alvoEl: EventTarget | null, deltaY: number): boolean => {
-      let el =
-        alvoEl instanceof Element ? alvoEl : alvoEl instanceof Node ? alvoEl.parentElement : null;
-      while (el && el !== raiz && el !== document.body) {
-        const estilo = window.getComputedStyle(el);
-        const overflowY = estilo.overflowY;
-        if ((overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight + 1) {
-          const podeSubir = deltaY < 0 && el.scrollTop > 0;
-          const podeDescer = deltaY > 0 && el.scrollTop + el.clientHeight < el.scrollHeight - 1;
-          if (podeSubir || podeDescer) return true;
-        }
-        el = el.parentElement;
-      }
-      return false;
-    };
-
-    const aoGirarRoda = (e: WheelEvent) => {
-      if (e.ctrlKey || e.metaKey || e.defaultPrevented) return;
-      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      let delta = e.deltaY;
-      if (e.deltaMode === 1) delta *= 36;
-      else if (e.deltaMode === 2) delta *= viewportH;
-      if (temAncestralRolavel(e.target, delta)) return;
-      e.preventDefault();
-      if (!rolando) {
-        alvo = window.scrollY;
-        posicao = window.scrollY;
-      }
-      alvo = limitar(alvo + delta, 0, maxScroll);
-      fator = 0.1;
-      rolando = true;
+    const aoRedimensionar = () => {
+      medirLayout();
       pedirQuadro();
     };
 
-    /** Teclado, toque ou barra de rolagem: devolve o controle ao navegador. */
-    const interromper = () => {
-      rolando = false;
-    };
-
-    /** Links de âncora (#secao) rolam com a mesma suavidade e levam o foco ao destino. */
+    /** Links de âncora (#secao) rolam com suavidade nativa e levam o foco ao destino. */
     const aoClicar = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
@@ -335,41 +277,29 @@ export function HomeMotion() {
         return;
       }
       const destino = id ? document.getElementById(id) : null;
-      if (!destino || !raiz!.contains(destino)) return;
+      if (!destino || !raiz.contains(destino)) return;
       e.preventDefault();
-      const topo = destino.getBoundingClientRect().top + window.scrollY - headerH;
-      alvo = limitar(topo, 0, maxScroll);
-      posicao = window.scrollY;
-      fator = 0.075;
-      rolando = true;
-      pedirQuadro();
+      const topo = limitar(
+        destino.getBoundingClientRect().top + window.scrollY - headerH,
+        0,
+        maxScroll,
+      );
+      window.scrollTo({ top: topo, behavior: "smooth" });
       window.history.replaceState(null, "", `#${id}`);
       if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
       destino.focus({ preventScroll: true });
     };
 
     window.addEventListener("scroll", aoRolar, { passive: true });
-    const aoRedimensionar = () => {
-      medirLayout();
-      pedirQuadro();
-    };
     window.addEventListener("resize", aoRedimensionar, { passive: true });
-    window.addEventListener("keydown", interromper);
-    window.addEventListener("pointerdown", interromper);
-    window.addEventListener("touchstart", interromper, { passive: true });
     document.addEventListener("click", aoClicar);
-    if (ponteiroFino) window.addEventListener("wheel", aoGirarRoda, { passive: false });
     atualizarHeader();
     pedirQuadro();
 
     return () => {
       window.removeEventListener("scroll", aoRolar);
       window.removeEventListener("resize", aoRedimensionar);
-      window.removeEventListener("keydown", interromper);
-      window.removeEventListener("pointerdown", interromper);
-      window.removeEventListener("touchstart", interromper);
       document.removeEventListener("click", aoClicar);
-      window.removeEventListener("wheel", aoGirarRoda);
       if (quadro) window.cancelAnimationFrame(quadro);
       observadorReveal.disconnect();
       observadorParallax.disconnect();
@@ -379,10 +309,9 @@ export function HomeMotion() {
         item.el.style.transform = "";
       }
       hero?.style.removeProperty("--hero-p");
-      raiz.style.removeProperty("--scroll-p");
+      railFill?.style.removeProperty("--scroll-p");
       header?.removeAttribute("data-overlay");
       header?.removeAttribute("data-scrolled");
-      html.style.scrollBehavior = "";
       html.style.removeProperty("--header-h");
       delete html.dataset.homeMotion;
     };

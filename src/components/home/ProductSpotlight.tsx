@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CAPS, LINK_TRACO, Traco, type VitrineItem } from "@/components/home/EditorialTitle";
 import { SplitText } from "@/components/home/SplitText";
 import { Container } from "@/components/ui/Container";
@@ -23,11 +23,27 @@ export function ProductSpotlight({
   items: VitrineItem[];
   textos: typeof homeEditorial.apresentacao;
 }) {
+  const secaoRef = useRef<HTMLElement>(null);
   const [ativo, setAtivo] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [emUso, setEmUso] = useState(false);
+  const [visivel, setVisivel] = useState(false);
   const atual = items[ativo] ?? items[0];
-  const parado = pausado || emUso;
+  const parado = pausado || emUso || !visivel;
+
+  useEffect(() => {
+    const el = secaoRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const raf = window.requestAnimationFrame(() => setVisivel(true));
+      return () => window.cancelAnimationFrame(raf);
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisivel(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (parado || items.length < 2) return;
@@ -41,6 +57,7 @@ export function ProductSpotlight({
 
   return (
     <section
+      ref={secaoRef}
       id="apresentacao"
       data-tone="light"
       aria-label="Produtos em destaque"
@@ -78,7 +95,7 @@ export function ProductSpotlight({
               </p>
 
               <div data-reveal="scale" className="relative z-10 w-full max-w-[440px] mix-blend-multiply">
-                <div className="hm-float">
+                <div className={cn("hm-float", !visivel && "[animation-play-state:paused]")}>
                   <div key={atual.slug} className="hm-swap relative aspect-[4/3] w-full">
                     <Image
                       src={atual.src}
@@ -91,7 +108,7 @@ export function ProductSpotlight({
                 </div>
                 <div
                   aria-hidden="true"
-                  className="mx-auto -mt-sm h-3 w-3/5 rounded-full bg-brand/12 blur-md"
+                  className="mx-auto -mt-sm h-4 w-3/5 rounded-full bg-[radial-gradient(closest-side,rgb(11_42_74/0.16),transparent)]"
                 />
               </div>
             </div>
@@ -207,11 +224,10 @@ export function ProductSpotlight({
               <div className="lg:relative lg:h-[400px] lg:w-[6rem] lg:shrink-0">
                 <h2
                   data-reveal="split"
-                  style={{ "--stagger": "40ms" } as React.CSSProperties}
                   className="font-editorial text-[3rem] leading-none font-normal tracking-[0.06em] whitespace-nowrap text-brand sm:text-[4rem] lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:-rotate-90 lg:text-[5rem]"
                 >
                   <span className="sr-only">{painel.titulo}</span>
-                  <SplitText texto={painel.titulo} por="letra" />
+                  <SplitText texto={painel.titulo} />
                 </h2>
               </div>
 

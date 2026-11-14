@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CAPS } from "@/components/home/EditorialTitle";
-import { LazyVideo } from "@/components/ui/LazyVideo";
 import { cn } from "@/lib/cn";
 
 export type CapacidadeFabril = {
@@ -72,7 +71,7 @@ const CAPACIDADES: CapacidadeFabril[] = [
     id: "atas",
     campoFicha: "Setor público",
     valorFicha: "Licitações e atas de registro de preços",
-    detalheFicha: "Fornecimento para secretarias de educação, prefeituras e órgãos públicos desde 1996.",
+    detalheFicha: "Fornecimento para secretarias de educação, prefeituras e órgãos públicos desde 1986.",
     titulo: "Atendimento a Licitações e Atas",
     descricao:
       "Documentação cadastral, fichas técnicas e histórico de fornecimento para compras públicas e adesão a atas.",
@@ -151,7 +150,7 @@ const ABAS_PERFIL: PerfilAba[] = [
       "“Do corte da chapa e da dobra do tubo até a pintura epóxi-pó e a marcenaria: controlar cada etapa dentro da fábrica garante que o móvel entregue suporte anos de uso escolar.”",
     subtitulo: "Indústria metalúrgica e de marcenaria no Rio de Janeiro",
     metricas: [
-      { valor: "1996", legenda: "ano de fundação em Rio de Janeiro" },
+      { valor: "1986", legenda: "ano de fundação em Rio de Janeiro" },
       { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
       { valor: "6 etapas", legenda: "integradas na mesma planta industrial" },
     ],
@@ -507,66 +506,66 @@ export function PainelCredenciais() {
 }
 
 /**
- * Seletor de vídeo em alta definição do Hero da página Sobre, permitindo alternar entre
- * Sala de Aula, Metalurgia (Corte e Dobra) e Marcenaria Industrial.
+ * Seletor de imagem em alta definição do Hero da página Sobre, permitindo alternar entre
+ * Metalurgia (Corte e Dobra), Marcenaria Industrial e Ambiente Escolar.
  */
-const VIDEOS_SOBRE = [
+const GALERIA_SOBRE = [
   {
     id: "metalurgia",
     rotulo: "01 · Metalurgia & Dobra",
-    src: "/videos/metalurgia-fabril.mp4",
-    poster: "/images/home/detail-macro.webp",
+    src: "/images/home/metalurgia-fabril.webp",
+    alt: "Conformação e dobra de precisão em chapas e estruturas metálicas na fábrica da AFFMOVEIS",
     legenda: "Conformação e dobra de precisão em chapas e estruturas metálicas.",
   },
   {
     id: "marcenaria",
     rotulo: "02 · Marcenaria Própria",
-    src: "/videos/marcenaria-industrial.mp4",
-    poster: "/images/home/welcome-ambiente.webp",
+    src: "/images/home/marcenaria-industrial.webp",
+    alt: "Usinagem e acabamento de tampos e componentes em madeira na marcenaria própria",
     legenda: "Usinagem e acabamento de tampos e componentes em madeira de reflorestamento.",
   },
   {
     id: "ambiente",
     rotulo: "03 · Ambiente Escolar",
-    src: "/videos/ambiente-escolar.mp4",
-    poster: "/images/home/hero-ambiente.webp",
+    src: "/images/home/hero-ambiente.webp",
+    alt: "Sala de aula equipada com conjuntos escolares padronizados da AFFMOVEIS",
     legenda: "Mobiliário padronizado pronto para salas de aula, bibliotecas e instituições.",
   },
 ];
 
-export function ShowcaseVideosFabril() {
+export function ShowcaseFabril() {
   const [ativo, setAtivo] = useState(0);
   const baseId = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const video = VIDEOS_SOBRE[ativo] ?? VIDEOS_SOBRE[0];
-  const painelId = `${baseId}-video-painel`;
+  const item = GALERIA_SOBRE[ativo] ?? GALERIA_SOBRE[0];
+  const painelId = `${baseId}-galeria-painel`;
 
-  const focarVideo = (idx: number) => {
-    const proximo = (idx + VIDEOS_SOBRE.length) % VIDEOS_SOBRE.length;
+  const focarItem = (idx: number) => {
+    const proximo = (idx + GALERIA_SOBRE.length) % GALERIA_SOBRE.length;
     setAtivo(proximo);
     tabRefs.current[proximo]?.focus();
   };
 
   const aoTeclar = (e: KeyboardEvent) => {
-    if (e.key === "ArrowRight") focarVideo(ativo + 1);
-    else if (e.key === "ArrowLeft") focarVideo(ativo - 1);
-    else if (e.key === "Home") focarVideo(0);
-    else if (e.key === "End") focarVideo(VIDEOS_SOBRE.length - 1);
+    if (e.key === "ArrowRight") focarItem(ativo + 1);
+    else if (e.key === "ArrowLeft") focarItem(ativo - 1);
+    else if (e.key === "Home") focarItem(0);
+    else if (e.key === "End") focarItem(GALERIA_SOBRE.length - 1);
     else return;
     e.preventDefault();
   };
 
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-default bg-page shadow-card-hover">
-      {/* Barra de seleção de câmera/etapa */}
+      {/* Barra de seleção de etapa/ambiente */}
       <div className="flex flex-wrap items-center justify-between gap-sm border-b border-default bg-subtle px-md py-xs">
         <div
           className="flex flex-wrap gap-xs"
           role="tablist"
-          aria-label="Vídeos do processo e ambientes"
+          aria-label="Imagens do processo e ambientes"
           onKeyDown={aoTeclar}
         >
-          {VIDEOS_SOBRE.map((v, i) => {
+          {GALERIA_SOBRE.map((v, i) => {
             const selecionado = i === ativo;
             return (
               <button
@@ -594,28 +593,30 @@ export function ShowcaseVideosFabril() {
           })}
         </div>
         <span className="hidden items-center gap-1.5 font-mono text-xs text-link sm:inline-flex">
-          <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-link" />
+          <span aria-hidden="true" className="size-2 rounded-full bg-link" />
           RIO DE JANEIRO
         </span>
       </div>
 
-      {/* Vídeo em loop */}
+      {/* Fotografia em destaque */}
       <div
         id={painelId}
         role="tabpanel"
-        aria-labelledby={`${baseId}-tab-${video.id}`}
+        aria-labelledby={`${baseId}-tab-${item.id}`}
         tabIndex={0}
         className="relative aspect-[21/9] min-h-[240px] w-full overflow-hidden bg-subtle"
       >
-        <LazyVideo
-          src={video.src}
-          poster={video.poster}
+        <Image
+          key={item.id}
+          src={item.src}
+          alt={item.alt}
+          fill
+          preload={ativo === 0}
           sizes="(max-width: 1060px) 100vw, 1060px"
-          eager
-          className="size-full"
+          className="hm-swap object-cover"
         />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-page/95 via-page/60 to-transparent px-md py-sm">
-          <p className="type-body-sm font-medium text-primary">{video.legenda}</p>
+          <p className="type-body-sm font-medium text-primary">{item.legenda}</p>
         </div>
       </div>
 
@@ -662,7 +663,7 @@ export function ShowcaseVideosFabril() {
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Desde 1996</p>
+            <p className="truncate text-xs font-semibold text-primary">Desde 1986</p>
             <p className="truncate text-xs text-secondary">Indústria própria</p>
           </div>
         </div>

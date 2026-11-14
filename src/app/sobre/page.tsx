@@ -10,10 +10,9 @@ import {
   InspetorFabril,
   PainelCredenciais,
   SeletorAmbientes,
-  ShowcaseVideosFabril,
+  ShowcaseFabril,
 } from "@/components/sobre/SobreInteractive";
 import { Container } from "@/components/ui/Container";
-import { LazyVideo } from "@/components/ui/LazyVideo";
 import { sobre } from "@/content/institucional";
 import { empresa, enderecoCompleto, exibir } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -33,8 +32,8 @@ const TRES_ETAPAS = [
     subtitulo: "Metalurgia & Aço SAE 1006",
     texto:
       "Corte, dobra e soldagem de tubos metalon SAE/ABNT 1006 (parede de 1,6 mm) e chapas estruturais executados internamente na planta fabril.",
-    video: "/videos/metalurgia-fabril.mp4",
-    poster: "/images/home/detail-macro.webp",
+    imagem: "/images/home/metalurgia-fabril.webp",
+    alt: "Conformação e dobra de chapas e tubos de aço SAE/ABNT 1006 na indústria AFFMOVEIS",
   },
   {
     numero: "02",
@@ -43,6 +42,7 @@ const TRES_ETAPAS = [
     texto:
       "Preparação química anticorrosiva seguida de pintura eletrostática epóxi-pó com cura térmica e ensaios de névoa salina e câmara úmida (NBR 8094 e 8095).",
     imagem: "/images/home/detail-macro.webp",
+    alt: "Detalhe do acabamento superficial e pintura eletrostática epóxi-pó do mobiliário",
   },
   {
     numero: "03",
@@ -50,19 +50,19 @@ const TRES_ETAPAS = [
     subtitulo: "Marcenaria & Montagem Final",
     texto:
       "Produção própria de tampos e assentos em madeira de reflorestamento com fórmica de alta pressão ou resina ABS/polipropileno.",
-    video: "/videos/marcenaria-industrial.mp4",
-    poster: "/images/home/welcome-ambiente.webp",
+    imagem: "/images/home/marcenaria-industrial.webp",
+    alt: "Usinagem e acabamento de tampos em madeira de reflorestamento na marcenaria própria",
   },
 ];
 
 /**
- * Página Sobre (/sobre) — Arquitetura interativa em grade tracejada inspirada no vídeo de referência (QED),
+ * Página Sobre (/sobre) — Arquitetura interativa em grade tracejada,
  * 100% em tema claro (branco e azul institucional da logo AFFMOVEIS).
  */
 export default function SobrePage() {
   return (
     <div className="bg-page text-primary">
-      {/* ==================== 01. HERO ARQUITETÔNICO COM VÍDEO INTERATIVO ==================== */}
+      {/* ==================== 01. HERO ARQUITETÔNICO COM VITRINE INTERATIVA ==================== */}
       <section
         data-tone="light"
         aria-labelledby="sobre-hero-titulo"
@@ -93,9 +93,9 @@ export default function SobrePage() {
             </p>
           </div>
 
-          {/* Vitrine de vídeo industrial e escolar interativa */}
+          {/* Vitrine industrial e escolar interativa */}
           <div data-reveal="up">
-            <ShowcaseVideosFabril />
+            <ShowcaseFabril />
           </div>
 
           {/* Rodapé do Hero estilo QED (texto descritivo à esquerda + CTAs à direita) */}
@@ -148,7 +148,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 03. TRÊS ETAPAS COM VÍDEOS E GRADE TRACEJADA ==================== */}
+      {/* ==================== 03. TRÊS ETAPAS COM IMAGENS E GRADE TRACEJADA ==================== */}
       <section
         id="processo-fabril"
         data-tone="light"
@@ -179,22 +179,13 @@ export default function SobrePage() {
                 <li key={etapa.numero} className="flex flex-col justify-between gap-lg lg:px-xl">
                   <div className="overflow-hidden rounded-lg border border-default bg-subtle">
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
-                      {etapa.video ? (
-                        <LazyVideo
-                          src={etapa.video}
-                          poster={etapa.poster}
-                          sizes="(min-width: 1024px) 280px, 100vw"
-                          className="size-full"
-                        />
-                      ) : (
-                        <Image
-                          src={etapa.imagem!}
-                          alt={etapa.subtitulo}
-                          fill
-                          sizes="(min-width: 1024px) 280px, 100vw"
-                          className="object-cover"
-                        />
-                      )}
+                      <Image
+                        src={etapa.imagem}
+                        alt={etapa.alt}
+                        fill
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 100vw"
+                        className="object-cover"
+                      />
                     </div>
                   </div>
 

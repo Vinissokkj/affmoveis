@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { FinalCta } from "@/components/FinalCta";
 import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
-import { LazyVideo } from "@/components/ui/LazyVideo";
 import { qualidade } from "@/content/institucional";
 import { coresEstrutura } from "@/content/products";
 import { cn } from "@/lib/cn";
@@ -40,12 +40,14 @@ export default function QualidadePage() {
         className="scroll-mt-24"
       >
         <div className="grid gap-xl lg:grid-cols-12 lg:items-center">
-          <figure className="overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover lg:col-span-5">
-            <LazyVideo
-              src="/videos/metalurgia-fabril.mp4"
-              poster="/images/home/detail-macro.webp"
+          <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover lg:col-span-5">
+            <Image
+              src="/images/home/metalurgia-fabril.webp"
+              alt="Conformação e dobra de chapas e estruturas metálicas na planta industrial da AFFMOVEIS"
+              fill
+              preload
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="aspect-[16/10] w-full"
+              className="object-cover"
             />
           </figure>
           <p data-reveal="up" className="type-body-lg text-secondary lg:col-span-7">

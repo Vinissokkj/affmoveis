@@ -30,7 +30,7 @@ export function organizationJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/images/logo-aff.webp`,
     description: `Indústria de mobiliário escolar e institucional em ${empresa.cidade} (${empresa.uf}), fabricante desde ${empresa.fundacao}.`,
-    foundingDate: "1996-08-23",
+    foundingDate: "1986-08-23",
     address: {
       "@type": "PostalAddress",
       streetAddress: empresa.endereco.logradouro,

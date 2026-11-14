@@ -7,54 +7,12 @@
  *     todo o conteúdo aparece normalmente.
  *   - [data-reveal="…"] entra em cena quando recebe o atributo data-in (IntersectionObserver).
  *   - [data-parallax="0.1"] é deslocado pelo motor conforme a rolagem.
- *   - Utilitários .arch-* desenham a grade técnica tracejada inspirada em sistemas de engenharia.
  */
 
 :root {
   --header-h: 73px;
   --hm-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --hm-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-/* ---------- Grade arquitetônica tracejada (estilo QED) ---------- */
-.arch-backdrop {
-  background-image:
-    linear-gradient(to right, rgb(213 224 236 / 0.42) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(213 224 236 / 0.42) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-.arch-section {
-  position: relative;
-  border-bottom: 1px dashed var(--color-border-cream);
-  background-color: var(--color-bg-page);
-  color: var(--color-text-primary);
-}
-
-.arch-frame {
-  position: relative;
-  border-inline: 1px dashed var(--color-border-cream);
-}
-
-.arch-cross::before,
-.arch-cross::after {
-  position: absolute;
-  top: -5px;
-  z-index: 10;
-  width: 9px;
-  height: 9px;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(var(--color-text-link), var(--color-text-link)) center / 1px 9px no-repeat,
-    linear-gradient(var(--color-text-link), var(--color-text-link)) center / 9px 1px no-repeat;
-  opacity: 0.55;
-}
-.arch-cross::before {
-  left: -5px;
-}
-.arch-cross::after {
-  right: -5px;
 }
 
 /* ---------- Header em tema claro permanente ---------- */
@@ -79,41 +37,14 @@
     box-shadow 0.3s ease;
 }
 
-/* ---------- Cortina de abertura clara ---------- */
-.hm-curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: none;
-  pointer-events: none;
-}
-.hm-curtain-a,
-.hm-curtain-b {
-  position: absolute;
-  inset: 0;
-}
-.hm-curtain-a {
-  display: grid;
-  place-items: center;
-  background: var(--color-bg-page);
-}
-.hm-curtain-b {
-  background: var(--color-bg-info);
-}
-
 /* ---------- Hero ---------- */
 .hm-hero {
   min-height: calc(100vh - var(--header-h));
   min-height: calc(100svh - var(--header-h));
 }
 .hm-hero-media {
-  transform: translate3d(0, calc(var(--hero-p, 0) * 14%), 0) scale(calc(1 + var(--hero-p, 0) * 0.08));
-  will-change: transform;
-}
-.hm-hero-content {
-  opacity: calc(1 - var(--hero-p, 0) * 1.6);
-  transform: translate3d(0, calc(var(--hero-p, 0) * -64px), 0);
-  will-change: transform, opacity;
+  top: -8%;
+  transform: translate3d(0, calc(var(--hero-p, 0) * 7.4%), 0);
 }
 
 /* Indicação de rolagem: um traço que desce em laço. */
@@ -228,50 +159,28 @@
 
 /* ---------- Tudo o que se move ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .hm-curtain {
-    display: block;
-  }
-  .hm-curtain-a {
-    animation: hm-curtain-out 0.48s var(--hm-ease-io) 0.32s both;
-  }
-  .hm-curtain-b {
-    animation: hm-curtain-out 0.48s var(--hm-ease-io) 0.42s both;
-  }
-  .hm-curtain-logo {
-    animation: hm-fade-up 0.36s var(--hm-ease) 0.04s both;
-  }
-  .hm-curtain-bar {
-    transform-origin: left;
-    animation: hm-draw-x 0.42s var(--hm-ease-io) 0.06s both;
-  }
-
-  .hm-hero-img {
-    animation:
-      hm-hero-in 1.4s var(--hm-ease) 0.3s both,
-      hm-kenburns 24s ease-in-out 2s infinite alternate;
-  }
   .hm-load .hm-c {
-    animation: hm-rise 0.8s var(--hm-ease) both;
-    animation-delay: calc(var(--hero-d, 0.32s) + var(--d, 0ms) + var(--i, 0) * 18ms);
+    animation: hm-rise 0.55s var(--hm-ease) both;
+    animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms) + var(--i, 0) * 35ms);
   }
   .hm-load-up {
-    animation: hm-fade-up 0.75s var(--hm-ease) both;
-    animation-delay: calc(var(--hero-d, 0.32s) + var(--d, 0ms));
+    animation: hm-fade-up 0.55s var(--hm-ease) both;
+    animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms));
   }
   .hm-load-line {
     transform-origin: center;
-    animation: hm-draw-x 0.8s var(--hm-ease-io) both;
-    animation-delay: calc(var(--hero-d, 0.32s) + var(--d, 0ms));
+    animation: hm-draw-x 0.6s var(--hm-ease-io) both;
+    animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms));
   }
   .hm-cue-line::after {
     animation: hm-cue 2.4s var(--hm-ease-io) infinite;
   }
+  [data-offscreen] .hm-cue-line::after {
+    animation-play-state: paused;
+  }
 
   .hm-float {
     animation: hm-float 7s ease-in-out infinite alternate;
-  }
-  .hm-spin {
-    animation: hm-spin 28s linear infinite;
   }
 
   .hm-swap {
@@ -353,20 +262,13 @@
   html[data-home-motion="on"] [data-reveal="split"]:not([data-in]) .hm-c {
     transform: translate3d(0, 118%, 0);
   }
-  html[data-home-motion="on"] [data-parallax] {
-    will-change: transform;
+  @media (min-width: 768px) {
+    html[data-home-motion="on"] [data-parallax] {
+      will-change: transform;
+    }
   }
 }
 
-@keyframes hm-curtain-out {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    visibility: hidden;
-    transform: translate3d(0, -101%, 0);
-  }
-}
 @keyframes hm-fade-up {
   from {
     opacity: 0;
@@ -393,22 +295,6 @@
     transform: scaleX(1);
   }
 }
-@keyframes hm-hero-in {
-  from {
-    transform: scale(1.22);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-@keyframes hm-kenburns {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.07);
-  }
-}
 @keyframes hm-cue {
   0% {
     transform: translate3d(0, -101%, 0);
@@ -426,11 +312,6 @@
   }
   to {
     transform: translate3d(0, 8px, 0);
-  }
-}
-@keyframes hm-spin {
-  to {
-    transform: rotate(360deg);
   }
 }
 @keyframes hm-swap {

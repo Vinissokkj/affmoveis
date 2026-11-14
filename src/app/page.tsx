@@ -17,7 +17,6 @@ import { ProductSpotlight } from "@/components/home/ProductSpotlight";
 import { QualitySplit } from "@/components/home/QualitySplit";
 import { contarPartes, SplitText } from "@/components/home/SplitText";
 import { Container } from "@/components/ui/Container";
-import { LazyVideo } from "@/components/ui/LazyVideo";
 import { comoFunciona, ctaFinal, homeEditorial, orgaosPublicos, tituloCompleto } from "@/content/home";
 import { getProduto } from "@/content/products";
 import { cn } from "@/lib/cn";
@@ -25,7 +24,7 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 /**
  * Home — Arquitetura editorial 100% em Tema Claro (Branco & Azul da logo AFFMOVEIS),
- * com grade técnica tracejada, vídeos em loop e contraste AAA.
+ * com grade técnica tracejada, fotografias otimizadas e contraste AAA.
  */
 
 export const metadata: Metadata = {
@@ -62,32 +61,14 @@ export default function HomePage() {
   const destaquesHistoria = historia.produtos.map(vitrine);
   const whatsappHref = whatsappUrl("Olá! Gostaria de solicitar um orçamento de mobiliário escolar.");
 
-  const letrasAntes = contarPartes(hero.titulo.antes, "letra");
-  const letrasItalico = contarPartes(hero.titulo.italico, "letra");
+  const palavrasAntes = contarPartes(hero.titulo.antes);
+  const palavrasItalico = contarPartes(hero.titulo.italico);
 
   return (
     <div className="relative overflow-x-clip bg-page text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cortina de abertura clara: painel branco com a marca e, atrás dele, azul-gelo. */}
-      <div className="hm-curtain" aria-hidden="true">
-        <div className="hm-curtain-b" />
-        <div className="hm-curtain-a">
-          <div className="flex flex-col items-center gap-md">
-            <Image
-              src="/images/logo-aff.webp"
-              alt=""
-              width={176}
-              height={89}
-              loading="eager"
-              className="hm-curtain-logo h-20 w-auto"
-            />
-            <span className="hm-curtain-bar block h-px w-40 bg-brand" />
-          </div>
-        </div>
-      </div>
-
-      {/* Cena 01 — Abertura arquitetônica em Branco Puro & Azul com vídeo de ambiente escolar */}
+      {/* Cena 01 — Abertura arquitetônica em Branco Puro & Azul com imagem de ambiente escolar */}
       <section
         id="hero"
         data-hero=""
@@ -95,7 +76,7 @@ export default function HomePage() {
         aria-labelledby="hero-titulo"
         className="hm-hero relative flex flex-col justify-between overflow-hidden border-b border-dashed border-cream bg-page text-primary"
       >
-        <div className="hm-hero-content relative z-10 flex flex-1 items-center">
+        <div className="relative z-10 flex flex-1 items-center">
           <div className="w-full">
             <Container className="flex flex-col items-center gap-lg py-2xl text-center lg:border-x lg:border-dashed lg:border-cream">
               <p
@@ -105,8 +86,6 @@ export default function HomePage() {
                 )}
               >
                 <span className="text-brand">{hero.eyebrow}</span>
-                <span aria-hidden="true" className="hidden h-[2px] w-6 bg-error sm:block" />
-                <span>{hero.local}</span>
               </p>
 
               <h1
@@ -114,18 +93,16 @@ export default function HomePage() {
                 className="hm-load max-w-[1060px] font-editorial text-[clamp(2.1rem,4.8vw,4.4rem)] leading-[1.1] font-normal uppercase tracking-[0.09em] text-primary sm:tracking-[0.16em]"
               >
                 <span className="sr-only">{tituloCompleto(hero.titulo)}</span>
-                <SplitText className="block" texto={hero.titulo.antes} por="letra" />
+                <SplitText className="block" texto={hero.titulo.antes} />
                 <SplitText
                   className="block py-2xs type-editorial-italic text-[0.54em] text-link"
                   texto={hero.titulo.italico}
-                  por="letra"
-                  inicio={letrasAntes}
+                  inicio={palavrasAntes}
                 />
                 <SplitText
                   className="block"
                   texto={hero.titulo.depois}
-                  por="letra"
-                  inicio={letrasAntes + letrasItalico}
+                  inicio={palavrasAntes + palavrasItalico}
                 />
               </h1>
 
@@ -164,7 +141,7 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Janela panorâmica emoldurada com vídeo em alta definição do ambiente escolar */}
+              {/* Janela panorâmica emoldurada com imagem em alta definição do ambiente escolar */}
               <div
                 style={atraso(360)}
                 className="hm-load-up mt-sm w-full max-w-[1060px] overflow-hidden rounded-lg border border-default bg-page shadow-card-hover"
@@ -175,12 +152,13 @@ export default function HomePage() {
                 </div>
                 <div className="relative aspect-[21/9] min-h-[220px] w-full overflow-hidden bg-subtle">
                   <div className="hm-hero-media absolute inset-0">
-                    <LazyVideo
-                      src="/videos/ambiente-escolar.mp4"
-                      poster={hero.imagem.src}
+                    <Image
+                      src={hero.imagem.src}
+                      alt={hero.imagem.alt}
+                      fill
+                      preload
                       sizes="(max-width: 1060px) 100vw, 1060px"
-                      eager
-                      className="size-full"
+                      className="object-cover"
                     />
                   </div>
                   <div
@@ -189,11 +167,11 @@ export default function HomePage() {
                   />
                   <span
                     className={cn(
-                      "absolute bottom-sm left-md hidden rounded-md border border-default bg-page/95 px-sm py-2xs text-primary shadow-xs backdrop-blur-xs sm:inline-block",
+                      "absolute bottom-sm left-md hidden rounded-md border border-default bg-page/95 px-sm py-2xs text-primary shadow-xs sm:inline-block",
                       CAPS,
                     )}
                   >
-                    Fabricação própria desde 1996 · Estrutura SAE/ABNT 1006
+                    Fabricação própria desde 1986 · Estrutura SAE/ABNT 1006
                   </span>
                   <Link
                     href="/sobre"
@@ -212,7 +190,7 @@ export default function HomePage() {
         </div>
 
         {/* Rodapé do hero: notas laterais e convite à rolagem */}
-        <div className="hm-hero-content relative z-10">
+        <div className="relative z-10">
           <Container className="pb-xl lg:border-x lg:border-dashed lg:border-cream">
             <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
               <p className={cn("hidden flex-1 text-secondary md:block", CAPS)}>
@@ -239,7 +217,7 @@ export default function HomePage() {
       {/* Cena 02 — Peça em foco + painel de boas-vindas */}
       <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />
 
-      {/* Cena 03 — Indústria própria com vídeo de metalurgia */}
+      {/* Cena 03 — Indústria própria */}
       <section
         id="industria"
         data-tone="light"
@@ -266,7 +244,7 @@ export default function HomePage() {
                   className="font-editorial text-6xl tracking-[0.06em] text-brand sm:text-7xl"
                 >
                   <span className="sr-only">{industria.desde.ano}</span>
-                  <SplitText texto={industria.desde.ano} por="letra" />
+                  <SplitText texto={industria.desde.ano} />
                 </span>
               </div>
               <span data-reveal="line" aria-hidden="true" className="block h-px w-full max-w-[460px] bg-brand/25" />
@@ -293,11 +271,12 @@ export default function HomePage() {
 
                 <div className="grid items-center gap-md sm:grid-cols-[200px_1fr]">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle">
-                    <LazyVideo
-                      src="/videos/metalurgia-fabril.mp4"
-                      poster={industria.cartao.imagem.src}
-                      sizes="200px"
-                      className="size-full"
+                    <Image
+                      src={industria.cartao.imagem.src}
+                      alt={industria.cartao.imagem.alt}
+                      fill
+                      sizes="(max-width: 640px) 90vw, 200px"
+                      className="object-cover"
                     />
                   </div>
                   <ul className="flex flex-col gap-sm">
@@ -338,7 +317,7 @@ export default function HomePage() {
       {/* Cena 04 — Linhas de produto */}
       <LinesShowcase abas={abas} textos={linhas} />
 
-      {/* Cena 05 — História, vídeo de marcenaria e órgãos públicos */}
+      {/* Cena 05 — História, colagem de ambientes e órgãos públicos */}
       <section
         id="historia"
         data-tone="light"
@@ -415,16 +394,17 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Colagem com vídeo de marcenaria + cartão de órgãos públicos */}
+            {/* Colagem de ambientes + cartão de órgãos públicos */}
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pl-2xl">
               <div className="grid grid-cols-12 items-end gap-md">
                 <div className="col-span-7">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover">
-                    <LazyVideo
-                      src="/videos/marcenaria-industrial.mp4"
-                      poster={historia.colagem[0].src}
+                    <Image
+                      src={historia.colagem[0].src}
+                      alt={historia.colagem[0].alt}
+                      fill
                       sizes="(max-width: 1024px) 60vw, 340px"
-                      className="size-full"
+                      className="object-cover"
                     />
                     <span className="absolute bottom-xs left-xs rounded-sm bg-page/90 px-xs py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-primary">
                       Marcenaria própria

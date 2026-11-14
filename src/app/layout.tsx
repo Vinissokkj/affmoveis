@@ -22,7 +22,7 @@ const cormorant = Cormorant_Garamond({
 });
 
 const descricao =
-  "Indústria de mobiliário escolar e institucional em Rio de Janeiro, fabricante desde 1996. Conjuntos escolares, móveis de aço e madeira para escolas, secretarias de educação e órgãos públicos.";
+  "Indústria de mobiliário escolar e institucional em Rio de Janeiro, fabricante desde 1986. Conjuntos escolares, móveis de aço e madeira para escolas, secretarias de educação e órgãos públicos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

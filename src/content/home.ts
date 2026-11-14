@@ -6,7 +6,7 @@
 import { empresa } from "./site";
 
 export const hero = {
-  eyebrow: `Fabricante desde ${empresa.fundacao}`,
+  eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
   titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
   texto: `Indústria própria em ${empresa.cidade} (${empresa.uf}). Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados e atas de registro de preços.`,
   imagemLegenda: "Foto: sala de aula com conjuntos AFFMOVEIS",
@@ -85,7 +85,6 @@ export const homeEditorial = {
 
   hero: {
     eyebrow: hero.eyebrow,
-    local: `${empresa.cidade} — ${empresa.uf}`,
     titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
     texto: hero.texto,
     imagem: {
@@ -134,8 +133,8 @@ export const homeEditorial = {
       selo: "Indústria própria",
       destaque: diferenciais.itens[1].texto,
       imagem: {
-        src: "/images/home/detail-macro.webp",
-        alt: "Detalhe do tampo colorido e do acabamento de um conjunto escolar",
+        src: "/images/home/metalurgia-fabril.webp",
+        alt: "Conformação e dobra de precisão em chapas e estruturas metálicas na indústria AFF Móveis",
       },
       itens: [
         { titulo: diferenciais.itens[2].titulo, texto: diferenciais.itens[2].texto },
