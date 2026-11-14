@@ -117,7 +117,7 @@ export function ProductSpotlight({
               data-reveal="up"
               className="relative z-10 flex flex-col gap-lg border-t border-dashed border-cream pt-lg sm:flex-row sm:items-end sm:justify-between"
             >
-              <div aria-live={parado ? "polite" : "off"} className="flex min-w-0 flex-col gap-2xs">
+              <div aria-live={pausado || emUso ? "polite" : "off"} className="flex min-w-0 flex-col gap-2xs">
                 <p
                   key={`${atual.slug}-nome`}
                   className="hm-swap-text font-sans text-2xl font-semibold text-primary"

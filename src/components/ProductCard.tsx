@@ -47,6 +47,7 @@ export function ProductCard({
         src={produto.imagem?.src}
         alt={produto.imagem?.alt ?? `${produto.codigo} — ${produto.nome}`}
         fit="contain"
+        priority={index < 3}
         sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw"
         className="h-[230px] w-full border-b border-default"
       />

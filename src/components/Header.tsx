@@ -10,7 +10,7 @@ import { empresa, navPrincipal } from "@/content/site";
  */
 export function Header() {
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-dashed border-cream bg-page/95 backdrop-blur-md print:hidden">
+    <header className="site-header sticky top-0 z-40 border-b border-dashed border-cream bg-page print:hidden">
       <a
         href="#conteudo"
         className="sr-only z-30 rounded-md bg-page px-md py-sm type-button text-link focus:not-sr-only focus:absolute focus:top-xs focus:left-xs"

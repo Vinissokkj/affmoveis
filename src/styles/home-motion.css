@@ -17,14 +17,10 @@
 
 /* ---------- Header em tema claro permanente ---------- */
 .site-header {
-  background-color: color-mix(in srgb, var(--color-bg-page) 95%, transparent);
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+  background-color: var(--color-bg-page);
+  transition: box-shadow 0.3s ease;
 }
 .site-header[data-scrolled] {
-  background-color: color-mix(in srgb, var(--color-bg-page) 98%, transparent);
   box-shadow: 0 6px 24px -6px rgb(11 42 74 / 0.07);
 }
 .site-header .site-nav-link,
@@ -336,7 +332,8 @@
     animation: hm-marquee var(--hm-marquee-duracao, 40s) linear infinite;
   }
   .hm-marquee:hover .hm-marquee-track,
-  .hm-marquee:focus-within .hm-marquee-track {
+  .hm-marquee:focus-within .hm-marquee-track,
+  [data-offscreen] .hm-marquee-track {
     animation-play-state: paused;
   }
 }

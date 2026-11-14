@@ -42,3 +42,6 @@ next-env.d.ts
 
 # imagens-fonte brutas (1,2 GB, fora do repositorio do site)
 /ImagensMoveis/
+
+.vercel
+.env*

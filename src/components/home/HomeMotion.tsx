@@ -39,6 +39,8 @@ export function HomeMotion() {
 
     const header = document.querySelector<HTMLElement>(".site-header");
     const hero = raiz.querySelector<HTMLElement>("[data-hero]");
+    const heroMedia = hero?.querySelector<HTMLElement>(".hm-hero-media") ?? null;
+    const avaliacoes = raiz.querySelector<HTMLElement>("#avaliacoes");
     const railFill = raiz.querySelector<HTMLElement>(".hm-rail-fill");
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -80,6 +82,31 @@ export function HomeMotion() {
       }
     };
 
+    /** Links de âncora (#secao) descontam a altura do header fixo e levam o foco ao destino. */
+    const aoClicar = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      let id = "";
+      try {
+        id = decodeURIComponent(link.hash.slice(1));
+      } catch {
+        return;
+      }
+      const destino = id ? document.getElementById(id) : null;
+      if (!destino || !raiz.contains(destino)) return;
+      e.preventDefault();
+      const topo = limitar(
+        destino.getBoundingClientRect().top + window.scrollY - headerH,
+        0,
+        maxScroll,
+      );
+      window.scrollTo({ top: topo, behavior: reduzir ? "auto" : "smooth" });
+      window.history.replaceState(null, "", `#${id}`);
+      if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+      destino.focus({ preventScroll: true });
+    };
+
     if (reduzir) {
       html.dataset.homeMotion = "reduced";
       atualizarHeader();
@@ -90,9 +117,11 @@ export function HomeMotion() {
       };
       window.addEventListener("scroll", aoRolarReduzido, { passive: true });
       window.addEventListener("resize", aoRedimensionarReduzido, { passive: true });
+      document.addEventListener("click", aoClicar);
       return () => {
         window.removeEventListener("scroll", aoRolarReduzido);
         window.removeEventListener("resize", aoRedimensionarReduzido);
+        document.removeEventListener("click", aoClicar);
         header?.removeAttribute("data-overlay");
         header?.removeAttribute("data-scrolled");
         html.style.removeProperty("--header-h");
@@ -100,7 +129,7 @@ export function HomeMotion() {
       };
     }
 
-    // ---------- 2. Revelação ----------
+    // ---------- 2. Revelação (leituras em lote antes das escritas no DOM) ----------
     const alvosPorObservado = new Map<Element, HTMLElement[]>();
     const registrados = new WeakSet<HTMLElement>();
 
@@ -118,28 +147,55 @@ export function HomeMotion() {
       { threshold: 0.01, rootMargin: "0px 0px -1% 0px" },
     );
 
-    const registrarReveal = (el: HTMLElement) => {
-      if (registrados.has(el) || el.hasAttribute("data-in")) return;
-      registrados.add(el);
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.98 && r.bottom > 0) {
-        el.setAttribute("data-in", "");
-        return;
+    const registrarLoteReveal = (elementos: Iterable<HTMLElement>) => {
+      const pendentes: HTMLElement[] = [];
+      for (const el of elementos) {
+        if (registrados.has(el) || el.hasAttribute("data-in")) continue;
+        registrados.add(el);
+        pendentes.push(el);
       }
-      const comMascara = el.dataset.reveal?.startsWith("mask");
-      const observado = comMascara && el.parentElement ? el.parentElement : el;
-      const lista = alvosPorObservado.get(observado);
-      if (lista) lista.push(el);
-      else {
-        alvosPorObservado.set(observado, [el]);
-        observadorReveal.observe(observado);
+      if (pendentes.length === 0) return;
+
+      // 1) Fase de leitura única (evita layout thrashing quando muitos nós entram via filtro)
+      const limiteVisivel = window.innerHeight * 0.98;
+      const visiveisAgora: HTMLElement[] = [];
+      const observarDepois: HTMLElement[] = [];
+      for (const el of pendentes) {
+        const r = el.getBoundingClientRect();
+        if (r.top < limiteVisivel && r.bottom > 0) {
+          visiveisAgora.push(el);
+        } else {
+          observarDepois.push(el);
+        }
+      }
+
+      // 2) Fase de escrita
+      for (const el of visiveisAgora) {
+        el.setAttribute("data-in", "");
+      }
+      for (const el of observarDepois) {
+        const comMascara = el.dataset.reveal?.startsWith("mask");
+        const observado = comMascara && el.parentElement ? el.parentElement : el;
+        const lista = alvosPorObservado.get(observado);
+        if (lista) lista.push(el);
+        else {
+          alvosPorObservado.set(observado, [el]);
+          observadorReveal.observe(observado);
+        }
       }
     };
 
-    for (const el of raiz.querySelectorAll<HTMLElement>("[data-reveal]")) {
-      registrarReveal(el);
-    }
+    registrarLoteReveal(raiz.querySelectorAll<HTMLElement>("[data-reveal]"));
     html.dataset.homeMotion = "on";
+
+    // Pausa animações contínuas (traço do hero e carrossel de avaliações) quando fora da tela
+    const observadorOffscreen = new IntersectionObserver((entradas) => {
+      for (const entrada of entradas) {
+        (entrada.target as HTMLElement).toggleAttribute("data-offscreen", !entrada.isIntersecting);
+      }
+    });
+    if (hero) observadorOffscreen.observe(hero);
+    if (avaliacoes) observadorOffscreen.observe(avaliacoes);
 
     // ---------- 3. Parallax ----------
     let quadro = 0;
@@ -181,20 +237,24 @@ export function HomeMotion() {
 
     // Observa mudanças no DOM (filtros do catálogo, hidratação de orçamento, etc.)
     const observadorMutacao = new MutationObserver((mutacoes) => {
+      const novosReveal: HTMLElement[] = [];
+      const novosParallax: HTMLElement[] = [];
       for (const m of mutacoes) {
         for (const no of m.addedNodes) {
           if (no.nodeType !== 1 || !(no instanceof HTMLElement)) continue;
-          if (no.hasAttribute("data-reveal")) registrarReveal(no);
-          if (no.hasAttribute("data-parallax")) registrarParallax(no);
+          if (no.hasAttribute("data-reveal")) novosReveal.push(no);
+          if (no.hasAttribute("data-parallax")) novosParallax.push(no);
           if (no.children.length === 0) continue;
           for (const desc of no.querySelectorAll<HTMLElement>("[data-reveal]")) {
-            registrarReveal(desc);
+            novosReveal.push(desc);
           }
           for (const descP of no.querySelectorAll<HTMLElement>("[data-parallax]")) {
-            registrarParallax(descP);
+            novosParallax.push(descP);
           }
         }
       }
+      if (novosReveal.length > 0) registrarLoteReveal(novosReveal);
+      for (const elP of novosParallax) registrarParallax(elP);
     });
     observadorMutacao.observe(raiz, { childList: true, subtree: true });
 
@@ -208,6 +268,7 @@ export function HomeMotion() {
         : null;
     if (observadorResize) {
       observadorResize.observe(document.body);
+      observadorResize.observe(raiz);
       if (header) observadorResize.observe(header);
       if (hero) observadorResize.observe(hero);
     }
@@ -223,11 +284,11 @@ export function HomeMotion() {
       const y = window.scrollY;
       atualizarHeader(y);
 
-      if (hero && (y <= heroH * 1.2 || ultimoHeroP !== "1.000")) {
+      if (heroMedia && (y <= heroH * 1.2 || ultimoHeroP !== "1.000")) {
         const p = limitar(y / Math.max(1, heroH), 0, 1).toFixed(3);
         if (p !== ultimoHeroP) {
           ultimoHeroP = p;
-          hero.style.setProperty("--hero-p", p);
+          heroMedia.style.setProperty("--hero-p", p);
         }
       }
 
@@ -265,31 +326,6 @@ export function HomeMotion() {
       pedirQuadro();
     };
 
-    /** Links de âncora (#secao) rolam com suavidade nativa e levam o foco ao destino. */
-    const aoClicar = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
-      if (!link) return;
-      let id = "";
-      try {
-        id = decodeURIComponent(link.hash.slice(1));
-      } catch {
-        return;
-      }
-      const destino = id ? document.getElementById(id) : null;
-      if (!destino || !raiz.contains(destino)) return;
-      e.preventDefault();
-      const topo = limitar(
-        destino.getBoundingClientRect().top + window.scrollY - headerH,
-        0,
-        maxScroll,
-      );
-      window.scrollTo({ top: topo, behavior: "smooth" });
-      window.history.replaceState(null, "", `#${id}`);
-      if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
-      destino.focus({ preventScroll: true });
-    };
-
     window.addEventListener("scroll", aoRolar, { passive: true });
     window.addEventListener("resize", aoRedimensionar, { passive: true });
     document.addEventListener("click", aoClicar);
@@ -302,13 +338,16 @@ export function HomeMotion() {
       document.removeEventListener("click", aoClicar);
       if (quadro) window.cancelAnimationFrame(quadro);
       observadorReveal.disconnect();
+      observadorOffscreen.disconnect();
       observadorParallax.disconnect();
       observadorMutacao.disconnect();
       observadorResize?.disconnect();
       for (const item of itens) {
         item.el.style.transform = "";
       }
-      hero?.style.removeProperty("--hero-p");
+      hero?.removeAttribute("data-offscreen");
+      avaliacoes?.removeAttribute("data-offscreen");
+      heroMedia?.style.removeProperty("--hero-p");
       railFill?.style.removeProperty("--scroll-p");
       header?.removeAttribute("data-overlay");
       header?.removeAttribute("data-scrolled");
