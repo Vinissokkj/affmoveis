@@ -10,7 +10,6 @@ import {
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
-import { GoogleReviews } from "@/components/home/GoogleReviews";
 import { HomeRail } from "@/components/home/HomeRail";
 import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
@@ -464,9 +463,6 @@ export default function HomePage() {
 
       {/* Cena 06 — Qualidade */}
       <QualitySplit produtos={qualidade.vitrine.produtos.map(vitrine)} textos={qualidade} />
-
-      {/* Avaliações do Google em carrossel contínuo (faixa sem número de cena) */}
-      <GoogleReviews />
 
       {/* Cena 07 — Orçamento em três passos */}
       <section

@@ -40,7 +40,6 @@ export function HomeMotion() {
     const header = document.querySelector<HTMLElement>(".site-header");
     const hero = raiz.querySelector<HTMLElement>("[data-hero]");
     const heroMedia = hero?.querySelector<HTMLElement>(".hm-hero-media") ?? null;
-    const avaliacoes = raiz.querySelector<HTMLElement>("#avaliacoes");
     const railFill = raiz.querySelector<HTMLElement>(".hm-rail-fill");
     const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -188,14 +187,13 @@ export function HomeMotion() {
     registrarLoteReveal(raiz.querySelectorAll<HTMLElement>("[data-reveal]"));
     html.dataset.homeMotion = "on";
 
-    // Pausa animações contínuas (traço do hero e carrossel de avaliações) quando fora da tela
+    // Pausa animações contínuas (traço do hero) quando fora da tela
     const observadorOffscreen = new IntersectionObserver((entradas) => {
       for (const entrada of entradas) {
         (entrada.target as HTMLElement).toggleAttribute("data-offscreen", !entrada.isIntersecting);
       }
     });
     if (hero) observadorOffscreen.observe(hero);
-    if (avaliacoes) observadorOffscreen.observe(avaliacoes);
 
     // ---------- 3. Parallax ----------
     let quadro = 0;
@@ -346,7 +344,6 @@ export function HomeMotion() {
         item.el.style.transform = "";
       }
       hero?.removeAttribute("data-offscreen");
-      avaliacoes?.removeAttribute("data-offscreen");
       heroMedia?.style.removeProperty("--hero-p");
       railFill?.style.removeProperty("--scroll-p");
       header?.removeAttribute("data-overlay");

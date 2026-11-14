@@ -320,34 +320,3 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
-
-/* ---------- Carrossel contínuo de avaliações (Home) ---------- */
-/* A trilha tem duas cópias da lista; deslocar -50% leva a segunda cópia ao lugar da primeira, sem salto. */
-.hm-marquee-track {
-  display: flex;
-  width: max-content;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hm-marquee-track {
-    animation: hm-marquee var(--hm-marquee-duracao, 40s) linear infinite;
-  }
-  .hm-marquee:hover .hm-marquee-track,
-  .hm-marquee:focus-within .hm-marquee-track,
-  [data-offscreen] .hm-marquee-track {
-    animation-play-state: paused;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  /* Sem movimento: a lista vira uma faixa com rolagem lateral e a cópia some. */
-  .hm-marquee {
-    overflow-x: auto;
-  }
-  .hm-marquee-copia {
-    display: none;
-  }
-}
-@keyframes hm-marquee {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}

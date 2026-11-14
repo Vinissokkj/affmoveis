@@ -92,20 +92,6 @@ export default function OrgaosPublicosPage() {
         className="scroll-mt-24"
       >
         <div className="flex max-w-[820px] flex-col gap-lg">
-          <ul className="flex flex-col gap-md">
-            {conteudo.atas.historico.map((h) => (
-              <li
-                key={h.texto}
-                data-reveal="up"
-                className="flex flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover sm:flex-row sm:items-start sm:gap-xl"
-              >
-                <span className="shrink-0 font-sans text-3xl leading-none font-bold text-brand sm:text-4xl">
-                  {h.ano}
-                </span>
-                <p className="type-body text-secondary">{h.texto}</p>
-              </li>
-            ))}
-          </ul>
           <p data-reveal="up" className="rounded-lg border border-default bg-subtle p-lg type-body text-secondary">
             <span className="type-body-strong text-primary">Atas vigentes: </span>
             {conteudo.atas.vigentes}

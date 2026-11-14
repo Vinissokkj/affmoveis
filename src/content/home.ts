@@ -292,20 +292,3 @@ export const homeEditorial = {
     ctaCatalogo: { label: "Ver catálogo completo", href: "/produtos" },
   },
 };
-
-/**
- * Avaliações do Google — perfil "AFF Móveis Escolares" no Google Maps (5,0, 4 avaliações).
- * Textos copiados do perfil, sem edição. A data relativa ("há 3 anos") não é exibida porque envelhece.
- */
-export const avaliacoesGoogle = {
-  eyebrow: "Avaliações no Google",
-  titulo: "Quem compra, recomenda",
-  nota: "5,0",
-  total: 4,
-  itens: [
-    { autor: "Avaliador 1", texto: "Excelentes produtos e um atendimento espetacular!" },
-    { autor: "Avaliador 2", texto: "Móveis de qualidade e preço justo!" },
-    { autor: "Avaliador 3", texto: "Qualidade excelente!" },
-    { autor: "Avaliador 4", texto: "Excelente" },
-  ],
-};

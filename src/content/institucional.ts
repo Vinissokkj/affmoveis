@@ -123,15 +123,7 @@ export const orgaosPublicos = {
   },
   atas: {
     eyebrow: "Atas de registro de preços",
-    titulo: "Histórico com o setor público",
-    // Fonte: publicação oficial.
-    historico: [
-      {
-        ano: "2018",
-        texto:
-          "[histórico de fornecimento]",
-      },
-    ],
+    titulo: "Adesão e registro de preços",
     vigentes: "[confirmar atas de registro de preços vigentes, órgão gerenciador e itens]",
   },
   comoComprar: {
