@@ -79,7 +79,7 @@ export function GoogleReviews() {
           <h2
             id="avaliacoes-titulo"
             data-reveal="split"
-            className="font-editorial text-[2rem] leading-[1.15] font-normal uppercase tracking-[0.12em] text-primary sm:text-[2.75rem]"
+            className="font-editorial text-[clamp(1.6rem,4.5vw,2.75rem)] leading-[1.15] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
           >
             <span className="sr-only">{titulo}</span>
             <SplitText texto={titulo} />

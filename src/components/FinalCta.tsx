@@ -36,7 +36,7 @@ export function FinalCta() {
           <h2
             id="cta-final-titulo"
             data-reveal="split"
-            className="font-editorial text-[1.875rem] leading-[1.18] font-normal uppercase tracking-[0.1em] text-primary sm:text-[2.5rem] lg:text-[3rem]"
+            className="font-editorial text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.18] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
           >
             <span className="sr-only">{ctaFinal.titulo}</span>
             <SplitText texto={ctaFinal.titulo} />

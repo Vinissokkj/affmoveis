@@ -90,7 +90,7 @@ export default function HomePage() {
 
               <h1
                 id="hero-titulo"
-                className="hm-load max-w-[1060px] font-editorial text-[clamp(2.1rem,4.8vw,4.4rem)] leading-[1.1] font-normal uppercase tracking-[0.09em] text-primary sm:tracking-[0.16em]"
+                className="hm-load max-w-[1060px] font-editorial text-[clamp(1.75rem,4.8vw,4.4rem)] leading-[1.1] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.16em]"
               >
                 <span className="sr-only">{tituloCompleto(hero.titulo)}</span>
                 <SplitText className="block" texto={hero.titulo.antes} />
@@ -231,7 +231,7 @@ export default function HomePage() {
               <EditorialTitle
                 id="industria-titulo"
                 titulo={industria.titulo}
-                className="text-[2rem] leading-[1.14] tracking-[0.12em] text-primary sm:text-[2.75rem] lg:text-[3.25rem]"
+                className="text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.14] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
                 italicClassName="text-link"
               />
               <div className="flex items-baseline gap-md">
@@ -324,24 +324,21 @@ export default function HomePage() {
         aria-labelledby="historia-titulo"
         className="relative overflow-hidden border-b border-dashed border-cream bg-page text-primary"
       >
-        <span
-          aria-hidden="true"
-          data-parallax="-0.25"
-          data-parallax-axis="x"
-          className="hm-outline pointer-events-none absolute top-4 right-4 font-editorial text-[9rem] leading-none tracking-[0.04em] select-none sm:text-[15rem] lg:text-[20rem]"
-        >
-          {historia.ano}
-        </span>
-
-        <Container className="relative z-10 py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-          <div className="grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
+        <Container className="relative overflow-hidden py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
+          <span
+            aria-hidden="true"
+            className="hm-outline pointer-events-none absolute top-1.5 right-4 font-editorial text-[clamp(2.75rem,9vw,4.25rem)] leading-[1.08] tracking-[0.04em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,8vw,5rem)] lg:top-4 lg:right-8 lg:text-[clamp(5.5rem,8vw,8.5rem)]"
+          >
+            {historia.ano}
+          </span>
+          <div className="relative z-10 grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pr-2xl">
               <div className="flex max-w-[560px] flex-col gap-lg">
                 <Eyebrow numero="05">{historia.eyebrow}</Eyebrow>
                 <EditorialTitle
                   id="historia-titulo"
                   titulo={historia.titulo}
-                  className="text-[2rem] leading-[1.15] tracking-[0.12em] text-primary sm:text-[2.75rem] lg:text-[3.25rem]"
+                  className="text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.15] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
                   italicClassName="text-link"
                 />
                 {historia.paragrafos.map((paragrafo, i) => (
@@ -484,7 +481,7 @@ export default function HomePage() {
             <h2
               id="como-funciona-titulo"
               data-reveal="split"
-              className="font-editorial text-[2rem] leading-[1.15] font-normal uppercase tracking-[0.12em] text-primary sm:text-[2.75rem] lg:text-[3.25rem]"
+              className="font-editorial text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.15] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
             >
               <span className="sr-only">{comoFunciona.titulo}</span>
               <SplitText texto={comoFunciona.titulo} />
@@ -538,7 +535,7 @@ export default function HomePage() {
             <h2
               id="orcamento-cta-titulo"
               data-reveal="split"
-              className="font-editorial text-[1.875rem] leading-[1.2] font-normal uppercase tracking-[0.1em] text-primary sm:text-[2.5rem] lg:text-[3rem]"
+              className="font-editorial text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.2] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
             >
               <span className="sr-only">{encerramento.titulo}</span>
               <SplitText texto={encerramento.titulo} />

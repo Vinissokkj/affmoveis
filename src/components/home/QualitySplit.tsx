@@ -84,7 +84,7 @@ export function QualitySplit({
               <EditorialTitle
                 id="qualidade-titulo"
                 titulo={textos.titulo}
-                className="text-[2rem] leading-[1.15] tracking-[0.12em] text-primary sm:text-[2.75rem]"
+                className="text-[clamp(1.6rem,4.5vw,2.75rem)] leading-[1.15] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
                 italicClassName="text-link"
               />
               <p data-reveal="up" className="type-body-lg text-secondary">

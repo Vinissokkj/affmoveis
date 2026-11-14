@@ -12,17 +12,16 @@ export const metadata: Metadata = {
 /** 404 em português no padrão arquitetônico claro do site. */
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden border-b border-dashed border-cream bg-page py-3xl lg:py-4xl">
-      <span
-        aria-hidden="true"
-        className="hm-outline pointer-events-none absolute -top-6 right-4 font-editorial text-[9rem] leading-none tracking-[0.06em] select-none sm:text-[14rem] lg:text-[20rem]"
-      >
-        404
-      </span>
-
-      <Container className="relative z-10 flex flex-col items-start gap-md lg:border-x lg:border-dashed lg:border-cream">
-        <Eyebrow>Erro 404</Eyebrow>
-        <h1 className="font-sans text-4xl font-semibold text-primary md:text-5xl">
+    <section className="relative overflow-hidden border-b border-dashed border-cream bg-page">
+      <Container className="relative overflow-hidden flex flex-col items-start gap-md py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
+        <span
+          aria-hidden="true"
+          className="hm-outline pointer-events-none absolute top-1.5 right-4 font-editorial text-[clamp(2.75rem,9vw,4.25rem)] leading-[1.08] tracking-[0.06em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,8vw,5rem)] lg:top-4 lg:right-8 lg:text-[clamp(5.5rem,8vw,8.5rem)]"
+        >
+          404
+        </span>
+        <Eyebrow className="relative z-10">Erro 404</Eyebrow>
+        <h1 className="relative z-10 font-sans text-4xl font-semibold text-primary md:text-5xl">
           Página não encontrada
         </h1>
         <p className="max-w-[600px] type-body-lg text-secondary">

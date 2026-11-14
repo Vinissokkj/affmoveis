@@ -83,13 +83,11 @@ export function ProductSpotlight({
               <span data-reveal="line" aria-hidden="true" className="block h-px w-12 bg-link" />
             </div>
 
-            {/* Marca-d'água que desliza na horizontal + produto flutuando */}
+            {/* Marca-d'água centralizada + produto flutuando */}
             <div className="relative my-lg flex flex-1 items-center justify-center">
               <p
                 aria-hidden="true"
-                data-parallax="-0.18"
-                data-parallax-axis="x"
-                className="hm-outline pointer-events-none absolute inset-x-[-40%] text-center font-editorial text-[3.25rem] leading-none whitespace-nowrap uppercase tracking-[0.16em] select-none sm:text-[5rem] lg:text-[6rem]"
+                className="hm-outline pointer-events-none absolute inset-x-0 px-xs text-center font-editorial text-[clamp(1.5rem,8.4vw,3.75rem)] leading-tight whitespace-nowrap uppercase tracking-[0.06em] select-none lg:text-[clamp(2.25rem,3.8vw,3.5rem)]"
               >
                 {textos.marcaDagua}
               </p>
@@ -224,7 +222,7 @@ export function ProductSpotlight({
               <div className="lg:relative lg:h-[400px] lg:w-[6rem] lg:shrink-0">
                 <h2
                   data-reveal="split"
-                  className="font-editorial text-[3rem] leading-none font-normal tracking-[0.06em] whitespace-nowrap text-brand sm:text-[4rem] lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:-rotate-90 lg:text-[5rem]"
+                  className="font-editorial text-[clamp(2.25rem,8vw,3rem)] leading-none font-normal tracking-[0.06em] whitespace-nowrap text-brand sm:text-[4rem] lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:-rotate-90 lg:text-[5rem]"
                 >
                   <span className="sr-only">{painel.titulo}</span>
                   <SplitText texto={painel.titulo} />

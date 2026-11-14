@@ -71,8 +71,6 @@ export type NavLink = { label: string; href: string };
 /** Menu principal (Header, nó 3:23). */
 export const navPrincipal: NavLink[] = [
   { label: "Produtos", href: "/produtos" },
-  // Sem página própria: abre o catálogo com o grupo de filtro "Ambiente" em foco.
-  { label: "Ambientes", href: "/produtos#filtro-ambiente" },
   { label: "Órgãos Públicos", href: "/orgaos-publicos" },
   { label: "Qualidade", href: "/qualidade" },
   { label: "Sobre", href: "/sobre" },

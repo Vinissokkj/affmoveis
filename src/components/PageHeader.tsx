@@ -29,29 +29,28 @@ export function PageHeader({
       data-tone="light"
       className="relative overflow-hidden border-b border-dashed border-cream bg-page text-primary print:hidden"
     >
-      {watermark && (
-        <span
-          aria-hidden="true"
-          data-parallax="-0.18"
-          data-parallax-axis="x"
-          className="hm-outline pointer-events-none absolute -top-2 right-4 font-editorial text-[7rem] leading-none tracking-[0.06em] select-none sm:text-[12rem] lg:text-[16rem]"
-        >
-          {watermark}
-        </span>
-      )}
-
-      <Container className="relative z-10 flex flex-col gap-md py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
-        <Breadcrumb items={breadcrumb} />
-        <Eyebrow numero={numero}>{eyebrow ?? title}</Eyebrow>
+      <Container className="relative overflow-hidden flex flex-col gap-md py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+        {watermark && (
+          <span
+            aria-hidden="true"
+            className="hm-outline pointer-events-none absolute top-1.5 right-4 max-w-[calc(100%-2rem)] text-right font-editorial text-[clamp(1.75rem,8vw,2.35rem)] leading-[1.08] tracking-[0.05em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(2.5rem,6.5vw,4.25rem)] lg:top-4 lg:right-8 lg:text-[clamp(4rem,5.5vw,6.25rem)]"
+          >
+            {watermark}
+          </span>
+        )}
+        <Breadcrumb items={breadcrumb} className="relative z-10 sm:max-w-[58%]" />
+        <Eyebrow numero={numero} className="relative z-10 sm:max-w-[58%]">
+          {eyebrow ?? title}
+        </Eyebrow>
         <h1
           data-reveal="split"
-          className="max-w-[960px] font-editorial text-[clamp(2rem,4.2vw,3.5rem)] leading-[1.12] font-normal uppercase tracking-[0.12em] text-primary"
+          className="relative z-10 max-w-[960px] font-editorial text-[clamp(1.6rem,4.2vw,3.5rem)] leading-[1.12] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
         >
           <span className="sr-only">{title}</span>
           <SplitText texto={title} />
         </h1>
         {description && (
-          <p data-reveal="up" className="max-w-[680px] type-body-lg text-secondary">
+          <p data-reveal="up" className="relative z-10 max-w-[680px] type-body-lg text-secondary">
             {description}
           </p>
         )}

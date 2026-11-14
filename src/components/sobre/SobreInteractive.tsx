@@ -621,7 +621,7 @@ export function ShowcaseFabril() {
       </div>
 
       {/* Miniaturas estáticas do parque e salas */}
-      <div className="grid grid-cols-3 divide-x divide-dashed divide-cream border-t border-dashed border-cream bg-page">
+      <div className="grid grid-cols-1 divide-y divide-dashed divide-cream border-t border-dashed border-cream bg-page sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div className="flex items-center gap-sm p-sm">
           <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-default bg-subtle">
             <Image

@@ -12,16 +12,15 @@ import { cn } from "@/lib/cn";
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-dashed border-cream bg-page text-primary print:hidden">
-      <span
-        aria-hidden="true"
-        className="hm-outline pointer-events-none absolute -right-4 -bottom-10 font-editorial text-[9rem] leading-none tracking-[0.06em] select-none sm:text-[14rem]"
-      >
-        AFF
-      </span>
-
-      <Container className="relative z-10 flex flex-col lg:border-x lg:border-dashed lg:border-cream">
+      <Container className="relative overflow-hidden flex flex-col lg:border-x lg:border-dashed lg:border-cream">
+        <span
+          aria-hidden="true"
+          className="hm-outline pointer-events-none absolute top-2 right-4 font-editorial text-[clamp(2.5rem,9vw,4rem)] leading-[1.08] tracking-[0.06em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,7vw,5rem)] lg:right-8"
+        >
+          AFF
+        </span>
         {/* Topo editorial do rodapé */}
-        <div className="flex flex-col justify-between gap-lg border-b border-dashed border-cream py-xl sm:flex-row sm:items-end">
+        <div className="relative z-10 flex flex-col justify-between gap-lg border-b border-dashed border-cream py-xl sm:flex-row sm:items-end">
           <div className="flex flex-col gap-sm">
             <Image
               src="/images/logo-aff.webp"

@@ -89,7 +89,7 @@ export function LinesShowcase({
           <h2
             id="linhas-titulo"
             data-reveal="split"
-            className="max-w-[900px] font-editorial text-[1.875rem] leading-[1.18] font-normal uppercase tracking-[0.1em] text-primary sm:text-[2.5rem] lg:text-[3.25rem]"
+            className="max-w-[900px] font-editorial text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.18] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
           >
             <span className="sr-only">{textos.titulo}</span>
             <SplitText texto={textos.titulo} />
@@ -102,7 +102,7 @@ export function LinesShowcase({
             ref={listaRef}
             role="group"
             aria-label="Linhas de mobiliário"
-            className="no-scrollbar relative -mb-px flex gap-lg overflow-x-auto sm:gap-xl"
+            className="relative -mb-px flex flex-wrap gap-x-md gap-y-xs lg:flex-nowrap lg:gap-xl"
           >
             {abas.map((t, i) => (
               <button
@@ -111,9 +111,11 @@ export function LinesShowcase({
                 aria-pressed={i === abaAtiva}
                 onClick={() => trocarAba(i)}
                 className={cn(
-                  "min-h-11 shrink-0 pb-sm whitespace-nowrap transition-colors duration-300",
+                  "min-h-11 shrink-0 border-b-2 pb-sm whitespace-nowrap transition-colors duration-300 lg:border-b-0",
                   CAPS,
-                  i === abaAtiva ? "text-brand" : "text-secondary hover:text-primary",
+                  i === abaAtiva
+                    ? "border-brand text-brand"
+                    : "border-transparent text-secondary hover:text-primary",
                 )}
               >
                 {t.titulo}
@@ -122,7 +124,7 @@ export function LinesShowcase({
             <span
               ref={tintaRef}
               aria-hidden="true"
-              className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 block h-0.5 w-0 bg-brand"
+              className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-0.5 w-0 bg-brand lg:block"
             />
           </div>
         </div>

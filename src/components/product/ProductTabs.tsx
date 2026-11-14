@@ -64,7 +64,7 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
         role="tablist"
         aria-label="Detalhes do produto"
         onKeyDown={onKeyDown}
-        className="no-scrollbar relative -mx-md flex gap-xl overflow-x-auto border-b border-default px-md md:mx-0 md:px-0"
+        className="relative flex flex-wrap gap-x-md gap-y-xs border-b border-default lg:gap-x-lg xl:flex-nowrap xl:gap-xl"
       >
         {tabs.map((t, i) => (
           <button
@@ -80,9 +80,11 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
             tabIndex={ativa === i ? 0 : -1}
             onClick={() => setAtiva(i)}
             className={cn(
-              "min-h-11 shrink-0 whitespace-nowrap px-2xs py-sm transition-colors duration-300",
+              "-mb-px min-h-11 shrink-0 border-b-[3px] whitespace-nowrap px-2xs py-sm transition-colors duration-300 xl:mb-0 xl:border-b-0",
               CAPS,
-              ativa === i ? "text-brand" : "text-secondary hover:text-primary",
+              ativa === i
+                ? "border-brand text-brand"
+                : "border-transparent text-secondary hover:text-primary",
             )}
           >
             {t.label}
@@ -91,7 +93,7 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
         <span
           ref={inkRef}
           aria-hidden="true"
-          className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 h-[3px] bg-brand"
+          className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-[3px] bg-brand xl:block"
         />
       </div>
 

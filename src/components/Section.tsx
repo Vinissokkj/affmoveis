@@ -90,7 +90,7 @@ export function SectionHeading({
       <h2
         id={id}
         data-reveal="split"
-        className="font-editorial text-[1.875rem] leading-[1.15] font-normal uppercase tracking-[0.12em] text-primary sm:text-[2.5rem] lg:text-[3rem]"
+        className="font-editorial text-[clamp(1.5rem,4.5vw,3rem)] leading-[1.15] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
       >
         <span className="sr-only">{title}</span>
         <SplitText texto={title} />
