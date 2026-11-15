@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CAPS, LINK_TRACO, Traco } from "@/components/home/EditorialTitle";
 import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { coresEstrutura, coresTampo, type Produto } from "@/content/products";
+import { coresEstrutura, coresTampo, produtoHref, type Produto } from "@/content/products";
 import { cn } from "@/lib/cn";
 
 /**
@@ -70,7 +70,7 @@ export function ProductCard({
             }}
           />
           <Link
-            href={`/produtos/${produto.slug}`}
+            href={produtoHref(produto.slug)}
             className={cn(LINK_TRACO, "justify-center text-primary hover:text-link")}
           >
             <span>

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteUrl}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${siteUrl}/produtos`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${siteUrl}/produtos/destaques`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${siteUrl}/orgaos-publicos`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/qualidade`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${siteUrl}/sobre`, changeFrequency: "yearly", priority: 0.6 },

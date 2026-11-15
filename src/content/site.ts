@@ -91,6 +91,7 @@ export const rodape: FooterColumn[] = [
     titulo: "Produtos",
     itens: [
       // Linhas do catálogo real da empresa (o Figma tinha rótulos de exemplo: "Móveis de aço", "Gôndolas e comercial"…).
+      { label: "Destaques", href: "/produtos/destaques" },
       { label: "Linha infantil", href: "/produtos?faixa=educacao-infantil" },
       { label: "Conjuntos escolares", href: "/produtos?categoria=conjunto-escolar" },
       { label: "Cadeiras universitárias", href: "/produtos?categoria=cadeira-universitaria" },
