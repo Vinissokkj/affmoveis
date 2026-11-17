@@ -133,8 +133,8 @@ export const homeEditorial = {
       selo: "Indústria própria",
       destaque: diferenciais.itens[1].texto,
       imagem: {
-        src: "/images/home/metalurgia-fabril.webp",
-        alt: "Conformação e dobra de precisão em chapas e estruturas metálicas na indústria AFF Móveis",
+        src: "/images/home/collage-roxo.webp",
+        alt: "Conjuntos escolares AFF Móveis em sala de aula de educação infantil",
       },
       itens: [
         { titulo: diferenciais.itens[2].titulo, texto: diferenciais.itens[2].texto },

@@ -48,8 +48,8 @@ export default function QualidadePage() {
         <div className="grid gap-xl lg:grid-cols-12 lg:items-center">
           <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover lg:col-span-5">
             <Image
-              src="/images/home/metalurgia-fabril.webp"
-              alt="Conformação e dobra de chapas e estruturas metálicas na planta industrial da AFFMOVEIS"
+              src="/images/home/collage-sala.webp"
+              alt="Conjuntos escolares AFFMOVEIS instalados em sala de aula"
               fill
               preload
               sizes="(min-width: 1024px) 40vw, 100vw"

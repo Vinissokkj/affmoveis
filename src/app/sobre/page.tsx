@@ -32,8 +32,8 @@ const TRES_ETAPAS = [
     subtitulo: "Metalurgia & Aço SAE 1006",
     texto:
       "Corte, dobra e soldagem de tubos metalon SAE/ABNT 1006 (parede de 1,6 mm) e chapas estruturais executados internamente na planta fabril.",
-    imagem: "/images/home/metalurgia-fabril.webp",
-    alt: "Conformação e dobra de chapas e tubos de aço SAE/ABNT 1006 na indústria AFFMOVEIS",
+    imagem: "/images/home/collage-sala.webp",
+    alt: "Conjuntos escolares AFFMOVEIS com estrutura em tubo de aço instalados em sala de aula",
   },
   {
     numero: "02",
@@ -50,8 +50,8 @@ const TRES_ETAPAS = [
     subtitulo: "Marcenaria & Montagem Final",
     texto:
       "Produção própria de tampos e assentos em madeira de reflorestamento com fórmica de alta pressão ou resina ABS/polipropileno.",
-    imagem: "/images/home/marcenaria-industrial.webp",
-    alt: "Usinagem e acabamento de tampos em madeira de reflorestamento na marcenaria própria",
+    imagem: "/images/home/collage-roxo.webp",
+    alt: "Conjuntos AFFMOVEIS com tampos e assentos montados em sala de aula",
   },
 ];
 

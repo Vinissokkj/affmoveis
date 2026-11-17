@@ -507,29 +507,29 @@ export function PainelCredenciais() {
 
 /**
  * Seletor de imagem em alta definição do Hero da página Sobre, permitindo alternar entre
- * Metalurgia (Corte e Dobra), Marcenaria Industrial e Ambiente Escolar.
+ * fotos reais de salas de aula e detalhes dos móveis AFFMOVEIS.
  */
 const GALERIA_SOBRE = [
   {
-    id: "metalurgia",
-    rotulo: "01 · Metalurgia & Dobra",
-    src: "/images/home/metalurgia-fabril.webp",
-    alt: "Conformação e dobra de precisão em chapas e estruturas metálicas na fábrica da AFFMOVEIS",
-    legenda: "Conformação e dobra de precisão em chapas e estruturas metálicas.",
-  },
-  {
-    id: "marcenaria",
-    rotulo: "02 · Marcenaria Própria",
-    src: "/images/home/marcenaria-industrial.webp",
-    alt: "Usinagem e acabamento de tampos e componentes em madeira na marcenaria própria",
-    legenda: "Usinagem e acabamento de tampos e componentes em madeira de reflorestamento.",
-  },
-  {
-    id: "ambiente",
-    rotulo: "03 · Ambiente Escolar",
+    id: "sala",
+    rotulo: "01 · Sala de aula",
     src: "/images/home/hero-ambiente.webp",
-    alt: "Sala de aula equipada com conjuntos escolares padronizados da AFFMOVEIS",
-    legenda: "Mobiliário padronizado pronto para salas de aula, bibliotecas e instituições.",
+    alt: "Sala de aula equipada com mesas hexagonais brancas e cadeiras azuis da AFFMOVEIS",
+    legenda: "Mesas hexagonais e cadeiras AFFMOVEIS instaladas em sala de aula.",
+  },
+  {
+    id: "infantil",
+    rotulo: "02 · Linha infantil",
+    src: "/images/home/collage-sala.webp",
+    alt: "Conjuntos AFFMOVEIS coloridos em sala de aula de educação infantil",
+    legenda: "Conjuntos coloridos AFFMOVEIS em sala de educação infantil.",
+  },
+  {
+    id: "detalhe",
+    rotulo: "03 · Detalhe e acabamento",
+    src: "/images/home/detail-macro.webp",
+    alt: "Detalhe do Conjunto Cirandinha (AFF 08) da AFFMOVEIS",
+    legenda: "Detalhe do Conjunto Cirandinha (AFF 08).",
   },
 ];
 
@@ -562,7 +562,7 @@ export function ShowcaseFabril() {
         <div
           className="flex flex-wrap gap-xs"
           role="tablist"
-          aria-label="Imagens do processo e ambientes"
+          aria-label="Fotos dos móveis instalados"
           onKeyDown={aoTeclar}
         >
           {GALERIA_SOBRE.map((v, i) => {
@@ -626,45 +626,45 @@ export function ShowcaseFabril() {
           <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-default bg-subtle">
             <Image
               src="/images/home/detail-macro.webp"
-              alt="Acabamento epóxi-pó e fórmica"
+              alt="Detalhe do Conjunto Cirandinha (AFF 08)"
               fill
               sizes="48px"
               className="object-cover"
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Aço SAE/ABNT 1006</p>
-            <p className="truncate text-xs text-secondary">Parede 1,6 mm</p>
+            <p className="truncate text-xs font-semibold text-primary">Conjunto Cirandinha</p>
+            <p className="truncate text-xs text-secondary">AFF 08 · Linha infantil</p>
           </div>
         </div>
         <div className="flex items-center gap-sm p-sm">
           <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-default bg-subtle">
             <Image
               src="/images/home/collage-sala.webp"
-              alt="Conjuntos padronizados em sala"
+              alt="Conjuntos escolares coloridos AFFMOVEIS em sala de aula"
               fill
               sizes="48px"
               className="object-cover"
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Pintura Epóxi-Pó</p>
-            <p className="truncate text-xs text-secondary">Epóxi-pó</p>
+            <p className="truncate text-xs font-semibold text-primary">Conjuntos escolares</p>
+            <p className="truncate text-xs text-secondary">Instalados em sala de aula</p>
           </div>
         </div>
         <div className="flex items-center gap-sm p-sm">
           <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-default bg-subtle">
             <Image
               src="/images/home/welcome-ambiente.webp"
-              alt="Ambiente escolar completo"
+              alt="Mesa hexagonal e cadeiras AFFMOVEIS em ambiente escolar"
               fill
               sizes="48px"
               className="object-cover"
             />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Desde 1986</p>
-            <p className="truncate text-xs text-secondary">Indústria própria</p>
+            <p className="truncate text-xs font-semibold text-primary">Mesas hexagonais</p>
+            <p className="truncate text-xs text-secondary">Ambiente escolar</p>
           </div>
         </div>
       </div>
