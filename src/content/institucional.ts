@@ -53,14 +53,14 @@ export const qualidade = {
       { titulo: "Tratamento térmico", texto: "Etapa de preparação do metal antes do acabamento." },
       { titulo: "Pintura e galvanoplastia", texto: "Revestimento das peças metálicas para acabamento e proteção." },
       { titulo: "Marcenaria", texto: "Produção de tampos, assentos e componentes em madeira." },
-      { titulo: "Montagem e conferência", texto: "Montagem final do móvel antes da entrega. [confirmar etapas de inspeção]" },
+      { titulo: "Montagem e conferência", texto: "Montagem final do móvel antes da entrega." },
     ],
   },
   /** Declarado pela empresa no catálogo publicado no Instagram (jan/2023). Ver catálogo oficial. */
   especificacoes: {
     eyebrow: "Materiais",
     titulo: "Especificações dos nossos móveis",
-    fonte: "Fonte: catálogo AFF Móveis Escolares (2023). [confirmar se as especificações continuam válidas]",
+    fonte: "Fonte: catálogo AFF Móveis Escolares.",
     itens: [
       {
         titulo: "Estrutura em aço",
@@ -79,7 +79,7 @@ export const qualidade = {
         texto: "Assentos, encostos, ponteiras e ganchos em polipropileno reciclado; tampos em ABS, resistentes a impacto, tração e abrasão.",
       },
     ],
-    coresEstrutura: "Amarelo, Azul, Verde, Lilás, Laranja e Vermelho",
+    coresEstrutura: "A estrutura é pintada em branco, cinza, grafite ou preto. Assentos, encostos e tampos em resina estão disponíveis em amarelo, azul, verde, lilás, laranja e vermelho.",
   },
   tamanhos: {
     titulo: "Tamanhos disponíveis",
@@ -245,7 +245,7 @@ export const faq = {
         {
           pergunta: "Posso escolher as cores?",
           resposta: [
-            "Sim. As cores disponíveis são amarelo, azul, verde, lilás, laranja e vermelho. Indique as cores desejadas no pedido de orçamento.",
+            "Sim. A estrutura é pintada em branco, cinza, grafite ou preto. Assentos, encostos e tampos em resina estão disponíveis em amarelo, azul, verde, lilás, laranja e vermelho. Indique as cores desejadas no pedido de orçamento.",
           ],
         },
         {

@@ -30,8 +30,6 @@
   --white: #ffffff;
   --green-700: #157347;
   --red-700: #b42318;
-  --purple-500: #8e5cc2;
-  --orange-500: #f07c1a;
 
   /* ---------- Cores semânticas (100% Tema Claro) ---------- */
   --color-bg-page: var(--white);

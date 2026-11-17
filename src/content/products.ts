@@ -13,6 +13,8 @@
  *
  * Medidas por modelo, garantia, normas por produto, ata e fotos: PENDENTES (não inventar).
  */
+import { empresa } from "./site";
+
 
 /* ------------------------------------------------------------------ */
 /* Taxonomia (grupos de filtro do Catálogo, nó 5:27)                    */
@@ -52,12 +54,10 @@ export const materiais = [
 export type Cor = Opcao & { amostra: string };
 
 export const coresEstrutura = [
-  { slug: "amarelo", nome: "Amarelo", amostra: "var(--yellow-500)" },
-  { slug: "azul", nome: "Azul", amostra: "var(--blue-500)" },
-  { slug: "verde", nome: "Verde", amostra: "var(--green-700)" },
-  { slug: "lilas", nome: "Lilás", amostra: "var(--purple-500)" },
-  { slug: "laranja", nome: "Laranja", amostra: "var(--orange-500)" },
-  { slug: "vermelho", nome: "Vermelho", amostra: "var(--red-700)" },
+  { slug: "branco", nome: "Branco", amostra: "var(--white)" },
+  { slug: "cinza", nome: "Cinza", amostra: "var(--gray-300)" },
+  { slug: "grafite", nome: "Grafite", amostra: "var(--gray-600)" },
+  { slug: "preto", nome: "Preto", amostra: "var(--gray-900)" },
 ] as const satisfies readonly Cor[];
 
 /** Cores de tampo/assento por modelo ainda não informadas (legendas do catálogo ilegíveis). */
@@ -72,14 +72,9 @@ export type CorTampoSlug = string;
 /** Linhas de produto do catálogo da empresa. Usadas como `?categoria=` no catálogo. */
 export const linhas = [
   {
-    slug: "infantil-resina",
-    nome: "Linha Infantil em Resina",
-    descricao: "Conjuntos coletivos com cadeiras em resina para a Educação Infantil, do maternal ao juvenil.",
-  },
-  {
-    slug: "infantil-formica",
-    nome: "Linha Infantil em Fórmica",
-    descricao: "Conjuntos coletivos com tampo em fórmica para a Educação Infantil, do maternal ao juvenil.",
+    slug: "infantil",
+    nome: "Linha Infantil",
+    descricao: "Conjuntos coletivos em resina e fórmica para a Educação Infantil, do maternal ao juvenil.",
   },
   {
     slug: "conjunto-escolar",
@@ -93,8 +88,8 @@ export const linhas = [
   },
   {
     slug: "cadeira-universitaria",
-    nome: "Cadeiras Universitárias",
-    descricao: "Cadeiras universitárias com prancheta, do ensino fundamental ao universitário.",
+    nome: "Cadeiras Universitárias e Longarinas",
+    descricao: "Cadeiras universitárias com prancheta, longarinas, cadeiras avulsas e banco para laboratório.",
   },
   {
     slug: "professor-e-armario",
@@ -105,11 +100,6 @@ export const linhas = [
     slug: "refeitorio",
     nome: "Conjuntos Refeitório",
     descricao: "Mesas e bancos ou cadeiras para refeitório, com e sem encosto.",
-  },
-  {
-    slug: "cadeiras-e-longarinas",
-    nome: "Cadeiras e Longarinas",
-    descricao: "Cadeiras avulsas, longarinas para recepção e banco para laboratório.",
   },
   {
     slug: "escritorio",
@@ -165,18 +155,7 @@ export type Produto = {
   exemplo: boolean;
 };
 
-const ESTRUTURA_TODAS: CorEstruturaSlug[] = ["amarelo", "azul", "verde", "lilas", "laranja", "vermelho"];
-
-const MEDIDAS_PENDENTES: [Medida[], Medida[]] = [
-  [
-    { rotulo: "Altura", valor: "[__] cm" },
-    { rotulo: "Largura", valor: "[__] cm" },
-  ],
-  [
-    { rotulo: "Profundidade", valor: "[__] cm" },
-    { rotulo: "Peso", valor: "[__] kg" },
-  ],
-];
+const ESTRUTURA_TODAS: CorEstruturaSlug[] = ["branco", "cinza", "grafite", "preto"];
 
 /** Tabela "Tamanhos disponíveis" do catálogo (alturas de mesa e cadeira por faixa). */
 const MEDIDAS_POR_TAMANHO: [Medida[], Medida[]] = [
@@ -195,14 +174,14 @@ const MEDIDAS_POR_TAMANHO: [Medida[], Medida[]] = [
 ];
 
 const MATERIAIS_TEXTO =
-  "Estrutura em tubo metalon SAE/ABNT 1006 com parede de 1,6 mm e pintura eletrostática epóxi-pó. Tampos em compensado revestido em fórmica ou em ABS; assentos e encostos em polipropileno, conforme o modelo (catálogo da empresa, 2023). [confirmar materiais específicos deste modelo]";
+  "Estrutura em tubo metalon SAE/ABNT 1006 com parede de 1,6 mm e pintura eletrostática epóxi-pó. Tampos em compensado revestido em fórmica ou em ABS; assentos e encostos em polipropileno, conforme o modelo (catálogo da empresa, 2023).";
 
 const PENDENTES = {
   materiaisAcabamento: MATERIAIS_TEXTO,
   normas:
     "Pintura eletrostática epóxi-pó após preparação química do metal.",
   garantia: "Garantia de 1 ano.",
-  downloads: [{ rotulo: "Ficha técnica (PDF) [pendente]" }, { rotulo: "Desenho cotado [pendente]" }],
+  downloads: [{ rotulo: "Catálogo AFFMOVEIS (PDF)", href: empresa.catalogoPdf }],
 };
 
 const GALERIA_PADRAO: VistaGaleria[] = [
@@ -214,8 +193,7 @@ const GALERIA_PADRAO: VistaGaleria[] = [
 
 /** Padrões por linha: público e ambiente declarados (ou evidentes) no catálogo. */
 const PADRAO_LINHA: Record<LinhaSlug, { faixas: FaixaSlug[]; ambientes: AmbienteSlug[]; porTamanho: boolean }> = {
-  "infantil-resina": { faixas: ["educacao-infantil", "fundamental-i"], ambientes: ["sala-de-aula", "creche"], porTamanho: true },
-  "infantil-formica": { faixas: ["educacao-infantil", "fundamental-i"], ambientes: ["sala-de-aula", "creche"], porTamanho: true },
+  infantil: { faixas: ["educacao-infantil", "fundamental-i"], ambientes: ["sala-de-aula", "creche"], porTamanho: true },
   "conjunto-escolar": { faixas: ["fundamental-i", "fundamental-ii", "medio"], ambientes: ["sala-de-aula"], porTamanho: true },
   "cadeira-frontal": { faixas: [], ambientes: ["sala-de-aula"], porTamanho: false },
   "cadeira-universitaria": {
@@ -225,7 +203,6 @@ const PADRAO_LINHA: Record<LinhaSlug, { faixas: FaixaSlug[]; ambientes: Ambiente
   },
   "professor-e-armario": { faixas: [], ambientes: ["sala-de-aula", "administracao"], porTamanho: false },
   refeitorio: { faixas: [], ambientes: ["refeitorio"], porTamanho: false },
-  "cadeiras-e-longarinas": { faixas: [], ambientes: [], porTamanho: false },
   escritorio: { faixas: ["adulto-professor"], ambientes: ["administracao"], porTamanho: false },
 };
 
@@ -265,7 +242,7 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
     codigo,
     nome,
     resumo: nomeLinha,
-    descricao: `${nome} (${codigo}), da ${nomeLinha.toLowerCase().startsWith("linha") ? nomeLinha : `linha ${nomeLinha}`} do catálogo AFF Móveis Escolares. [completar descrição com o cliente]`,
+    descricao: `${nome} (${codigo}), da ${nomeLinha.toLowerCase().startsWith("linha") ? nomeLinha : `linha ${nomeLinha}`} do catálogo AFF Móveis Escolares.`,
     linha,
     faixas: extra.faixas ?? padrao.faixas,
     ambientes: extra.ambientes ?? padrao.ambientes,
@@ -274,12 +251,12 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
     coresTampo: [],
     emAta: false,
     tags: ["Fabricação própria"],
-    medidas: padrao.porTamanho ? MEDIDAS_POR_TAMANHO : MEDIDAS_PENDENTES,
+    medidas: padrao.porTamanho ? MEDIDAS_POR_TAMANHO : [[], []],
     medidasNota: padrao.porTamanho
-      ? "Alturas padrão de mesa e cadeira por tamanho, conforme o catálogo da empresa. [confirmar tamanhos disponíveis e demais medidas deste modelo]"
-      : "Medidas conforme ficha técnica do produto. [preencher com dados reais e incluir desenho cotado]",
+      ? "Alturas padrão de mesa e cadeira por tamanho, conforme o catálogo da empresa."
+      : "",
     ...PENDENTES,
-    imagem: extra.imagem,
+    imagem: extra.imagem ?? foto(slugify(`${codigo.replace(/ R$/, "R")} ${nome}`), codigo, nome),
     galeria: extra.galeria ?? GALERIA_PADRAO,
     relacionados: [],
     exemplo: false,
@@ -288,57 +265,26 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
 
 const lista: Produto[] = [
   // Linha infantil em resina — "Educação Infantil do maternal ao juvenil"
-  modelo("AFF 08", "Conjunto Cirandinha", "infantil-resina", {
+  modelo("AFF 08", "Conjunto Cirandinha", "infantil", {
     materiais: ["resina"],
     imagem: foto("aff-08-conjunto-cirandinha", "AFF 08", "Conjunto Cirandinha"),
-    galeria: [
-      {
-        rotulo: "Ambientada",
-        legenda: "Conjunto Cirandinha em sala de aula",
-        tom: "info",
-        src: "/images/produtos/aff-08-conjunto-cirandinha-ambientada.webp",
-        alt: "Conjunto Cirandinha (AFF 08) em sala de aula",
-      },
-      {
-        rotulo: "Roxo",
-        legenda: "Conjunto Cirandinha na cor roxa",
-        tom: "info",
-        src: "/images/produtos/aff-08-conjunto-cirandinha-roxo.webp",
-        alt: "Conjunto Cirandinha (AFF 08) na cor roxa",
-      },
-      {
-        rotulo: "Versátil",
-        legenda: "Conjunto Cirandinha em disposição versátil",
-        src: "/images/produtos/aff-08-conjunto-cirandinha-versatil.webp",
-        alt: "Conjunto Cirandinha (AFF 08) em disposição versátil",
-      },
-    ],
   }),
-  modelo("AFF 10", "Conjunto hexagonal", "infantil-resina", {
+  modelo("AFF 10", "Conjunto hexagonal", "infantil", {
     materiais: ["resina"],
     imagem: foto("aff-10-conjunto-hexagonal", "AFF 10", "Conjunto hexagonal"),
-    galeria: [
-      {
-        rotulo: "Variado",
-        legenda: "Conjunto hexagonal em várias cores",
-        tom: "info",
-        src: "/images/produtos/aff-10-conjunto-hexagonal-variado.webp",
-        alt: "Conjunto hexagonal (AFF 10) em várias cores",
-      },
-    ],
   }),
-  modelo("AFF 11", "Conjunto retangular", "infantil-resina", { materiais: ["resina"] }),
-  modelo("AFF 12", "Conjunto quadrado", "infantil-resina", {
+  modelo("AFF 11", "Conjunto retangular", "infantil", { materiais: ["resina"] }),
+  modelo("AFF 12", "Conjunto quadrado", "infantil", {
     materiais: ["resina"],
     imagem: foto("aff-12-conjunto-quadrado", "AFF 12", "Conjunto quadrado"),
   }),
-  modelo("AFF 12 R", "Conjunto redondo", "infantil-resina", { materiais: ["resina"] }),
+  modelo("AFF 12 R", "Conjunto redondo", "infantil", { materiais: ["resina"] }),
   // Linha infantil em fórmica
-  modelo("AFF 24", "Conjunto quadrado em fórmica", "infantil-formica"),
-  modelo("AFF 13", "Conjunto retangular em fórmica", "infantil-formica", {
+  modelo("AFF 24", "Conjunto quadrado em fórmica", "infantil"),
+  modelo("AFF 13", "Conjunto retangular em fórmica", "infantil", {
     imagem: foto("aff-13-conjunto-retangular-em-formica", "AFF 13", "Conjunto retangular em fórmica"),
   }),
-  modelo("AFF 22", "Conjunto hexagonal em fórmica", "infantil-formica", {
+  modelo("AFF 22", "Conjunto hexagonal em fórmica", "infantil", {
     imagem: foto("aff-22-conjunto-hexagonal-em-formica", "AFF 22", "Conjunto hexagonal em fórmica"),
   }),
   // Conjunto escolar — "Do juvenil ao adulto"
@@ -394,14 +340,6 @@ const lista: Produto[] = [
   }),
   modelo("AFF 62", "Armário com duas portas", "professor-e-armario", {
     imagem: foto("aff-62-armario-com-duas-portas", "AFF 62", "Armário com duas portas"),
-    galeria: [
-      {
-        rotulo: "Aberto",
-        legenda: "Armário com portas abertas",
-        src: "/images/produtos/aff-62-armario-com-duas-portas-aberto.webp",
-        alt: "Armário com duas portas (AFF 62) aberto",
-      },
-    ],
   }),
   modelo("AFF 64", "Estante colorida", "professor-e-armario", {
     ambientes: ["sala-de-aula", "creche", "biblioteca"],
@@ -409,14 +347,6 @@ const lista: Produto[] = [
   }),
   modelo("AFF 67", "Balcão sob medida", "professor-e-armario", {
     imagem: foto("aff-67-balcao-sob-medida", "AFF 67", "Balcão sob medida"),
-    galeria: [
-      {
-        rotulo: "Mesa Maker",
-        legenda: "Balcão / mesa maker sob medida",
-        src: "/images/produtos/aff-67-balcao-sob-medida-maker.webp",
-        alt: "Balcão sob medida (AFF 67) modelo mesa maker",
-      },
-    ],
   }),
   modelo("AFF 31", "Quadro sob medida", "professor-e-armario", { ambientes: ["sala-de-aula"] }),
   // Conjunto refeitório
@@ -431,15 +361,16 @@ const lista: Produto[] = [
   modelo("AFF 25", "Conjunto refeitório com encosto", "refeitorio"),
   modelo("AFF 46", "Conjunto refeitório com cadeira em resina", "refeitorio"),
   // Cadeiras e longarinas
-  modelo("AFF 16", "Longarina estofada", "cadeiras-e-longarinas", { ambientes: ["administracao"] }),
-  modelo("AFF 15", "Longarina em resina", "cadeiras-e-longarinas", { ambientes: ["administracao"] }),
-  modelo("AFF 52", "Banco para laboratório", "cadeiras-e-longarinas", { ambientes: ["laboratorio"] }),
-  modelo("AFF 71", "Cadeira em fórmica", "cadeiras-e-longarinas"),
-  modelo("AFF 27", "Cadeira estofada", "cadeiras-e-longarinas", {
-    imagem: foto("aff-27-cadeira-estofada", "AFF 27", "Cadeira estofada"),
+  modelo("AFF 16", "Longarina estofada", "cadeira-universitaria", { faixas: [], ambientes: ["administracao"] }),
+  modelo("AFF 15", "Longarina em resina", "cadeira-universitaria", { faixas: [], ambientes: ["administracao"] }),
+  modelo("AFF 52", "Banco para laboratório", "cadeira-universitaria", { faixas: [], ambientes: ["laboratorio"] }),
+  modelo("AFF 71", "Cadeira em fórmica", "cadeira-universitaria", { faixas: [], ambientes: [] }),
+  modelo("AFF 27", "Cadeira estofada", "cadeira-universitaria", {
+    faixas: [],
+    ambientes: [],
   }),
-  modelo("AFF 68", "Cadeira em resina infantil", "cadeiras-e-longarinas", { faixas: ["educacao-infantil"] }),
-  modelo("AFF 81", "Cadeira em resina adulto", "cadeiras-e-longarinas", { faixas: ["adulto-professor"] }),
+  modelo("AFF 68", "Cadeira em resina infantil", "cadeira-universitaria", { faixas: ["educacao-infantil"], ambientes: [] }),
+  modelo("AFF 81", "Cadeira em resina adulto", "cadeira-universitaria", { faixas: ["adulto-professor"], ambientes: [] }),
   // Linha escritório
   modelo("AFF 51", "Conjunto escritório", "escritorio", {
     imagem: foto("aff-51-conjunto-escritorio", "AFF 51", "Conjunto escritório"),

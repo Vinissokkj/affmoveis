@@ -74,7 +74,7 @@ export default function QualidadePage() {
         >
           <div className="flex flex-col gap-2xs">
             <p className={cn("text-brand", CAPS)}>Cores da estrutura</p>
-            <p className="type-body text-secondary">{qualidade.especificacoes.coresEstrutura}.</p>
+            <p className="type-body text-secondary">{qualidade.especificacoes.coresEstrutura}</p>
           </div>
           <ul className="flex flex-wrap gap-sm" aria-label="Paleta da estrutura metálica">
             {coresEstrutura.map((cor) => (

@@ -72,20 +72,25 @@ function TextoPendente({ children }: { children: string }) {
 }
 
 function abas(p: Produto) {
+  const temMedidas = p.medidas.some((col) => col.length > 0);
   return [
-    {
-      id: "medidas",
-      label: "Medidas técnicas",
-      content: (
-        <div className="flex flex-col gap-lg">
-          <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
-            <TabelaMedidas linhas={p.medidas[0]} />
-            <TabelaMedidas linhas={p.medidas[1]} />
+    ...(temMedidas
+      ? [
+      {
+        id: "medidas",
+        label: "Medidas técnicas",
+        content: (
+          <div className="flex flex-col gap-lg">
+            <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
+              <TabelaMedidas linhas={p.medidas[0]} />
+              <TabelaMedidas linhas={p.medidas[1]} />
+            </div>
+            {p.medidasNota && <p className="type-caption text-secondary">{p.medidasNota}</p>}
           </div>
-          <p className="type-caption text-secondary">{p.medidasNota}</p>
-        </div>
-      ),
-    },
+        ),
+      },
+        ]
+      : []),
     { id: "materiais", label: "Materiais e acabamento", content: <TextoPendente>{p.materiaisAcabamento}</TextoPendente> },
     { id: "normas", label: "Normas e conformidade", content: <TextoPendente>{p.normas}</TextoPendente> },
     { id: "garantia", label: "Garantia", content: <TextoPendente>{p.garantia}</TextoPendente> },

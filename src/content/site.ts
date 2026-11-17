@@ -43,8 +43,7 @@ export const empresa = {
   facebook: "https://www.facebook.com/affmoveisescolares/",
   instagram: "@affmoveis",
   /**
-   * Catálogo em PDF: coloque o arquivo neste caminho dentro de public/.
-   * Enquanto o arquivo não existir, o botão "Baixar catálogo (PDF)" leva a um 404.
+   * Catálogo oficial em PDF, servido de public/catalogo/ (arquivo já existe).
    */
   catalogoPdf: "/catalogo/catalogo-affmoveis.pdf",
 } as const;
