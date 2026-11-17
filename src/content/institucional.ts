@@ -141,7 +141,7 @@ export const contatoPagina = {
 export const privacidade = {
   titulo: "Política de privacidade",
   descricao: "Como tratamos os dados pessoais informados no site, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
-  atualizacao: "13 de novembro de 2026",
+  atualizacao: "16 de novembro de 2026",
 };
 
 /**

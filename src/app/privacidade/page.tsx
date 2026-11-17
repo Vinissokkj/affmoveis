@@ -93,16 +93,34 @@ export default function PrivacidadePage() {
                 políticas de privacidade dele.
               </p>
               <p>
-                No seu navegador ficam guardados apenas os itens do orçamento e o número do último pedido, para a página de
-                confirmação. Os dados pessoais não são salvos no navegador.
+                No seu navegador ficam guardados apenas os itens do orçamento e o resumo do último pedido (número, data, canal
+                e itens), para a página de confirmação. Esses dados não incluem informações pessoais. O link para reenviar a
+                mensagem, que contém seus dados de contato, fica só enquanto a aba estiver aberta.
               </p>
             </Bloco>
 
-            <Bloco id="compartilhamento" numero="05" titulo="5. Compartilhamento">
+            <Bloco id="armazenamento" numero="05" titulo="5. Armazenamento e prazo de guarda">
+              <p>
+                O site não armazena os dados do seu pedido de orçamento. Ao enviar, a mensagem segue pelo WhatsApp ou pelo
+                e-mail comercial da {empresa.nome}, e é nesses canais que ela fica guardada. No seu navegador ficam apenas os
+                itens do orçamento, sem dados pessoais; os dados de contato ficam só enquanto a aba estiver aberta.
+              </p>
+              <p>
+                Guardamos os pedidos de orçamento por até 12 meses após o último contato. Se o orçamento resultar em compra, os
+                dados passam a integrar os registros da venda e são mantidos pelo prazo exigido pela legislação fiscal, em
+                geral 5 anos. Você pode pedir a exclusão dos seus dados a qualquer momento pelo e-mail{" "}
+                <a href={`mailto:${exibir(contato.email)}`} className="text-link underline">
+                  {exibir(contato.email)}
+                </a>
+                .
+              </p>
+            </Bloco>
+
+            <Bloco id="compartilhamento" numero="06" titulo="6. Compartilhamento">
               <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
             </Bloco>
 
-            <Bloco id="direitos" numero="06" titulo="6. Seus direitos">
+            <Bloco id="direitos" numero="07" titulo="7. Seus direitos">
               <p>Conforme o art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
               <ul>
                 <li>confirmação de que tratamos seus dados e acesso a eles;</li>
@@ -113,7 +131,7 @@ export default function PrivacidadePage() {
               </ul>
             </Bloco>
 
-            <Bloco id="contato-privacidade" numero="07" titulo="7. Como falar conosco sobre privacidade">
+            <Bloco id="contato-privacidade" numero="08" titulo="8. Como falar conosco sobre privacidade">
               <p>
                 Para exercer seus direitos ou tirar dúvidas sobre privacidade, use o e-mail{" "}
                 <a href={`mailto:${exibir(contato.email)}`} className="text-link underline">
@@ -123,7 +141,7 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="alteracoes" numero="08" titulo="8. Alterações nesta política">
+            <Bloco id="alteracoes" numero="09" titulo="9. Alterações nesta política">
               <p>Esta política pode ser atualizada. A data da última atualização fica sempre no topo desta página.</p>
             </Bloco>
           </div>
