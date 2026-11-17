@@ -218,13 +218,6 @@ const PENDENTES = {
   downloads: [{ rotulo: "Catálogo AFFMOVEIS (PDF)", href: empresa.catalogoPdf }],
 };
 
-const GALERIA_PADRAO: VistaGaleria[] = [
-  { rotulo: "Frontal", legenda: "Foto frontal (fundo branco)" },
-  { rotulo: "Lateral", legenda: "Foto lateral (fundo branco)" },
-  { rotulo: "Detalhe", legenda: "Foto de detalhe" },
-  { rotulo: "Ambientada", legenda: "Foto ambientada", tom: "info" },
-];
-
 /** Padrões por linha: público e ambiente declarados (ou evidentes) no catálogo. */
 const PADRAO_LINHA: Record<LinhaSlug, { faixas: FaixaSlug[]; ambientes: AmbienteSlug[]; porTamanho: boolean }> = {
   infantil: { faixas: ["educacao-infantil", "fundamental-i"], ambientes: ["sala-de-aula", "creche"], porTamanho: true },
@@ -296,7 +289,8 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
       : "",
     ...PENDENTES,
     imagem: extra.imagem ?? foto(slugify(`${codigo.replace(/ R$/, "R")} ${nome}`), codigo, nome),
-    galeria: extra.galeria ?? GALERIA_PADRAO,
+    // Só fotos reais: sem vistas de placeholder (frontal, lateral, ambientada) enquanto não houver fotos.
+    galeria: extra.galeria ?? [],
     relacionados: [],
     exemplo: false,
   };

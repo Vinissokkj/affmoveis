@@ -24,8 +24,10 @@ export function ProductGallery({
     src: imagem?.src,
     alt: imagem?.alt,
   };
+  // Mostra só vistas com foto real; placeholders não aparecem como miniatura.
+  const reais = vistas.filter((v) => v.src);
   const [atual, setAtual] = useState<number | null>(null);
-  const vista = atual === null ? principal : vistas[atual];
+  const vista = atual === null ? principal : reais[atual];
 
   return (
     <div data-reveal="up" className="flex flex-col gap-sm lg:w-[640px] lg:shrink-0">
@@ -44,9 +46,9 @@ export function ProductGallery({
           className="aspect-[640/520] w-full"
         />
       </div>
-      {vistas.length > 0 && (
+      {reais.length > 0 && (
         <ul className="grid grid-cols-4 gap-sm" aria-label="Outras fotos">
-          {vistas.map((v, i) => (
+          {reais.map((v, i) => (
             <li key={v.rotulo}>
               <button
                 type="button"
