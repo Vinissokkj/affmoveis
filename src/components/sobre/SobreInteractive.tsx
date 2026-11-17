@@ -74,7 +74,7 @@ const CAPACIDADES: CapacidadeFabril[] = [
     detalheFicha: "Fornecimento para secretarias de educação, prefeituras e órgãos públicos desde 1986.",
     titulo: "Atendimento a Licitações e Atas",
     descricao:
-      "Documentação cadastral, fichas técnicas e histórico de fornecimento para compras públicas e adesão a atas.",
+      "Fornecimento para compras públicas, por licitação e adesão a atas.",
     icone: "atas",
   },
 ];

@@ -307,7 +307,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
       </div>
 
       <p className="type-caption text-secondary">
-        Atendimento direto da fábrica em Rio de Janeiro · Respondemos em até 1 dia útil. [confirmar prazo]
+        Atendimento direto da fábrica em Rio de Janeiro · Respondemos em até 1 hora no horário de atendimento.
       </p>
     </form>
   );

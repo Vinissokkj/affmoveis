@@ -34,7 +34,7 @@ export const diferenciais = {
     },
     {
       titulo: "Padronização normativa",
-      texto: "Produtos desenvolvidos conforme as normas aplicáveis ao mobiliário escolar. [confirmar NBRs]",
+      texto: "Produtos desenvolvidos com padrão de fabricação definido para o mobiliário escolar.",
     },
     {
       titulo: "Experiência com o setor público",
@@ -46,8 +46,8 @@ export const diferenciais = {
 export const orgaosPublicos = {
   eyebrow: "Para órgãos públicos",
   titulo: "Compra pública sem retrabalho",
-  texto: "Reunimos certidões, atestados de capacidade técnica e atas vigentes em um só lugar.",
-  cta: { label: "Acessar documentos para licitação", href: "/orgaos-publicos#documentos" },
+  texto: "Veja como comprar da AFFMOVEIS por licitação, do catálogo à proposta formal.",
+  cta: { label: "Como comprar de nós", href: "/orgaos-publicos#como-comprar" },
 };
 
 export const comoFunciona = {
@@ -56,7 +56,7 @@ export const comoFunciona = {
   passos: [
     { titulo: "Escolha os itens", texto: "Monte sua lista no catálogo, com quantidades e cores." },
     { titulo: "Informe seus dados", texto: "Órgão ou empresa, CNPJ, cidade e prazo desejado." },
-    { titulo: "Receba a proposta", texto: "Nossa equipe responde em até 1 dia útil. [confirmar prazo]" },
+    { titulo: "Receba a proposta", texto: "Nossa equipe responde em até 1 hora no horário de atendimento." },
   ],
 };
 

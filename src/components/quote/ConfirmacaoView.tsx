@@ -75,7 +75,7 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
                     Orçamento nº <span className="whitespace-nowrap">{envio.numero}</span> recebido
                   </h1>
                   <p className="type-body text-secondary">
-                    Nossa equipe comercial responde em até 1 dia útil com a proposta formal. [confirmar prazo]
+                    Nossa equipe comercial responde em até 1 hora no horário de atendimento com a proposta formal.
                   </p>
                 </div>
               </div>

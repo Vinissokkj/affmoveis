@@ -48,7 +48,7 @@ O chip tem 38 px de altura no Figma, abaixo dos 44 px exigidos. A altura visual 
 ### Header no celular e tablet (< 1024 px)
 - O menu vira um botão ☰ (44 × 44 px) que abre um painel com os links, um por linha, e fecha com Esc ou ao clicar num link.
 - O botão do orçamento fica sempre visível; abaixo de 640 px o texto encurta para “Orçamento (n)”.
-- Na barra superior, “Fabricante no Rio de Janeiro desde 1996” só aparece a partir de 768 px.
+- Na barra superior, “Fabricante no Rio de Janeiro desde 1986” só aparece a partir de 768 px.
 - O logo usa H4 abaixo de 640 px e H3 a partir daí.
 - Há um link “Pular para o conteúdo”, visível só com o foco do teclado, que leva a `#conteudo`.
 
@@ -192,7 +192,7 @@ Cada linha da tabela vira um bloco: produto, depois "Cor: …", e por fim a quan
 - **Open Graph** com `pt_BR` e "AFFMOVEIS". O Next substitui o `openGraph` em vez de mesclar, por isso as páginas usam `openGraphBase` (`src/lib/seo.ts`).
 - **`sitemap.xml`** lista Home, Catálogo e os produtos. **`robots.txt`** bloqueia `/orcamento` e `/design-system`. Orçamento, confirmação e 404 têm `noindex`.
 - **Dados estruturados (JSON-LD), com `<` escapado como recomenda a documentação do Next:**
-  - *Organization* no layout: nome, cidade, UF, fundação em 1996-08. Telefone, e-mail e CNPJ entram sozinhos quando deixarem de estar pendentes.
+  - *Organization* no layout: nome, cidade, UF, fundação em 1986. Telefone, e-mail e CNPJ entram sozinhos quando deixarem de estar pendentes.
   - *Product* em cada produto: nome, código (sku), descrição sem os trechos `[…]`, categoria e marca. **Sem preço e sem `offers`**, porque o site não tem preço público.
 
 ### Página 404 em português
@@ -226,7 +226,7 @@ O favicon padrão do `create-next-app` (logo do Next) foi removido. Falta o íco
 
 ### Dados públicos da empresa
 O cliente pediu para pesquisar a empresa na internet e preencher as páginas que davam 404.
-- **Fonte principal:** cadastro da Receita Federal — CNPJ 01.407.676/0001-67, razão social, fundação em 1996, porte, endereço e telefone.
+- **Fonte principal:** cadastro da Receita Federal — CNPJ 01.407.676/0001-67, razão social, início de atividades em 1996 no cadastro (o cliente confirmou fundação em 1986), porte, endereço e telefone.
 - **E-mail:** encontrado só num diretório. Passou a ser o e-mail padrão do site quando `NEXT_PUBLIC_EMAIL_COMERCIAL` está vazio. ⚠️ Confirmar antes de publicar.
 - **Nenhuma certificação** da empresa foi encontrada, e nada foi afirmado.
 - **Nenhum dado pessoal** de sócios foi usado.
@@ -237,7 +237,7 @@ Seguem o padrão visual do site: faixa de título (novo componente `PageHeader`)
 - **`/qualidade`:** processo produtivo (as mesmas etapas aprovadas no Figma), o requisito geral (ABNT NBR 14006 + certificação compulsória do Inmetro, Portaria nº 401/2020) e a certificação da empresa como `[confirmar]`.
 - **`/orgaos-publicos`:** âncoras `#documentos`, `#atas` e `#como-comprar` usadas pelo rodapé. Dados para cadastro de fornecedor, documentos sob solicitação, histórico de fornecimento e passos para comprar.
 - **`/contato`:** telefone, e-mail, WhatsApp (quando configurado), endereço com link para o mapa e uma chamada para o "Meu Orçamento". **Sem formulário próprio** (LGPD: o site só coleta dados no formulário do design).
-- **`/privacidade`:** texto-base de política LGPD que descreve o comportamento real do site (sem cookies de rastreamento, sem servidor guardando dados, envio por WhatsApp/e-mail). Encarregado (DPO) e prazo de guarda como `[confirmar]`. **Precisa de revisão jurídica.**
+- **`/privacidade`:** texto-base de política LGPD que descreve o comportamento real do site (sem cookies de rastreamento, sem servidor guardando dados, envio por WhatsApp/e-mail). Seções de encarregado (DPO) e prazo de guarda removidas a pedido do cliente. **Precisa de revisão jurídica.**
 
 ### Outras mudanças
 - Removida a página temporária `/design-system` (e a regra dela no robots).

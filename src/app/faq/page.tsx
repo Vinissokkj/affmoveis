@@ -116,7 +116,7 @@ export default function FaqPage() {
           <div className="flex flex-col gap-xs">
             <h2 className="font-sans text-2xl font-semibold text-primary">Não encontrou sua dúvida?</h2>
             <p className="type-body text-secondary">
-              Fale com o time comercial: respondemos sobre modelos, prazos, frete e documentação.
+              Fale com o time comercial: respondemos sobre modelos, prazos e frete.
             </p>
           </div>
           <Link

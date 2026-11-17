@@ -34,7 +34,7 @@ export const sobre = {
       },
       {
         titulo: "Instalação e reparação",
-        texto: "Instalação de armários e divisórias e reparação de mobiliário também constam entre as atividades registradas da empresa. [confirmar se são oferecidas]",
+        texto: "Instalação de armários e divisórias e reparação de mobiliário.",
       },
     ],
   },
@@ -68,7 +68,7 @@ export const qualidade = {
       },
       {
         titulo: "Pintura epóxi-pó",
-        texto: "Pintura eletrostática epóxi-pó após preparação química do metal, com ensaios de névoa salina e câmara úmida (NBR 8094 e 8095) certificados por organismo acreditado pelo Inmetro.",
+        texto: "Pintura eletrostática epóxi-pó após preparação química do metal,.",
       },
       {
         titulo: "Madeira e fórmica",
@@ -79,7 +79,7 @@ export const qualidade = {
         texto: "Assentos, encostos, ponteiras e ganchos em polipropileno reciclado; tampos em ABS, resistentes a impacto, tração e abrasão.",
       },
     ],
-    coresEstrutura: "Branco, Cinza, Grafite e Preto",
+    coresEstrutura: "Amarelo, Azul, Verde, Lilás, Laranja e Vermelho",
   },
   tamanhos: {
     titulo: "Tamanhos disponíveis",
@@ -92,39 +92,22 @@ export const qualidade = {
   normas: {
     eyebrow: "Normas e conformidade",
     titulo: "Requisitos do mobiliário escolar",
-    contexto: [
-      "Cadeiras e mesas para conjunto aluno individual têm requisitos de dimensões, ergonomia, estabilidade, resistência, durabilidade e segurança definidos pela norma ABNT NBR 14006.",
-      "Esses produtos também estão sujeitos à certificação compulsória do Inmetro, conforme os Requisitos de Avaliação da Conformidade aprovados pela Portaria Inmetro nº 401/2020.",
-    ],
+    contexto: [] as string[],
     daEmpresa:
-      "A pintura tem ensaios de névoa salina e câmara úmida (NBR 8094 e 8095) e a estrutura usa tubo SAE/ABNT 1006, conforme o catálogo da empresa. [confirmar quais produtos têm certificado de conformidade do Inmetro para conjunto aluno (NBR 14006)]",
+      "A estrutura usa tubo de aço SAE/ABNT 1006, conforme o catálogo da empresa.",
   },
   garantia: {
     titulo: "Garantia",
-    texto: "[confirmar prazo e condições de garantia]",
+    texto: "Garantia de 1 ano.",
   },
 };
 
 export const orgaosPublicos = {
   titulo: "Para órgãos públicos",
-  descricao: "Compra pública sem retrabalho: dados de cadastro, documentação e o caminho para comprar da AFFMOVEIS.",
-  documentos: {
-    eyebrow: "Documentos para licitação",
+  descricao: "Compra pública sem retrabalho: dados de cadastro e o caminho para comprar da AFFMOVEIS.",
+  fornecedor: {
+    eyebrow: "Cadastro de fornecedor",
     titulo: "Dados para cadastro de fornecedor",
-    nota: "Documentos de habilitação e técnicos são enviados pelo time comercial, sob solicitação.",
-    lista: [
-      "Cartão CNPJ",
-      "Certidões de regularidade fiscal e trabalhista",
-      "Atestados de capacidade técnica",
-      "Certificados de conformidade do Inmetro",
-      "Fichas técnicas e desenhos cotados",
-    ],
-    listaNota: "[confirmar com o cliente quais documentos estão disponíveis e atualizados]",
-  },
-  atas: {
-    eyebrow: "Atas de registro de preços",
-    titulo: "Adesão e registro de preços",
-    vigentes: "[confirmar atas de registro de preços vigentes, órgão gerenciador e itens]",
   },
   comoComprar: {
     eyebrow: "Como comprar de nós",
@@ -140,7 +123,7 @@ export const orgaosPublicos = {
       },
       {
         titulo: "Receba a proposta",
-        texto: "O time comercial responde com a proposta formal e a documentação solicitada. [confirmar prazo]",
+        texto: "O time comercial responde em até 1 hora no horário de atendimento com a proposta formal.",
       },
     ],
   },
@@ -159,8 +142,6 @@ export const privacidade = {
   titulo: "Política de privacidade",
   descricao: "Como tratamos os dados pessoais informados no site, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
   atualizacao: "13 de novembro de 2026",
-  encarregado: "[confirmar nome e e-mail do encarregado de dados (DPO)]",
-  retencao: "[confirmar por quanto tempo os pedidos de orçamento são guardados]",
 };
 
 /**
@@ -196,15 +177,15 @@ export const faq = {
           ],
         },
         {
-          pergunta: "O frete está incluído no orçamento?",
+          pergunta: "Como funciona o frete?",
           resposta: [
-            "As condições de frete são informadas na proposta, de acordo com o destino e o volume do pedido. [confirmar se o frete é incluso, cobrado à parte ou CIF/FOB]",
+            "As condições de frete são informadas na proposta, de acordo com o destino e o volume do pedido.",
           ],
         },
         {
           pergunta: "Qual é o prazo de entrega?",
           resposta: [
-            "O prazo depende dos modelos, da quantidade e da região de entrega, e é informado na proposta. [confirmar prazo médio de produção e entrega]",
+            "O prazo depende dos modelos, da quantidade e da região de entrega, e é informado na proposta. O prazo é de acordo com a demanda do pedido.",
           ],
         },
       ],
@@ -223,17 +204,17 @@ export const faq = {
         },
         {
           pergunta: "Em quanto tempo recebo a resposta?",
-          resposta: ["O time comercial responde em até 1 dia útil. [confirmar prazo]"],
+          resposta: ["O time comercial responde em até 1 hora no horário de atendimento."],
         },
         {
           pergunta: "Existe quantidade mínima por pedido?",
-          resposta: ["[confirmar se há pedido mínimo, em peças ou em valor]"],
+          resposta: ["Não há pedido mínimo, nem em peças nem em valor."],
         },
         {
           pergunta: "Quais são as formas de pagamento?",
           resposta: [
-            "As condições de pagamento são apresentadas na proposta. [confirmar formas de pagamento aceitas para empresas e escolas particulares]",
-            "Para órgãos públicos, o pagamento segue as regras do contrato ou da ata de registro de preços.",
+            "Aceitamos Pix, dinheiro e cartão. As condições de pagamento são apresentadas na proposta.",
+            "Para órgãos públicos, o pagamento segue as regras do contrato.",
           ],
         },
       ],
@@ -264,7 +245,7 @@ export const faq = {
         {
           pergunta: "Posso escolher as cores?",
           resposta: [
-            "Sim. A estrutura metálica é fabricada nas cores branco, cinza, grafite e preto. As cores de tampo e assento variam conforme o modelo e podem ser indicadas no pedido de orçamento.",
+            "Sim. As cores disponíveis são amarelo, azul, verde, lilás, laranja e vermelho. Indique as cores desejadas no pedido de orçamento.",
           ],
         },
         {
@@ -284,24 +265,18 @@ export const faq = {
     {
       id: "orgaos-publicos",
       eyebrow: "Compras públicas",
-      titulo: "Licitações e atas",
+      titulo: "Licitações",
       perguntas: [
         {
           pergunta: "Vocês vendem para prefeituras e órgãos públicos?",
           resposta: [
-            "Sim. Atendemos compras por licitação e por adesão a atas de registro de preços. No pedido de orçamento, indique o órgão, o CNPJ e, se houver, o número da ata ou do edital.",
+            "Sim. Atendemos compras por licitação. No pedido de orçamento, indique o órgão, o CNPJ e, se houver, o número do edital.",
           ],
         },
         {
-          pergunta: "Vocês enviam a documentação para licitação?",
+          pergunta: "Quais são os materiais dos móveis?",
           resposta: [
-            "Sim. Cartão CNPJ, certidões, atestados e fichas técnicas são enviados pelo time comercial sob solicitação. A lista completa está na página Órgãos Públicos.",
-          ],
-        },
-        {
-          pergunta: "Os móveis atendem às normas da ABNT e do Inmetro?",
-          resposta: [
-            "Os materiais seguem as especificações descritas na página de Qualidade, como tubo de aço SAE/ABNT 1006 e pintura com ensaios de névoa salina e câmara úmida (NBR 8094 e 8095). [confirmar quais produtos têm certificado do Inmetro para conjunto aluno (NBR 14006)]",
+            "Os materiais seguem as especificações descritas na página de Qualidade, como tubo de aço SAE/ABNT 1006 e pintura eletrostática epóxi-pó.",
           ],
         },
       ],
@@ -313,15 +288,15 @@ export const faq = {
       perguntas: [
         {
           pergunta: "Os móveis chegam montados?",
-          resposta: ["[confirmar se os móveis são entregues montados ou desmontados e se há serviço de montagem]"],
+          resposta: ["Sim. Os móveis são enviados montados. Quando necessário, a montagem no local é feita conforme a localidade."],
         },
         {
           pergunta: "Qual é a garantia dos móveis?",
-          resposta: ["[confirmar prazo e condições de garantia]"],
+          resposta: ["Os móveis têm garantia de 1 ano."],
         },
         {
           pergunta: "Vocês fornecem peças de reposição?",
-          resposta: ["[confirmar se há venda de peças de reposição (assentos, encostos, ponteiras, tampos)]"],
+          resposta: ["Sim. As peças de reposição são vendidas separadamente."],
         },
       ],
     },

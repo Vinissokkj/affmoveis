@@ -98,9 +98,8 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="compartilhamento" numero="05" titulo="5. Compartilhamento e retenção">
+            <Bloco id="compartilhamento" numero="05" titulo="5. Compartilhamento">
               <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
-              <p>Prazo de guarda das solicitações recebidas: {privacidade.retencao}</p>
             </Bloco>
 
             <Bloco id="direitos" numero="06" titulo="6. Seus direitos">
@@ -116,7 +115,7 @@ export default function PrivacidadePage() {
 
             <Bloco id="contato-privacidade" numero="07" titulo="7. Como falar conosco sobre privacidade">
               <p>
-                Encarregado pelo tratamento de dados: {privacidade.encarregado}. Enquanto isso, use o e-mail{" "}
+                Para exercer seus direitos ou tirar dúvidas sobre privacidade, use o e-mail{" "}
                 <a href={`mailto:${exibir(contato.email)}`} className="text-link underline">
                   {exibir(contato.email)}
                 </a>{" "}

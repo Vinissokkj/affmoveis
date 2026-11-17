@@ -9,7 +9,6 @@ import { whatsappUrl } from "@/lib/whatsapp";
 
 /** Quantidade inicial exibida no Figma (nó 7:70). */
 export const QUANTIDADE_INICIAL = 100;
-const NOTA_CORES = "Cores ilustrativas: [confirmar paleta real de fabricação]";
 
 export type ProductOptionsProps = {
   produto: {
@@ -47,7 +46,6 @@ export function ProductOptions({ produto, estruturas, tampos }: ProductOptionsPr
           options={estruturas}
           value={corEstrutura}
           onChange={setCorEstrutura}
-          note={NOTA_CORES}
         />
       )}
       {tampos.length > 0 && (
@@ -57,7 +55,6 @@ export function ProductOptions({ produto, estruturas, tampos }: ProductOptionsPr
           options={tampos}
           value={corTampo}
           onChange={setCorTampo}
-          note={NOTA_CORES}
         />
       )}
 

@@ -20,8 +20,9 @@ export const exibir = (dado: Dado): string => (isPendente(dado) ? dado.placehold
 
 /**
  * Dados cadastrais públicos — Receita Federal (consulta via BrasilAPI em 13/11/2026):
- * CNPJ 01.407.676/0001-67, situação ATIVA, início em 1996.
- * Confirmar com o cliente antes de publicar.
+ * CNPJ 01.407.676/0001-67, situação ATIVA. O cadastro da Receita mostra início em 1996,
+ * mas o cliente confirmou que a fundação foi em 1986 (valor usado em `fundacao`).
+ *
  */
 export const empresa = {
   nome: "AFFMOVEIS",
@@ -55,11 +56,11 @@ export const contato = {
   /** Telefone do cadastro na Receita Federal. */
   telefone: "(21) 2617-1709" as Dado,
   /**
-   * E-mail: a variável de ambiente tem prioridade. Sem ela, usa o e-mail publicado pela
-   * própria empresa no Instagram (arte "Fale conosco", 2021) — catálogo oficial.
+   * E-mail: a variável de ambiente tem prioridade. Sem ela, usa o e-mail comercial
+   * informado pelo cliente.
    */
-  email: (process.env.NEXT_PUBLIC_EMAIL_COMERCIAL?.trim() || "contato@aff-moveis.com.br") as Dado,
-  horario: pendente("[confirmar horário de atendimento]") as Dado,
+  email: (process.env.NEXT_PUBLIC_EMAIL_COMERCIAL?.trim() || "affmoveiscomercial@gmail.com") as Dado,
+  horario: "Segunda à quinta, das 07:00 às 17:00; sexta, das 07:00 às 16:00" as Dado,
   /** Só dígitos, com DDI (ex.: 5521999999999). */
   // Sem a variável de ambiente, usa o WhatsApp do Linktree oficial (linktr.ee/affmoveis): (21) 99807-3193.
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP?.trim() || "5521998073193") as Dado,
@@ -102,8 +103,6 @@ export const rodape: FooterColumn[] = [
   {
     titulo: "Órgãos públicos",
     itens: [
-      { label: "Documentos para licitação", href: "/orgaos-publicos#documentos" },
-      { label: "Atas de registro de preços", href: "/orgaos-publicos#atas" },
       { label: "Como comprar de nós", href: "/orgaos-publicos#como-comprar" },
       { label: "Perguntas frequentes", href: "/faq" },
     ],

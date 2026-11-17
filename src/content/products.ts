@@ -52,10 +52,12 @@ export const materiais = [
 export type Cor = Opcao & { amostra: string };
 
 export const coresEstrutura = [
-  { slug: "branco", nome: "Branco", amostra: "var(--white)" },
-  { slug: "cinza", nome: "Cinza", amostra: "var(--gray-300)" },
-  { slug: "grafite", nome: "Grafite", amostra: "var(--gray-600)" },
-  { slug: "preto", nome: "Preto", amostra: "var(--gray-900)" },
+  { slug: "amarelo", nome: "Amarelo", amostra: "var(--yellow-500)" },
+  { slug: "azul", nome: "Azul", amostra: "var(--blue-500)" },
+  { slug: "verde", nome: "Verde", amostra: "var(--green-700)" },
+  { slug: "lilas", nome: "Lilás", amostra: "var(--purple-500)" },
+  { slug: "laranja", nome: "Laranja", amostra: "var(--orange-500)" },
+  { slug: "vermelho", nome: "Vermelho", amostra: "var(--red-700)" },
 ] as const satisfies readonly Cor[];
 
 /** Cores de tampo/assento por modelo ainda não informadas (legendas do catálogo ilegíveis). */
@@ -163,7 +165,7 @@ export type Produto = {
   exemplo: boolean;
 };
 
-const ESTRUTURA_TODAS: CorEstruturaSlug[] = ["branco", "cinza", "grafite", "preto"];
+const ESTRUTURA_TODAS: CorEstruturaSlug[] = ["amarelo", "azul", "verde", "lilas", "laranja", "vermelho"];
 
 const MEDIDAS_PENDENTES: [Medida[], Medida[]] = [
   [
@@ -198,8 +200,8 @@ const MATERIAIS_TEXTO =
 const PENDENTES = {
   materiaisAcabamento: MATERIAIS_TEXTO,
   normas:
-    "Pintura com ensaios de névoa salina e câmara úmida (NBR 8094 e 8095), conforme o catálogo da empresa. [confirmar certificação do Inmetro e normas aplicáveis a este modelo]",
-  garantia: "[confirmar prazo e condições de garantia]",
+    "Pintura eletrostática epóxi-pó após preparação química do metal.",
+  garantia: "Garantia de 1 ano.",
   downloads: [{ rotulo: "Ficha técnica (PDF) [pendente]" }, { rotulo: "Desenho cotado [pendente]" }],
 };
 

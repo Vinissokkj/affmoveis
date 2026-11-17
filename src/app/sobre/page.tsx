@@ -324,13 +324,6 @@ export default function SobrePage() {
 
             <div className="flex flex-wrap items-center justify-between gap-md border-t border-dashed border-cream pt-md">
               <Link
-                href="/orgaos-publicos#documentos"
-                className="inline-flex min-h-11 items-center gap-xs rounded-md bg-brand px-lg py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-action-hover"
-              >
-                <span>Documentação para licitações</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link
                 href="/qualidade"
                 className="inline-flex min-h-11 items-center gap-xs type-body-sm font-semibold text-link hover:text-primary hover:underline"
               >

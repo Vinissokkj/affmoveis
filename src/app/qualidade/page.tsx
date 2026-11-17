@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { FinalCta } from "@/components/FinalCta";
 import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
@@ -188,15 +187,6 @@ export default function QualidadePage() {
             <h2 className="font-sans text-2xl font-semibold text-primary">{qualidade.garantia.titulo}</h2>
             <p className="type-body text-secondary">{qualidade.garantia.texto}</p>
           </div>
-          <Link
-            href="/orgaos-publicos#documentos"
-            className={cn(
-              "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-md border border-brand bg-brand px-xl py-sm text-on-brand md:self-auto",
-              CAPS,
-            )}
-          >
-            Documentos para licitação →
-          </Link>
         </div>
       </Section>
 

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 /**
  * Órgãos Públicos — Página em tema 100% claro (Branco & Azul) com grade arquitetônica.
- * Âncoras usadas pelo rodapé: #documentos, #atas, #como-comprar.
+ * Âncoras usadas pelo rodapé: #como-comprar.
  */
 export default function OrgaosPublicosPage() {
   return (
@@ -34,14 +34,14 @@ export default function OrgaosPublicosPage() {
       />
 
       <Section
-        id="documentos"
+        id="dados-fornecedor"
         numero="01"
-        eyebrow={conteudo.documentos.eyebrow}
-        title={conteudo.documentos.titulo}
+        eyebrow={conteudo.fornecedor.eyebrow}
+        title={conteudo.fornecedor.titulo}
         className="scroll-mt-24"
       >
-        <div className="grid gap-2xl lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
-          <div data-reveal="up" className="flex flex-col gap-sm lg:pr-2xl">
+        <div className="grid gap-2xl">
+          <div data-reveal="up" className="flex max-w-[820px] flex-col gap-sm">
             <div className="rounded-lg border border-default bg-page p-lg shadow-card-hover">
               <Eyebrow className="mb-sm">Dados do fornecedor</Eyebrow>
               <DataList
@@ -59,49 +59,12 @@ export default function OrgaosPublicosPage() {
               Razão social, CNPJ, porte, endereço e telefone: cadastro público na Receita Federal.
             </p>
           </div>
-          <div data-reveal="up" className="flex flex-col gap-md lg:pl-2xl">
-            <p className="type-body-lg text-secondary">{conteudo.documentos.nota}</p>
-            <ul className="flex flex-col gap-sm rounded-lg border border-default bg-subtle p-lg type-body text-primary">
-              {conteudo.documentos.lista.map((d) => (
-                <li key={d} className="flex items-start gap-sm">
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="type-body-sm text-secondary">{conteudo.documentos.listaNota}</p>
-            <Link
-              href="/contato"
-              className={cn(
-                "hm-btn inline-flex min-h-11 self-start items-center justify-center rounded-md border border-brand bg-brand px-xl py-sm text-on-brand",
-                CAPS,
-              )}
-            >
-              Solicitar documentos →
-            </Link>
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        id="atas"
-        tone="page"
-        numero="02"
-        eyebrow={conteudo.atas.eyebrow}
-        title={conteudo.atas.titulo}
-        className="scroll-mt-24"
-      >
-        <div className="flex max-w-[820px] flex-col gap-lg">
-          <p data-reveal="up" className="rounded-lg border border-default bg-subtle p-lg type-body text-secondary">
-            <span className="type-body-strong text-primary">Atas vigentes: </span>
-            {conteudo.atas.vigentes}
-          </p>
         </div>
       </Section>
 
       <Section
         id="como-comprar"
-        numero="03"
+        numero="02"
         eyebrow={conteudo.comoComprar.eyebrow}
         title={conteudo.comoComprar.titulo}
         className="scroll-mt-24"
