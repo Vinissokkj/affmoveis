@@ -40,7 +40,7 @@ const TRES_ETAPAS = [
     titulo: "Proteger",
     subtitulo: "Tratamento & Epóxi-Pó",
     texto:
-      "Preparação química anticorrosiva seguida de pintura eletrostática epóxi-pó com cura térmica e ensaios de névoa salina e câmara úmida (NBR 8094 e 8095).",
+      "Preparação química anticorrosiva seguida de pintura eletrostática epóxi-pó com cura térmica, de alta resistência à corrosão, a impactos e a raios UV.",
     imagem: "/images/home/detail-macro.webp",
     alt: "Detalhe do acabamento superficial e pintura eletrostática epóxi-pó do mobiliário",
   },

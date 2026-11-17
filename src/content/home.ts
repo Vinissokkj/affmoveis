@@ -8,7 +8,7 @@ import { empresa } from "./site";
 export const hero = {
   eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
   titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
-  texto: `Indústria própria em ${empresa.cidade} (${empresa.uf}). Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados e atas de registro de preços.`,
+  texto: `Indústria própria em ${empresa.cidade} (${empresa.uf}). Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
   imagemLegenda: "Foto: sala de aula com conjuntos AFFMOVEIS",
   ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaSecundario: { label: "Baixar catálogo (PDF)" },
@@ -38,7 +38,7 @@ export const diferenciais = {
     },
     {
       titulo: "Experiência com o setor público",
-      texto: "Histórico de contratos e atas de registro de preços com órgãos públicos.",
+      texto: "Histórico de fornecimento para órgãos públicos.",
     },
   ],
 };
@@ -154,9 +154,9 @@ export const homeEditorial = {
     verLinha: "Descobrir linha completa",
     selos: [
       { id: "tubo", titulo: "Tubo SAE/ABNT 1006", detalhe: "Parede de 1,6 mm" },
-      { id: "pintura", titulo: "Pintura epóxi-pó", detalhe: "NBR 8094 e 8095" },
+      { id: "pintura", titulo: "Pintura epóxi-pó", detalhe: "Alta resistência à corrosão" },
       { id: "industria", titulo: "Indústria própria", detalhe: `Desde ${empresa.fundacao}` },
-      { id: "atas", titulo: "Órgãos públicos", detalhe: "Atas de registro de preços" },
+      { id: "atas", titulo: "Órgãos públicos", detalhe: "Atendimento a licitações" },
     ],
     abas: [
       {
@@ -252,7 +252,7 @@ export const homeEditorial = {
         titulo: "Pintura eletrostática epóxi-pó",
         resumo: "Aplicada após a preparação química do metal.",
         detalhe:
-          "Com ensaios de névoa salina e câmara úmida (NBR 8094 e 8095), conforme o catálogo da empresa.",
+          "Alta resistência à corrosão, a impactos e a raios UV, conforme o catálogo da empresa.",
       },
       {
         id: "tamanhos",

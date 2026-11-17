@@ -116,7 +116,7 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
                 Política de privacidade (LGPD)
               </Link>
               <Link href="/orgaos-publicos" className="text-link hover:underline">
-                Compras públicas e atas
+                Compras públicas
               </Link>
               <Link href="/contato" className="text-link hover:underline">
                 Falar com o comercial

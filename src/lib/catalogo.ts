@@ -62,7 +62,7 @@ export function lerFiltros(params: ParamsLike): Filtros {
     ambiente: validos("ambiente"),
     material: validos("material"),
     cor: validos("cor"),
-    ata: params.get("ata") === "1",
+    ata: false, // parâmetro antigo ?ata=1 é ignorado (filtro removido da interface)
     categoria: getLinha(categoria) ? categoria : null,
     ordem: ordens.some((o) => o.slug === ordem) ? (ordem as Ordem) : "relevancia",
   };

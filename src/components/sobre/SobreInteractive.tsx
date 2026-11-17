@@ -40,11 +40,11 @@ const CAPACIDADES: CapacidadeFabril[] = [
   {
     id: "pintura",
     campoFicha: "Pintura",
-    valorFicha: "Eletrostática epóxi-pó, NBR 8094 e 8095",
-    detalheFicha: "Preparação química anticorrosiva seguida de cura térmica; ensaios de névoa salina e câmara úmida.",
-    titulo: "Ensaios NBR 8094 / 8095",
+    valorFicha: "Eletrostática epóxi-pó",
+    detalheFicha: "Preparação química anticorrosiva seguida de cura térmica.",
+    titulo: "Alta resistência à corrosão",
     descricao:
-      "Pintura eletrostática epóxi-pó precedida de tratamento químico, com ensaios de névoa salina e câmara úmida.",
+      "Pintura eletrostática epóxi-pó precedida de tratamento químico, de alta resistência à corrosão, a impactos e a raios UV.",
     icone: "pintura",
   },
   {
@@ -70,11 +70,11 @@ const CAPACIDADES: CapacidadeFabril[] = [
   {
     id: "atas",
     campoFicha: "Setor público",
-    valorFicha: "Licitações e atas de registro de preços",
+    valorFicha: "Licitações",
     detalheFicha: "Fornecimento para secretarias de educação, prefeituras e órgãos públicos desde 1986.",
-    titulo: "Atendimento a Licitações e Atas",
+    titulo: "Atendimento a Licitações",
     descricao:
-      "Fornecimento para compras públicas, por licitação e adesão a atas.",
+      "Fornecimento para compras públicas, por licitação.",
     icone: "atas",
   },
 ];
@@ -93,7 +93,7 @@ const AMBIENTES: AmbienteItem[] = [
   {
     id: "secretarias",
     setor: "Secretarias Municipais e Estaduais de Educação",
-    resumo: "Conjuntos aluno e professor padronizados para redes públicas de ensino, com suporte a pregões e atas.",
+    resumo: "Conjuntos aluno e professor padronizados para redes públicas de ensino, com suporte a pregões.",
     detalhe:
       "Atendemos demandas em escala com conjuntos retangulares em fórmica ou resina (Maternal, Infantil, Juvenil e Adulto), facilitando a padronização entre unidades escolares.",
     normaOuDestaque: "Tamanhos por faixa etária · Documentação para licitação",
@@ -161,10 +161,10 @@ const ABAS_PERFIL: PerfilAba[] = [
     rotulo: "Setor Público",
     citacao:
       "“Conhecemos o rito das compras públicas: entregamos fichas técnicas claras, documentação de regularidade e mobiliário rigorosamente fiel ao termo de referência.”",
-    subtitulo: "Fornecimento por licitação, dispensa e adesão a atas de registro de preços",
+    subtitulo: "Fornecimento por licitação e dispensa",
     metricas: [
       { valor: "4 faixas", legenda: "ergonômicas (Maternal, Infantil, Juvenil e Adulto)" },
-      { valor: "NBR 8094", legenda: "e NBR 8095 — ensaios de névoa salina e câmara úmida" },
+      { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
       { valor: "EPP", legenda: "porte empresarial ativo na Receita Federal" },
     ],
   },
@@ -649,7 +649,7 @@ export function ShowcaseFabril() {
           </div>
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-primary">Pintura Epóxi-Pó</p>
-            <p className="truncate text-xs text-secondary">NBR 8094 e 8095</p>
+            <p className="truncate text-xs text-secondary">Epóxi-pó</p>
           </div>
         </div>
         <div className="flex items-center gap-sm p-sm">

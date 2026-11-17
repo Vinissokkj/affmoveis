@@ -109,11 +109,10 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
   const descricao = linha?.descricao ?? catalogoGeral.descricao;
   const totalFiltros = contarFiltros(filtros);
 
-  const ativos: { chave: GrupoFiltro | "ata"; slug: string; nome: string }[] = [
+  const ativos: { chave: GrupoFiltro; slug: string; nome: string }[] = [
     ...gruposFiltro.flatMap((g) =>
       filtros[g.chave].map((slug) => ({ chave: g.chave, slug, nome: nomeOpcao(g.chave, slug) })),
     ),
-    ...(filtros.ata ? [{ chave: "ata" as const, slug: "1", nome: "Disponível em ata" }] : []),
   ];
 
   const whatsapp = whatsappUrl("Olá! Não encontrei no catálogo o item que procuro. Podem me ajudar?");
@@ -202,16 +201,6 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               </div>
             </fieldset>
           ))}
-
-          <fieldset className="pb-xs">
-            <legend className={cn("mb-xs text-brand", CAPS)}>Compra pública</legend>
-            <Checkbox
-              label="Disponível em ata de registro de preços"
-              name="ata"
-              checked={filtros.ata}
-              onChange={() => aplicar({ ...filtros, ata: !filtros.ata })}
-            />
-          </fieldset>
         </aside>
 
         {/* Resultados */}
@@ -224,9 +213,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
                   label={a.nome}
                   selected
                   removable
-                  onClick={() =>
-                    a.chave === "ata" ? aplicar({ ...filtros, ata: false }) : alternar(a.chave, a.slug)
-                  }
+                  onClick={() => alternar(a.chave, a.slug)}
                 />
               ))}
               <button

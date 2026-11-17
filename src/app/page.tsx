@@ -147,7 +147,7 @@ export default function HomePage() {
               >
                 <div className="flex items-center justify-between border-b border-default bg-subtle px-md py-2xs text-xs text-secondary">
                   <span className={cn("text-brand", CAPS)}>AFF Móveis Escolares · Padrão Industrial</span>
-                  <span className="font-mono text-[0.7rem] text-link">SAE/ABNT 1006 · NBR 8094/8095</span>
+                  <span className="font-mono text-[0.7rem] text-link">SAE/ABNT 1006 · Epóxi-pó</span>
                 </div>
                 <div className="relative aspect-[21/9] min-h-[220px] w-full overflow-hidden bg-subtle">
                   <div className="hm-hero-media absolute inset-0">

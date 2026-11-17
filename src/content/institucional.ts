@@ -14,7 +14,7 @@ export const sobre = {
   historia: [
     `A ${empresa.razaoSocial} — também conhecida como ${empresa.nomeFantasiaCadastro} — foi fundada em ${empresa.fundacaoData}, em ${empresa.cidade}, no Rio de Janeiro.`,
     "Somos uma indústria metalúrgica e de marcenaria: fabricamos mobiliário escolar e institucional com estrutura de aço e componentes em madeira, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
-    "Atendemos compras por licitação e por adesão a atas de registro de preços, além de escolas particulares e empresas.",
+    "Atendemos compras por licitação, além de escolas particulares e empresas.",
   ],
   oQueFazemos: {
     eyebrow: "O que fazemos",

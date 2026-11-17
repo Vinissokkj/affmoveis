@@ -303,9 +303,9 @@ export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
               <dd className="mt-2xs type-body-sm text-secondary">Parede de 1,6 mm</dd>
             </div>
             <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
-              <dt className={cn("text-link", CAPS)}>Ensaios de pintura</dt>
-              <dd className="mt-xs font-sans text-xl font-semibold text-primary">NBR 8094 / 8095</dd>
-              <dd className="mt-2xs type-body-sm text-secondary">Névoa salina e câmara úmida</dd>
+              <dt className={cn("text-link", CAPS)}>Pintura</dt>
+              <dd className="mt-xs font-sans text-xl font-semibold text-primary">Epóxi-pó eletrostática</dd>
+              <dd className="mt-2xs type-body-sm text-secondary">Alta resistência à corrosão</dd>
             </div>
             <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
               <dt className={cn("text-link", CAPS)}>Parque fabril</dt>

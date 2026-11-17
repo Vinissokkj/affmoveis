@@ -157,7 +157,7 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
                 Política de privacidade (LGPD)
               </Link>
               <Link href="/orgaos-publicos" className="text-link transition-colors hover:text-primary hover:underline">
-                Compras públicas e atas
+                Compras públicas
               </Link>
               <Link href="/qualidade" className="text-link transition-colors hover:text-primary hover:underline">
                 Normas e garantia
