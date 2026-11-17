@@ -31,6 +31,29 @@
   --green-700: #157347;
   --red-700: #b42318;
 
+  /* ---------- Amostras de cor do catálogo (hex amostrados das imagens do catálogo) ---------- */
+  --formica-branco: #ffffff;
+  --formica-marfim: #eddccd;
+  --formica-cinza-argila: #e4e0d5;
+  --formica-amarelo-cromo: #ffd23c;
+  --formica-azul-real: #1a80f4;
+  --formica-ceramica: #b23e28;
+  --formica-verde-claro: #a6f3d7;
+  --formica-verde-bandeira: #1f8355;
+  --resina-adulto-vermelho: #ec1c22;
+  --resina-adulto-laranja: #fc8129;
+  --resina-adulto-amarelo: #fde954;
+  --resina-adulto-bege: #f6efdd;
+  --resina-adulto-cinza: #c4c4c4;
+  --resina-adulto-azul: #173ab2;
+  --resina-adulto-verde: #a6f3d8;
+  --resina-infantil-vermelho: #ef1928;
+  --resina-infantil-laranja: #ff8025;
+  --resina-infantil-amarelo: #faeb54;
+  --resina-infantil-verde: #a5f4d7;
+  --resina-infantil-azul: #183aad;
+  --resina-infantil-lilas: #c0b3e1;
+
   /* ---------- Cores semânticas (100% Tema Claro) ---------- */
   --color-bg-page: var(--white);
   --color-bg-subtle: var(--gray-100);

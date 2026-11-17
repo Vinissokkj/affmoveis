@@ -6,7 +6,7 @@ import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { qualidade } from "@/content/institucional";
-import { coresEstrutura } from "@/content/products";
+import { coresEstrutura, coresResinaAdulto, coresResinaInfantil, coresTampo } from "@/content/products";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
@@ -17,8 +17,15 @@ export const metadata: Metadata = {
   openGraph: { ...openGraphBase, title: "Qualidade — AFFMOVEIS", description: qualidade.descricao, url: "/qualidade" },
 };
 
+const paletas = [
+  { titulo: "Estrutura", cores: coresEstrutura },
+  { titulo: "Fórmica", cores: coresTampo },
+  { titulo: "Resina adulto", cores: coresResinaAdulto },
+  { titulo: "Resina infantil", cores: coresResinaInfantil },
+];
+
 /**
- * Qualidade — Processo produtivo, especificações e requisitos normativos em grade arquitetônica clara (Branco & Azul).
+ * Qualidade — Processo produtivo, especificações, sustentabilidade e cores em grade arquitetônica clara (Branco & Azul).
  */
 export default function QualidadePage() {
   return (
@@ -26,7 +33,7 @@ export default function QualidadePage() {
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Qualidade" }]}
         eyebrow="Engenharia & Acabamento"
-        watermark="NBR"
+        watermark="AFF"
         title={qualidade.titulo}
         description={qualidade.descricao}
       />
@@ -68,37 +75,13 @@ export default function QualidadePage() {
       >
         <FeatureGrid items={qualidade.especificacoes.itens} />
 
-        <div
-          data-reveal="up"
-          className="flex flex-col gap-md rounded-lg border border-default bg-page p-lg shadow-card-hover md:flex-row md:items-center md:justify-between"
-        >
-          <div className="flex flex-col gap-2xs">
-            <p className={cn("text-brand", CAPS)}>Cores da estrutura</p>
-            <p className="type-body text-secondary">{qualidade.especificacoes.coresEstrutura}</p>
-          </div>
-          <ul className="flex flex-wrap gap-sm" aria-label="Paleta da estrutura metálica">
-            {coresEstrutura.map((cor) => (
-              <li
-                key={cor.slug}
-                className="inline-flex items-center gap-xs rounded-full border border-default bg-subtle px-sm py-2xs type-body-sm text-primary"
-              >
-                <span
-                  aria-hidden="true"
-                  style={{ backgroundColor: cor.amostra }}
-                  className="size-4 rounded-full border border-default"
-                />
-                {cor.nome}
-              </li>
-            ))}
-          </ul>
-        </div>
         <p className="type-caption text-secondary">{qualidade.especificacoes.fonte}</p>
       </Section>
 
       <Section
         id="tamanhos"
         spacing="md"
-        numero="03"
+        numero="06"
         eyebrow="Ergonomia por faixa etária"
         title={qualidade.tamanhos.titulo}
         className="scroll-mt-24"
@@ -151,30 +134,66 @@ export default function QualidadePage() {
       </Section>
 
       <Section
-        id="normas"
+        id="sustentabilidade"
         tone="page"
-        numero="04"
-        eyebrow={qualidade.normas.eyebrow}
-        title={qualidade.normas.titulo}
+        numero="03"
+        eyebrow={qualidade.sustentabilidade.eyebrow}
+        title={qualidade.sustentabilidade.titulo}
         className="scroll-mt-24"
       >
-        <div className="flex max-w-[820px] flex-col gap-md">
-          {qualidade.normas.contexto.map((p) => (
-            <p key={p} data-reveal="up" className="type-body-lg text-secondary">
-              {p}
-            </p>
+        <FeatureGrid items={qualidade.sustentabilidade.itens} columns={3} />
+      </Section>
+
+      <Section
+        id="acabamento"
+        spacing="md"
+        numero="04"
+        eyebrow={qualidade.acabamento.eyebrow}
+        title={qualidade.acabamento.titulo}
+        className="scroll-mt-24"
+      >
+        <p data-reveal="up" className="max-w-[820px] type-body-lg text-secondary">
+          {qualidade.acabamento.texto}
+        </p>
+      </Section>
+
+      <Section
+        id="cores"
+        tone="page"
+        numero="05"
+        eyebrow={qualidade.cores.eyebrow}
+        title={qualidade.cores.titulo}
+        className="scroll-mt-24"
+      >
+        <div className="grid gap-md md:grid-cols-2">
+          {paletas.map((p) => (
+            <div
+              key={p.titulo}
+              data-reveal="up"
+              className="flex flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover"
+            >
+              <h3 className={cn("text-brand", CAPS)}>
+                {p.titulo} ({p.cores.length})
+              </h3>
+              <ul className="flex flex-wrap gap-sm" aria-label={`Paleta: ${p.titulo}`}>
+                {p.cores.map((cor) => (
+                  <li
+                    key={cor.slug}
+                    className="inline-flex items-center gap-xs rounded-full border border-default bg-subtle px-sm py-2xs type-body-sm text-primary"
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: cor.amostra }}
+                      className="size-4 rounded-full border border-default"
+                    />
+                    {cor.nome}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-          <div
-            data-reveal="up"
-            className="rounded-lg border border-default bg-subtle p-lg"
-          >
-            <Eyebrow className="mb-xs">Conformidade técnica</Eyebrow>
-            <h3 className="mb-xs font-sans text-xl font-semibold text-primary">
-              Certificações da AFFMOVEIS
-            </h3>
-            <p className="type-body text-secondary">{qualidade.normas.daEmpresa}</p>
-          </div>
         </div>
+        <p className="type-caption text-secondary">{qualidade.cores.nota}</p>
       </Section>
 
       <Section id="garantia" spacing="md" className="scroll-mt-24">
@@ -183,7 +202,7 @@ export default function QualidadePage() {
           className="flex flex-col gap-lg rounded-lg border border-dashed border-cream bg-subtle p-lg md:flex-row md:items-center md:justify-between md:p-xl"
         >
           <div className="flex flex-col gap-xs">
-            <Eyebrow numero="05">Cobertura</Eyebrow>
+            <Eyebrow numero="07">Cobertura</Eyebrow>
             <h2 className="font-sans text-2xl font-semibold text-primary">{qualidade.garantia.titulo}</h2>
             <p className="type-body text-secondary">{qualidade.garantia.texto}</p>
           </div>

@@ -42,7 +42,7 @@ export const sobre = {
 
 export const qualidade = {
   titulo: "Qualidade",
-  descricao: "Como fabricamos e quais requisitos técnicos se aplicam ao mobiliário escolar.",
+  descricao: "Como fabricamos: processo, materiais, sustentabilidade, cores e tamanhos do mobiliário escolar.",
   processo: {
     eyebrow: "Processo produtivo",
     titulo: "Fabricação completa em uma só indústria",
@@ -56,7 +56,7 @@ export const qualidade = {
       { titulo: "Montagem e conferência", texto: "Montagem final do móvel antes da entrega." },
     ],
   },
-  /** Declarado pela empresa no catálogo publicado no Instagram (jan/2023). Ver catálogo oficial. */
+  /** Ficha técnica do catálogo oficial da empresa (página "Empresa sustentável"). */
   especificacoes: {
     eyebrow: "Materiais",
     titulo: "Especificações dos nossos móveis",
@@ -64,22 +64,57 @@ export const qualidade = {
     itens: [
       {
         titulo: "Estrutura em aço",
-        texto: "Tubo metalon em conformidade com a SAE/ABNT 1006, com parede de 1,6 mm, para maior capacidade de carga e durabilidade.",
+        texto:
+          "Tubo metalon fabricado em conformidade com SAE/ABNT 1006, com parede de 1,6 mm de espessura. Com isso, o produto suporta maior capacidade de peso, podendo atingir um total bruto de 420 kg, com maior resistência e longevidade.",
       },
       {
         titulo: "Pintura epóxi-pó",
-        texto: "Pintura eletrostática epóxi-pó após preparação química do metal,.",
+        texto:
+          "Após preparação por procedimentos químicos, as estruturas são pintadas pelo sistema de pintura eletrostática em epóxi-pó. Esse tipo de pintura oferece excelente aderência, flexibilidade e resistência física. Seu grande diferencial é a alta resistência à corrosão, a altas temperaturas, aos raios UV e a impactos.",
       },
       {
         titulo: "Madeira e fórmica",
-        texto: "Compensado de fornecedores com matéria-prima de reflorestamento, revestido em fórmica colada sob alta pressão. [documentação ambiental].",
+        texto:
+          "A fórmica é colada com alta pressão junto ao compensado para dar ao acabamento resistência, alta durabilidade e riqueza de padrões e cores.",
       },
       {
         titulo: "Resina termoplástica",
-        texto: "Assentos, encostos, ponteiras e ganchos em polipropileno reciclado; tampos em ABS, resistentes a impacto, tração e abrasão.",
+        texto:
+          "Assento, encosto, ponteira e gancho em polipropileno, material oriundo de reciclagem. Os tampos de mesa em resina termoplástica são de ABS, com boa resistência a impacto, tração e abrasão.",
       },
     ],
-    coresEstrutura: "A estrutura é pintada em branco, cinza, grafite ou preto. Assentos, encostos e tampos em resina estão disponíveis em amarelo, azul, verde, lilás, laranja e vermelho.",
+  },
+  sustentabilidade: {
+    eyebrow: "Empresa sustentável",
+    titulo: "Compromisso com o meio ambiente",
+    itens: [
+      {
+        titulo: "Madeira de reflorestamento",
+        texto:
+          "Adquirimos produtos de compensado com fornecedores que retiram a matéria-prima oriunda de reflorestamento. Para a fabricação destes produtos, é necessária regulamentação com os órgãos de fiscalização competentes.",
+      },
+      {
+        titulo: "Regularização ambiental",
+        texto:
+          "[texto institucional]",
+      },
+      {
+        titulo: "Polipropileno reciclado",
+        texto:
+          "Pensando em um mundo sustentável, desenvolvemos assento, encosto, ponteira e gancho em polipropileno, material oriundo de reciclagem.",
+      },
+    ],
+  },
+  acabamento: {
+    eyebrow: "Componentes de acabamento",
+    titulo: "Ponteiras, selas e ganchinhos",
+    texto:
+      "Para melhor conservação dos móveis, desenvolvemos componentes plásticos de acabamento — ponteiras, selas e ganchinhos — que prolongam a vida útil do produto, preservam a pintura da estrutura, evitam danos ao piso e deixam o produto com visual mais sofisticado.",
+  },
+  cores: {
+    eyebrow: "Cores disponíveis",
+    titulo: "Paletas de estrutura, fórmica e resina",
+    nota: "Amostras ilustrativas; pequenas variações podem ocorrer. Indique as cores desejadas no pedido de orçamento.",
   },
   tamanhos: {
     titulo: "Tamanhos disponíveis",
@@ -88,13 +123,6 @@ export const qualidade = {
     idades: ["0 a 2 anos", "3 a 5 anos", "6 a 8 anos", "a partir de 9 anos"],
     mesa: ["46 cm", "59 cm", "68 cm", "76 cm"],
     cadeira: ["26 cm", "35 cm", "38 cm", "46 cm"],
-  },
-  normas: {
-    eyebrow: "Normas e conformidade",
-    titulo: "Requisitos do mobiliário escolar",
-    contexto: [] as string[],
-    daEmpresa:
-      "A estrutura usa tubo de aço SAE/ABNT 1006, conforme o catálogo da empresa.",
   },
   garantia: {
     titulo: "Garantia",
@@ -245,7 +273,7 @@ export const faq = {
         {
           pergunta: "Posso escolher as cores?",
           resposta: [
-            "Sim. A estrutura é pintada em branco, cinza, grafite ou preto. Assentos, encostos e tampos em resina estão disponíveis em amarelo, azul, verde, lilás, laranja e vermelho. Indique as cores desejadas no pedido de orçamento.",
+            "Sim. A estrutura é pintada em branco, cinza, grafite ou preto. Os tampos em fórmica estão disponíveis em 8 cores: branco, marfim, cinza argila, amarelo cromo, azul real, cerâmica, verde claro e verde bandeira. As peças em resina têm 7 cores na linha adulto (vermelho, laranja, amarelo, bege, cinza, azul e verde) e 6 na linha infantil (vermelho, laranja, amarelo, verde, azul e lilás). Indique as cores desejadas no pedido de orçamento.",
           ],
         },
         {

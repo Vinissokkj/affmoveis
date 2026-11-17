@@ -18,12 +18,14 @@ export type ProductOptionsProps = {
   };
   estruturas: readonly SwatchOption[];
   tampos: readonly SwatchOption[];
+  /** Paleta de resina: só informativa (não entra no orçamento). */
+  resinas?: readonly SwatchOption[];
 };
 
 /**
  * Opções do produto em cartão branco limpo (100% Tema Claro).
  */
-export function ProductOptions({ produto, estruturas, tampos }: ProductOptionsProps) {
+export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: ProductOptionsProps) {
 
   const [corEstrutura, setCorEstrutura] = useState<string>(estruturas[0]?.slug ?? "");
   const [corTampo, setCorTampo] = useState<string>(tampos[0]?.slug ?? "");
@@ -56,6 +58,26 @@ export function ProductOptions({ produto, estruturas, tampos }: ProductOptionsPr
           value={corTampo}
           onChange={setCorTampo}
         />
+      )}
+      {resinas.length > 0 && (
+        <div className="flex flex-col gap-xs">
+          <p className="type-body-strong text-primary">Cores da resina (assento, encosto e tampo)</p>
+          <ul className="flex flex-wrap gap-xs">
+            {resinas.map((cor) => (
+              <li
+                key={cor.slug}
+                className="inline-flex items-center gap-xs rounded-full border border-default bg-subtle px-sm py-2xs type-body-sm text-primary"
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ background: cor.amostra }}
+                  className="size-4 rounded-full border border-default"
+                />
+                {cor.nome}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <div className="flex flex-col gap-xs">

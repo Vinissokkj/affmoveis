@@ -16,6 +16,7 @@ import { Container } from "@/components/ui/Container";
 import { Tag } from "@/components/ui/Tag";
 import {
   coresEstrutura,
+  coresResina,
   coresTampo,
   getLinha,
   getProduto,
@@ -92,7 +93,7 @@ function abas(p: Produto) {
         ]
       : []),
     { id: "materiais", label: "Materiais e acabamento", content: <TextoPendente>{p.materiaisAcabamento}</TextoPendente> },
-    { id: "normas", label: "Normas e conformidade", content: <TextoPendente>{p.normas}</TextoPendente> },
+    { id: "normas", label: "Pintura e acabamento", content: <TextoPendente>{p.normas}</TextoPendente> },
     { id: "garantia", label: "Garantia", content: <TextoPendente>{p.garantia}</TextoPendente> },
     {
       id: "downloads",
@@ -157,6 +158,7 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
     .filter((r): r is Produto => Boolean(r));
   const estruturas = coresEstrutura.filter((c) => produto.coresEstrutura.includes(c.slug));
   const tampos = coresTampo.filter((c) => produto.coresTampo.includes(c.slug));
+  const resinas = coresResina.filter((c) => produto.coresResina.includes(c.slug));
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -212,6 +214,7 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
               produto={{ slug: produto.slug, codigo: produto.codigo, nome: produto.nome }}
               estruturas={estruturas}
               tampos={tampos}
+              resinas={resinas}
             />
           </div>
         </Container>

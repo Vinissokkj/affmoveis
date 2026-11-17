@@ -11,7 +11,7 @@
  * - ambiente: o uso evidente da linha (refeitório, escritório, laboratório…).
  * Quando o catálogo não diz, o campo fica vazio (o item não aparece naquele filtro).
  *
- * Medidas por modelo, garantia, normas por produto, ata e fotos: PENDENTES (não inventar).
+ * Medidas por modelo, garantia, ata e fotos: PENDENTES (não inventar).
  */
 import { empresa } from "./site";
 
@@ -60,8 +60,40 @@ export const coresEstrutura = [
   { slug: "preto", nome: "Preto", amostra: "var(--gray-900)" },
 ] as const satisfies readonly Cor[];
 
-/** Cores de tampo/assento por modelo ainda não informadas (legendas do catálogo ilegíveis). */
-export const coresTampo: readonly Cor[] = [];
+/** Cores da fórmica do catálogo (tampos). */
+export const coresTampo = [
+  { slug: "branco", nome: "Branco", amostra: "var(--formica-branco)" },
+  { slug: "marfim", nome: "Marfim", amostra: "var(--formica-marfim)" },
+  { slug: "cinza-argila", nome: "Cinza argila", amostra: "var(--formica-cinza-argila)" },
+  { slug: "amarelo-cromo", nome: "Amarelo cromo", amostra: "var(--formica-amarelo-cromo)" },
+  { slug: "azul-real", nome: "Azul real", amostra: "var(--formica-azul-real)" },
+  { slug: "ceramica", nome: "Cerâmica", amostra: "var(--formica-ceramica)" },
+  { slug: "verde-claro", nome: "Verde claro", amostra: "var(--formica-verde-claro)" },
+  { slug: "verde-bandeira", nome: "Verde bandeira", amostra: "var(--formica-verde-bandeira)" },
+] as const satisfies readonly Cor[];
+
+/** Cores da resina termoplástica, linha adulto (7 cores). */
+export const coresResinaAdulto = [
+  { slug: "adulto-vermelho", nome: "Vermelho", amostra: "var(--resina-adulto-vermelho)" },
+  { slug: "adulto-laranja", nome: "Laranja", amostra: "var(--resina-adulto-laranja)" },
+  { slug: "adulto-amarelo", nome: "Amarelo", amostra: "var(--resina-adulto-amarelo)" },
+  { slug: "adulto-bege", nome: "Bege", amostra: "var(--resina-adulto-bege)" },
+  { slug: "adulto-cinza", nome: "Cinza", amostra: "var(--resina-adulto-cinza)" },
+  { slug: "adulto-azul", nome: "Azul", amostra: "var(--resina-adulto-azul)" },
+  { slug: "adulto-verde", nome: "Verde", amostra: "var(--resina-adulto-verde)" },
+] as const satisfies readonly Cor[];
+
+/** Cores da resina termoplástica, linha infantil (6 cores). */
+export const coresResinaInfantil = [
+  { slug: "infantil-vermelho", nome: "Vermelho", amostra: "var(--resina-infantil-vermelho)" },
+  { slug: "infantil-laranja", nome: "Laranja", amostra: "var(--resina-infantil-laranja)" },
+  { slug: "infantil-amarelo", nome: "Amarelo", amostra: "var(--resina-infantil-amarelo)" },
+  { slug: "infantil-verde", nome: "Verde", amostra: "var(--resina-infantil-verde)" },
+  { slug: "infantil-azul", nome: "Azul", amostra: "var(--resina-infantil-azul)" },
+  { slug: "infantil-lilas", nome: "Lilás", amostra: "var(--resina-infantil-lilas)" },
+] as const satisfies readonly Cor[];
+
+export const coresResina: readonly Cor[] = [...coresResinaAdulto, ...coresResinaInfantil];
 
 export type FaixaSlug = (typeof faixas)[number]["slug"];
 export type AmbienteSlug = (typeof ambientes)[number]["slug"];
@@ -138,6 +170,8 @@ export type Produto = {
   materiais: MaterialSlug[];
   coresEstrutura: CorEstruturaSlug[];
   coresTampo: CorTampoSlug[];
+  /** Paleta de resina do modelo (só informativa; não entra no orçamento). */
+  coresResina: string[];
   /** Disponível em ata de registro de preços — nenhum confirmado ainda. */
   emAta: boolean;
   tags: string[];
@@ -174,7 +208,7 @@ const MEDIDAS_POR_TAMANHO: [Medida[], Medida[]] = [
 ];
 
 const MATERIAIS_TEXTO =
-  "Estrutura em tubo metalon SAE/ABNT 1006 com parede de 1,6 mm e pintura eletrostática epóxi-pó. Tampos em compensado revestido em fórmica ou em ABS; assentos e encostos em polipropileno, conforme o modelo (catálogo da empresa, 2023).";
+  "Estrutura em tubo metalon SAE/ABNT 1006 com parede de 1,6 mm e pintura eletrostática epóxi-pó, com capacidade de até 420 kg de peso bruto total. Tampos em compensado revestido em fórmica ou em ABS; assentos e encostos em polipropileno, conforme o modelo (catálogo da empresa).";
 
 const PENDENTES = {
   materiaisAcabamento: MATERIAIS_TEXTO,
@@ -237,6 +271,8 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
   const padrao = PADRAO_LINHA[linha];
   const nomeLinha = linhas.find((l) => l.slug === linha)!.nome;
   const slug = slugify(`${codigo} ${nome}`);
+  const materiais = extra.materiais ?? materiaisDoNome(nome);
+  const infantil = linha === "infantil" || nome.toLowerCase().includes("infantil");
   return {
     slug,
     codigo,
@@ -246,9 +282,12 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
     linha,
     faixas: extra.faixas ?? padrao.faixas,
     ambientes: extra.ambientes ?? padrao.ambientes,
-    materiais: extra.materiais ?? materiaisDoNome(nome),
+    materiais,
     coresEstrutura: ESTRUTURA_TODAS,
-    coresTampo: [],
+    coresTampo: materiais.includes("formica") ? coresTampo.map((c) => c.slug) : [],
+    coresResina: materiais.includes("resina")
+      ? (infantil ? coresResinaInfantil : coresResinaAdulto).map((c) => c.slug)
+      : [],
     emAta: false,
     tags: ["Fabricação própria"],
     medidas: padrao.porTamanho ? MEDIDAS_POR_TAMANHO : [[], []],
