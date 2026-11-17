@@ -253,7 +253,8 @@ export function salvarEnvio(envio: EnvioOrcamento, reenvioUrl: string) {
 
 export function lerReenvio(): string | null {
   try {
-    return window.sessionStorage.getItem(CHAVE_REENVIO);
+    const valor = window.sessionStorage.getItem(CHAVE_REENVIO);
+    return valor && (valor.startsWith("https://wa.me/") || valor.startsWith("mailto:")) ? valor : null;
   } catch {
     return null;
   }

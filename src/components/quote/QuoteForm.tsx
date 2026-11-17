@@ -178,6 +178,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         <InputField
           {...campo("nome")}
           id="orc-nome"
+          maxLength={120}
           label="Nome e cargo"
           placeholder="Seu nome completo"
           autoComplete="name"
@@ -187,6 +188,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         <InputField
           {...campo("orgao")}
           id="orc-orgao"
+          maxLength={120}
           label="Órgão, escola ou razão social"
           placeholder="Ex.: Secretaria Municipal de Educação"
           autoComplete="organization"
@@ -208,6 +210,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         <InputField
           {...campo("cidade")}
           id="orc-cidade"
+          maxLength={120}
           label="Cidade / UF"
           placeholder="Ex.: Niterói / RJ"
           autoComplete="address-level2"
@@ -220,6 +223,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         <InputField
           {...campo("email")}
           id="orc-email"
+          maxLength={254}
           label="E-mail corporativo ou institucional"
           type="email"
           placeholder="voce@orgao.gov.br"
@@ -241,6 +245,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
 
       <InputField
         id="orc-ata"
+        maxLength={80}
         label="Nº da ata de registro de preços ou edital (opcional)"
         placeholder="Informe caso a compra seja por adesão ou pregão"
         value={dados.ata}

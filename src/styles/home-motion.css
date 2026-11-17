@@ -116,11 +116,13 @@
     var(--color-bg-page) 100%
   );
 }
-.hm-zoom {
-  transition: transform 1.2s var(--hm-ease);
-}
-.hm-zoom-host:hover .hm-zoom {
-  transform: scale(1.05);
+@media (prefers-reduced-motion: no-preference) {
+  .hm-zoom {
+    transition: transform 1.2s var(--hm-ease);
+  }
+  .hm-zoom-host:hover .hm-zoom {
+    transform: scale(1.05);
+  }
 }
 /* Painel que abre e fecha: anima a altura com grid. */
 .hm-collapse {

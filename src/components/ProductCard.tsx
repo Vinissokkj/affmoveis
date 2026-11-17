@@ -16,6 +16,8 @@ export type ProductCardProps = {
   headingLevel?: "h2" | "h3" | "h4";
   index?: number;
   className?: string;
+  /** Imagem acima da dobra (LCP): carrega eager com fetchPriority alto. */
+  prioridade?: boolean;
 };
 
 export function ProductCard({
@@ -23,6 +25,7 @@ export function ProductCard({
   headingLevel: Heading = "h3",
   index = 0,
   className,
+  prioridade = false,
 }: ProductCardProps) {
   const estrutura = coresEstrutura.find((c) => c.slug === produto.coresEstrutura[0]);
   const tampo = coresTampo.find((c) => c.slug === produto.coresTampo[0]);
@@ -33,7 +36,7 @@ export function ProductCard({
       data-reveal="up"
       style={delayStyle}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-md border border-default bg-page transition-all duration-500 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover",
+        "group flex flex-col overflow-hidden rounded-md border border-default bg-page transition-[transform,border-color,box-shadow] duration-500 motion-safe:hover:-translate-y-1 hover:border-brand hover:shadow-card-hover",
         className,
       )}
     >
@@ -47,7 +50,7 @@ export function ProductCard({
         src={produto.imagem?.src}
         alt={produto.imagem?.alt ?? `${produto.codigo} — ${produto.nome}`}
         fit="contain"
-        priority={index < 3}
+        priority={prioridade}
         sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw"
         className="h-[230px] w-full border-b border-default"
       />

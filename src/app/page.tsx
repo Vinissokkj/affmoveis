@@ -142,8 +142,7 @@ export default function HomePage() {
 
               {/* Janela panorâmica emoldurada com imagem em alta definição do ambiente escolar */}
               <div
-                style={atraso(360)}
-                className="hm-load-up mt-sm w-full max-w-[1060px] overflow-hidden rounded-lg border border-default bg-page shadow-card-hover"
+                className="mt-sm w-full max-w-[1060px] overflow-hidden rounded-lg border border-default bg-page shadow-card-hover"
               >
                 <div className="flex items-center justify-between border-b border-default bg-subtle px-md py-2xs text-xs text-secondary">
                   <span className={cn("text-brand", CAPS)}>AFF Móveis Escolares · Padrão Industrial</span>

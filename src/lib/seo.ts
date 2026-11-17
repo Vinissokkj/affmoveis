@@ -2,9 +2,15 @@ import { contato, empresa, isPendente } from "@/content/site";
 
 /**
  * Endereço público do site (sem barra no final). Definido em NEXT_PUBLIC_SITE_URL
- * quando o domínio estiver confirmado; até lá, usa o endereço local.
+ * quando o domínio estiver confirmado; até lá, usa as URLs do sistema da Vercel e, por fim, o endereço local.
+ * Só é usado em código de servidor (as variáveis da Vercel não existem no cliente).
  */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 /**
  * Campos fixos do Open Graph. O Next substitui (não mescla) `openGraph` de uma página,

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { FinalCta } from "@/components/FinalCta";
 import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
@@ -115,34 +114,6 @@ function abas(p: Produto) {
       ),
     },
   ];
-}
-
-function ProdutoSkeleton() {
-  return (
-    <div aria-busy="true" aria-label="Carregando produto">
-      <div className="border-b border-dashed border-cream bg-page">
-        <Container className="py-md lg:border-x lg:border-dashed lg:border-cream">
-          <div className="h-5 w-64 animate-pulse rounded-sm bg-subtle" />
-        </Container>
-      </div>
-      <div className="border-b border-dashed border-cream bg-page">
-        <Container className="flex flex-col gap-xl py-xl lg:flex-row lg:items-start lg:gap-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
-          <div className="aspect-[640/520] w-full animate-pulse rounded-lg border border-default bg-subtle/60 lg:w-[640px] lg:shrink-0" />
-          <div className="flex min-w-0 flex-1 flex-col gap-md">
-            <div className="h-4 w-32 animate-pulse rounded-sm bg-subtle" />
-            <div className="h-10 w-3/4 animate-pulse rounded-sm bg-subtle" />
-            <div className="h-20 w-full animate-pulse rounded-sm bg-subtle" />
-            <div className="h-72 w-full animate-pulse rounded-lg border border-default bg-subtle/60" />
-          </div>
-        </Container>
-      </div>
-      <div className="border-b border-dashed border-cream bg-page">
-        <Container className="py-xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
-          <div className="h-56 animate-pulse rounded-lg border border-default bg-subtle/60" />
-        </Container>
-      </div>
-    </div>
-  );
 }
 
 async function ProdutoConteudo({ slug }: { slug: string }) {
@@ -259,18 +230,13 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
   );
 }
 
-async function ProdutoDetalhes({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
   const { slug } = await params;
   if (!getProduto(slug)) notFound();
-  return <ProdutoConteudo slug={slug} />;
-}
 
-export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
   return (
     <div className="bg-page text-primary">
-      <Suspense fallback={<ProdutoSkeleton />}>
-        <ProdutoDetalhes params={params} />
-      </Suspense>
+      <ProdutoConteudo slug={slug} />
 
       {/* Padrão Fabril AFFMOVEIS (estático e compartilhado no App Shell) */}
       <section aria-labelledby="padrao-fabril-titulo" className="border-b border-dashed border-cream bg-subtle/50">

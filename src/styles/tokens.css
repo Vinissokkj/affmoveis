@@ -245,7 +245,7 @@
   text-transform: uppercase;
 }
 @utility type-editorial-italic {
-  font-family: var(--font-editorial);
+  font-family: var(--font-cormorant-italic), var(--font-cormorant), Georgia, serif;
   font-style: italic;
   font-weight: 400;
   text-transform: none;

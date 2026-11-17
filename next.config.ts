@@ -1,7 +1,31 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === "development";
+const isPreview = process.env.VERCEL_ENV === "preview";
+
+// CSP sem nonce: com cacheComponents/PPR as páginas são estáticas, e nonce exigiria renderização dinâmica.
+// Em previews, libera a barra de comentários da Vercel (vercel.live).
+const vercelLive = isPreview ? " https://vercel.live" : "";
+const cspHeader = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelLive}`,
+  `style-src 'self' 'unsafe-inline'${vercelLive}`,
+  `img-src 'self' data: blob:${vercelLive}`,
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}${isPreview ? " https://vercel.live wss://ws-us3.pusher.com" : ""}`,
+  `frame-src ${isPreview ? "https://vercel.live" : "'none'"}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+  ...(process.env.VERCEL === "1" ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const nextConfig: NextConfig = {
   /* config options here */
+  poweredByHeader: false,
   // Permite abrir o servidor de desenvolvimento pelo celular na rede local (ex.: http://192.168.3.10:3000).
   // Sem isso o Next bloqueia os recursos de dev, a página não fica interativa e o menu não abre.
   // Só vale para `next dev`; não afeta o site publicado.
@@ -10,6 +34,28 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // 7 dias: as imagens às vezes são substituídas mantendo o mesmo nome.
+    minimumCacheTTL: 604800,
+  },
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "Content-Security-Policy", value: cspHeader },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+          },
+          // Sem includeSubDomains até o domínio final ser configurado.
+          { key: "Strict-Transport-Security", value: "max-age=63072000" },
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
+    ];
   },
   turbopack: {
     rules: {

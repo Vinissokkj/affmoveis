@@ -253,7 +253,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
             <ul className="grid gap-lg sm:grid-cols-2 xl:grid-cols-3">
               {lista.map((p, i) => (
                 <li key={p.slug} className="flex">
-                  <ProductCard produto={p} index={i} className="w-full" />
+                  <ProductCard produto={p} index={i} prioridade={i < 3} className="w-full" />
                 </li>
               ))}
             </ul>
