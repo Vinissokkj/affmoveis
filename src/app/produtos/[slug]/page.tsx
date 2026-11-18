@@ -8,6 +8,7 @@ import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
 import { SplitText } from "@/components/home/SplitText";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
+import { DescritivoTecnico } from "@/components/product/DescritivoTecnico";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductOptions } from "@/components/product/ProductOptions";
 import { ProductTabs } from "@/components/product/ProductTabs";
@@ -23,6 +24,7 @@ import {
   type Medida,
   type Produto,
 } from "@/content/products";
+import { gerarDescritivo, tamanhosDoProduto } from "@/content/descritivos";
 import { empresa } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase, semPlaceholders, siteUrl } from "@/lib/seo";
@@ -67,13 +69,48 @@ function TabelaMedidas({ linhas }: { linhas: Medida[] }) {
   );
 }
 
+/** Medidas por tamanho, só dos tamanhos que o produto tem (produtos com descritivo). */
+function TabelaTamanhos({ tamanhos }: { tamanhos: ReturnType<typeof tamanhosDoProduto> }) {
+  return (
+    <div className="overflow-x-auto">
+      <table className="w-full max-w-[640px] text-left type-body">
+        <caption className="sr-only">Alturas ao chão por tamanho</caption>
+        <thead>
+          <tr className="border-b border-default">
+            <th scope="col" className="px-xs py-sm type-body-strong text-primary">Tamanho</th>
+            <th scope="col" className="px-xs py-sm type-body-strong text-primary">Assento ao chão</th>
+            <th scope="col" className="px-xs py-sm type-body-strong text-primary">Tampo ao chão</th>
+          </tr>
+        </thead>
+        <tbody>
+          {tamanhos.map((t) => (
+            <tr key={t.slug} className="border-b border-default">
+              <th scope="row" className="px-xs py-sm text-secondary font-normal">{t.nome}</th>
+              <td className="px-xs py-sm type-body-strong text-primary">{t.assento}</td>
+              <td className="px-xs py-sm type-body-strong text-primary">{t.tampo}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function TextoPendente({ children }: { children: string }) {
   return <p className="max-w-[720px] type-body text-secondary">{children}</p>;
 }
 
 function abas(p: Produto) {
-  const temMedidas = p.medidas.some((col) => col.length > 0);
+  const tamanhos = tamanhosDoProduto(p.codigo);
+  const opcoes = tamanhos.flatMap((t) => {
+    const d = gerarDescritivo(p.codigo, t.slug);
+    return d ? [{ slug: t.slug, nome: t.nome, titulo: d.titulo, secoes: d.secoes, resumo: d.resumo, textoPlano: d.textoPlano }] : [];
+  });
+  const temMedidas = tamanhos.length > 0 || p.medidas.some((col) => col.length > 0);
   return [
+    ...(opcoes.length > 0
+      ? [{ id: "descritivo", label: "Descritivo técnico", content: <DescritivoTecnico opcoes={opcoes} /> }]
+      : []),
     ...(temMedidas
       ? [
       {
@@ -81,10 +118,14 @@ function abas(p: Produto) {
         label: "Medidas técnicas",
         content: (
           <div className="flex flex-col gap-lg">
-            <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
-              <TabelaMedidas linhas={p.medidas[0]} />
-              <TabelaMedidas linhas={p.medidas[1]} />
-            </div>
+            {tamanhos.length > 0 ? (
+              <TabelaTamanhos tamanhos={tamanhos} />
+            ) : (
+              <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
+                <TabelaMedidas linhas={p.medidas[0]} />
+                <TabelaMedidas linhas={p.medidas[1]} />
+              </div>
+            )}
             {p.medidasNota && <p className="type-caption text-secondary">{p.medidasNota}</p>}
           </div>
         ),

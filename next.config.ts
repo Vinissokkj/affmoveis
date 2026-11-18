@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
     // 7 dias: as imagens às vezes são substituídas mantendo o mesmo nome.
     minimumCacheTTL: 604800,
   },
-  // Produtos duplicados removidos do catálogo: AFF 10 = AFF 22 e AFF 107 = AFF 109.
+  // Produtos duplicados removidos do catálogo: AFF 10 = AFF 22 e AFF 107 = AFF 109. AFF 30 saiu da linha.
   async redirects() {
     return [
       {
@@ -48,6 +48,11 @@ const nextConfig: NextConfig = {
       {
         source: "/produtos/aff-107-conjunto-retangular-em-formica",
         destination: "/produtos/aff-109-conjunto-retangular-em-formica",
+        permanent: true,
+      },
+      {
+        source: "/produtos/aff-30-conjunto-refeitorio-com-banco-acoplado",
+        destination: "/produtos?categoria=refeitorio",
         permanent: true,
       },
     ];

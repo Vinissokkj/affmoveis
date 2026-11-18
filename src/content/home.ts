@@ -199,7 +199,7 @@ export const homeEditorial = {
         href: "/produtos?categoria=escritorio",
         produtos: [
           "aff-51-conjunto-escritorio",
-          "aff-30-conjunto-refeitorio-com-banco-acoplado",
+          "aff-33-conjunto-refeitorio",
           "aff-06-conjunto-professor-retangular",
         ],
       },
@@ -277,7 +277,7 @@ export const homeEditorial = {
       verCatalogo: "Catálogo completo",
       produtos: [
         "aff-51-conjunto-escritorio",
-        "aff-30-conjunto-refeitorio-com-banco-acoplado",
+        "aff-33-conjunto-refeitorio",
         "aff-62-armario-com-duas-portas",
         "aff-106-estante-versatil",
       ],

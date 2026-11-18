@@ -13,6 +13,7 @@
  *
  * Medidas por modelo, garantia, ata e fotos: PENDENTES (não inventar).
  */
+import { TAMANHOS } from "./descritivos";
 import { empresa } from "./site";
 
 
@@ -194,18 +195,8 @@ const ESTRUTURA_TODAS: CorEstruturaSlug[] = ["branco", "cinza", "grafite", "pret
 
 /** Tabela "Tamanhos disponíveis" do catálogo (alturas de mesa e cadeira por faixa). */
 const MEDIDAS_POR_TAMANHO: [Medida[], Medida[]] = [
-  [
-    { rotulo: "Mesa — Maternal", valor: "46 cm" },
-    { rotulo: "Mesa — Infantil", valor: "59 cm" },
-    { rotulo: "Mesa — Juvenil", valor: "68 cm" },
-    { rotulo: "Mesa — Adulto", valor: "76 cm" },
-  ],
-  [
-    { rotulo: "Cadeira — Maternal", valor: "26 cm" },
-    { rotulo: "Cadeira — Infantil", valor: "35 cm" },
-    { rotulo: "Cadeira — Juvenil", valor: "38 cm" },
-    { rotulo: "Cadeira — Adulto", valor: "46 cm" },
-  ],
+  TAMANHOS.map((t) => ({ rotulo: `Mesa — ${t.nome}`, valor: t.tampo })),
+  TAMANHOS.map((t) => ({ rotulo: `Cadeira — ${t.nome}`, valor: t.assento })),
 ];
 
 const MATERIAIS_TEXTO =
@@ -538,9 +529,6 @@ const lista: Produto[] = [
   }),
   modelo("AFF 25e", "Conjunto refeitório com encosto", "refeitorio"),
   modelo("AFF 100", "Conjunto refeitório com cadeira em fórmica", "refeitorio"),
-  modelo("AFF 30", "Conjunto refeitório com banco acoplado", "refeitorio", {
-    imagem: foto("aff-30-conjunto-refeitorio-com-banco-acoplado", "AFF 30", "Conjunto refeitório com banco acoplado"),
-  }),
   modelo("AFF 25", "Conjunto refeitório com encosto", "refeitorio"),
   modelo("AFF 46", "Conjunto refeitório com cadeira em resina", "refeitorio"),
   // Cadeiras e longarinas
