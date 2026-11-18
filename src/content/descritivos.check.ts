@@ -5,7 +5,7 @@ import { gerarDescritivo, tamanhosDoProduto } from "./descritivos";
 const produtos = {
   "AFF 08": ["maternal", "infantil", "juvenil"],
   "AFF 05": ["infantil", "juvenil", "adulto"],
-  "AFF 06": ["infantil", "juvenil", "adulto"],
+  "AFF 06": ["adulto"],
   "AFF 04": ["maternal", "infantil", "juvenil"],
   "AFF 19": ["adulto"],
   "AFF 25e": ["maternal", "infantil", "juvenil", "adulto"],
@@ -61,7 +61,7 @@ assert.ok(a06.textoPlano.includes("tampo ao chão de 76 cm."));
 assert.ok(a06.textoPlano.includes("Medida do assento ao chão: 46 cm."));
 assert.ok(resumoDe(a06).includes("76 cm da superfície do tampo ao chão"));
 assert.ok(resumoDe(a06).includes("assento a 46 cm do chão"));
-assert.ok(completo("AFF 06", "infantil").textoPlano.includes("tampo ao chão de 59 cm."));
+assert.equal(gerarDescritivo("AFF 06", "infantil"), null, "AFF 06 só tem adulto");
 
 // AFF 04: 68 cm na parte anterior é largura fixa, não altura.
 for (const [t, tampo, assento] of [["maternal", "46 cm", "26 cm"], ["infantil", "59 cm", "35 cm"], ["juvenil", "68 cm", "38 cm"]] as const) {

@@ -203,7 +203,8 @@ const descritivos: Record<string, DescritivoBase> = {
     ],
   },
   "AFF 06": {
-    tamanhos: ["infantil", "juvenil", "adulto"],
+    // Linha do professor: só tamanho adulto (pedido da cliente).
+    tamanhos: ["adulto"],
     titulo: "CONJUNTO PARA PROFESSOR RETANGULAR – TAMANHO {TAMANHO}",
     secoes: [
       {

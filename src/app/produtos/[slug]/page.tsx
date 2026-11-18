@@ -24,7 +24,7 @@ import {
   type Medida,
   type Produto,
 } from "@/content/products";
-import { gerarDescritivo, TAMANHOS, tamanhosDoProduto } from "@/content/descritivos";
+import { gerarDescritivo, getTamanho, TAMANHOS, tamanhosDoProduto } from "@/content/descritivos";
 import { empresa } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase, semPlaceholders, siteUrl } from "@/lib/seo";
@@ -128,7 +128,12 @@ function abas(p: Produto) {
         content: (
           <div className="flex flex-col gap-lg">
             {comTabelaDeAlturas ? (
-              <TabelaTamanhos tamanhos={tamanhos.length > 0 ? tamanhos : TAMANHOS} />
+              <TabelaTamanhos
+                tamanhos={
+                  // Linha do professor: só a altura adulto (pedido da cliente).
+                  p.linha === "professor-e-armario" ? [getTamanho("adulto")] : tamanhos.length > 0 ? tamanhos : TAMANHOS
+                }
+              />
             ) : (
               <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
                 <TabelaMedidas linhas={p.medidas[0]} />
