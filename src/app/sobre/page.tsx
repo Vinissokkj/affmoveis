@@ -14,7 +14,7 @@ import {
 } from "@/components/sobre/SobreInteractive";
 import { Container } from "@/components/ui/Container";
 import { sobre } from "@/content/institucional";
-import { empresa, enderecoCompleto, exibir } from "@/content/site";
+import { empresa, exibir } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
@@ -101,7 +101,7 @@ export default function SobrePage() {
           {/* Rodapé do Hero estilo QED (texto descritivo à esquerda + CTAs à direita) */}
           <div className="flex flex-col justify-between gap-lg border-t border-dashed border-cream pt-lg md:flex-row md:items-center">
             <p className="max-w-[460px] type-body-sm text-secondary">
-              A {empresa.razaoSocial} ({empresa.nomeFantasiaCadastro}) controla internamente cada etapa do processo fabril em {empresa.cidade} ({empresa.uf}), sem terceirizar a estrutura nem o acabamento.
+              A {empresa.razaoSocial} ({empresa.nomeFantasiaCadastro}) controla internamente cada etapa do processo fabril, sem terceirizar a estrutura nem o acabamento.
             </p>
             <div className="flex flex-wrap items-center gap-sm">
               <Link
@@ -283,9 +283,8 @@ export default function SobrePage() {
                   { label: "Razão social", value: empresa.razaoSocial },
                   { label: "Nome fantasia", value: empresa.nomeFantasiaCadastro },
                   { label: "CNPJ", value: exibir(empresa.cnpj) },
-                  { label: "Início das atividades", value: empresa.fundacaoData },
+                  { label: "Início das atividades", value: empresa.fundacao },
                   { label: "Porte empresarial", value: empresa.porte },
-                  { label: "Endereço fabril", value: enderecoCompleto },
                 ]}
               />
             </div>

@@ -145,7 +145,7 @@ export type LinhaSlug = (typeof linhas)[number]["slug"];
 export const catalogoGeral = {
   nome: "Produtos",
   descricao:
-    "Mobiliário escolar e institucional fabricado em Rio de Janeiro, do maternal ao universitário. Filtre por faixa etária, ambiente e material.",
+    "Mobiliário escolar e institucional do maternal ao universitário. Filtre por faixa etária, ambiente e material.",
 };
 
 /* ------------------------------------------------------------------ */

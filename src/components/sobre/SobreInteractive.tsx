@@ -34,7 +34,7 @@ const CAPACIDADES: CapacidadeFabril[] = [
     detalheFicha: "União integral na própria metalúrgica antes do tratamento químico.",
     titulo: "Solda e Dobra de Precisão",
     descricao:
-      "Preparação dos tubos e chapas, conformação e soldagem executadas integralmente dentro do parque fabril em Rio de Janeiro.",
+      "Preparação dos tubos e chapas, conformação e soldagem executadas integralmente dentro do parque fabril.",
     icone: "solda",
   },
   {
@@ -148,9 +148,9 @@ const ABAS_PERFIL: PerfilAba[] = [
     rotulo: "Parque Fabril",
     citacao:
       "“Do corte da chapa e da dobra do tubo até a pintura epóxi-pó e a marcenaria: controlar cada etapa dentro da fábrica garante que o móvel entregue suporte anos de uso escolar.”",
-    subtitulo: "Indústria metalúrgica e de marcenaria no Rio de Janeiro",
+    subtitulo: "Indústria metalúrgica e de marcenaria de fabricação própria",
     metricas: [
-      { valor: "1986", legenda: "ano de fundação em Rio de Janeiro" },
+      { valor: "1986", legenda: "ano de fundação" },
       { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
       { valor: "6 etapas", legenda: "integradas na mesma planta industrial" },
     ],
@@ -592,10 +592,6 @@ export function ShowcaseFabril() {
             );
           })}
         </div>
-        <span className="hidden items-center gap-1.5 font-mono text-xs text-link sm:inline-flex">
-          <span aria-hidden="true" className="size-2 rounded-full bg-link" />
-          RIO DE JANEIRO
-        </span>
       </div>
 
       {/* Fotografia em destaque */}

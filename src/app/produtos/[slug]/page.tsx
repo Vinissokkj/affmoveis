@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/produtos/[slug]">
   const produto = getProduto(slug);
   if (!produto) return {};
   const description = semPlaceholders(
-    `${produto.nome}: ${produto.resumo}. Fabricação própria em Rio de Janeiro. Solicite orçamento à AFFMOVEIS.`,
+    `${produto.nome}: ${produto.resumo}. Fabricação própria. Solicite orçamento à AFFMOVEIS.`,
   );
   return {
     title: `${produto.nome} (COD. ${produto.codigo})`,
@@ -279,7 +279,7 @@ export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug
             <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
               <dt className={cn("text-link", CAPS)}>Parque fabril</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">
-                {empresa.cidade} · {empresa.uf}
+                Fabricação própria
               </dd>
               <dd className="mt-2xs type-body-sm text-secondary">Ativa desde {empresa.fundacao}</dd>
             </div>

@@ -6,7 +6,7 @@ import { CAPS, Eyebrow, LINK_TRACO, Traco } from "@/components/home/EditorialTit
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { contatoPagina } from "@/content/institucional";
-import { contato, empresa, enderecoCompleto, exibir, isPendente } from "@/content/site";
+import { contato, empresa, exibir, isPendente } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -25,9 +25,6 @@ export default function ContatoPage() {
   const whatsapp = whatsappUrl("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
   const telefone = exibir(contato.telefone);
   const email = exibir(contato.email);
-  const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${empresa.endereco.logradouro.replace(" — ", ", ")}, ${empresa.endereco.bairro}, ${empresa.cidade} - ${empresa.uf}, ${empresa.endereco.cep}`,
-  )}`;
 
   const canais = [
     {
@@ -92,29 +89,14 @@ export default function ContatoPage() {
 
           <div className="grid gap-lg lg:grid-cols-2">
             <section
-              aria-labelledby="endereco"
+              aria-labelledby="horario"
               data-reveal="up"
               className="flex h-full flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover md:p-xl"
             >
-              <Eyebrow>Endereço da fábrica</Eyebrow>
-              <h2 id="endereco" className="sr-only">
-                Endereço da fábrica
+              <Eyebrow>Horário de atendimento</Eyebrow>
+              <h2 id="horario" className="font-sans text-xl leading-snug font-semibold text-primary md:text-2xl">
+                {exibir(contato.horario)}
               </h2>
-              <address className="font-sans text-xl leading-snug font-semibold not-italic text-primary md:text-2xl">
-                {enderecoCompleto}
-              </address>
-              <p className="type-body-sm text-secondary">Horário de atendimento: {exibir(contato.horario)}</p>
-              <a
-                href={mapa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  "hm-btn mt-auto inline-flex min-h-11 self-start items-center justify-center rounded-md border border-default bg-page px-xl py-sm text-primary hover:border-brand",
-                  CAPS,
-                )}
-              >
-                Ver no mapa →
-              </a>
             </section>
 
             <section

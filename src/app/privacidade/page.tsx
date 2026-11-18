@@ -6,7 +6,7 @@ import { CAPS } from "@/components/home/EditorialTitle";
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { privacidade } from "@/content/institucional";
-import { contato, empresa, enderecoCompleto, exibir } from "@/content/site";
+import { contato, empresa, exibir } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
@@ -60,7 +60,7 @@ export default function PrivacidadePage() {
 
             <Bloco id="controlador" numero="01" titulo="1. Quem é o controlador dos dados">
               <p>
-                {empresa.razaoSocial} ({empresa.nome}), CNPJ {exibir(empresa.cnpj)}, com sede em {enderecoCompleto}.
+                {empresa.razaoSocial} ({empresa.nome}), CNPJ {exibir(empresa.cnpj)}.
               </p>
             </Bloco>
 

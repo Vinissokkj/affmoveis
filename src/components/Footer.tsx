@@ -35,7 +35,7 @@ export function Footer() {
             </div>
           </div>
           <p className={cn("text-secondary", CAPS)}>
-            Desde {empresa.fundacao} · {empresa.cidade} — {empresa.uf}
+            Desde {empresa.fundacao}
           </p>
         </div>
 

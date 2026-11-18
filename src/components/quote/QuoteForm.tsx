@@ -212,7 +212,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
           id="orc-cidade"
           maxLength={120}
           label="Cidade / UF"
-          placeholder="Ex.: Niterói / RJ"
+          placeholder="Ex.: Cidade / UF"
           autoComplete="address-level2"
           value={dados.cidade}
           onChange={(e) => atualizar("cidade", e.target.value)}
@@ -312,7 +312,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
       </div>
 
       <p className="type-caption text-secondary">
-        Atendimento direto da fábrica em Rio de Janeiro · Respondemos em até 1 hora no horário de atendimento.
+        Atendimento direto da fábrica · Respondemos em até 1 hora no horário de atendimento.
       </p>
     </form>
   );

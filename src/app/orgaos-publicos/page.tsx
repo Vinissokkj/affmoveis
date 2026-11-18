@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { StepList } from "@/components/StepList";
 import { orgaosPublicos as conteudo } from "@/content/institucional";
-import { contato, empresa, enderecoCompleto, exibir } from "@/content/site";
+import { contato, empresa, exibir } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
@@ -49,14 +49,13 @@ export default function OrgaosPublicosPage() {
                   { label: "Razão social", value: empresa.razaoSocial },
                   { label: "CNPJ", value: exibir(empresa.cnpj) },
                   { label: "Porte", value: empresa.porte },
-                  { label: "Endereço", value: enderecoCompleto },
                   { label: "Telefone", value: exibir(contato.telefone) },
                   { label: "E-mail", value: exibir(contato.email) },
                 ]}
               />
             </div>
             <p className="type-caption text-secondary">
-              Razão social, CNPJ, porte, endereço e telefone: cadastro público na Receita Federal.
+              Razão social, CNPJ, porte e telefone: cadastro público na Receita Federal.
             </p>
           </div>
         </div>

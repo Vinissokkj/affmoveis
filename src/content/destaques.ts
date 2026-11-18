@@ -20,7 +20,7 @@ export const destaquesTexto = {
     "Uma seleção de modelos de mobiliário escolar e institucional do catálogo da AFFMOVEIS, de linhas variadas. Escolha um modelo para ver medidas e acabamentos ou solicite um orçamento.",
   seoTitle: "Destaques do catálogo",
   seoDescription:
-    "Conheça uma seleção de modelos de mobiliário escolar e institucional da AFFMOVEIS, fabricados em Rio de Janeiro. Solicite orçamento.",
+    "Conheça uma seleção de modelos de mobiliário escolar e institucional da AFFMOVEIS. Solicite orçamento.",
   listaNome: "Destaques do catálogo — AFFMOVEIS",
 } as const;
 

@@ -20,8 +20,7 @@ export const exibir = (dado: Dado): string => (isPendente(dado) ? dado.placehold
 
 /**
  * Dados cadastrais públicos — Receita Federal (consulta via BrasilAPI em 13/11/2026):
- * CNPJ 01.407.676/0001-67, situação ATIVA. O cadastro da Receita mostra início em 1996,
- * mas o cliente confirmou que a fundação foi em 1986 (valor usado em `fundacao`).
+ * CNPJ 01.407.676/0001-67, situação ATIVA. O cliente confirmou que a fundação foi em 1986 (valor usado em `fundacao`).
  *
  */
 export const empresa = {
@@ -30,16 +29,8 @@ export const empresa = {
   nomeFantasiaCadastro: "AFF Móveis Escolares",
   descricao: "Mobiliário escolar e institucional.",
   fundacao: "1986",
-  fundacaoData: "1986",
-  cidade: "Rio de Janeiro",
-  uf: "RJ",
   cnpj: "01.407.676/0001-67" as Dado,
   porte: "Empresa de Pequeno Porte (EPP)",
-  endereco: {
-    logradouro: "[endereço]",
-    bairro: "[bairro]",
-    cep: "[CEP]",
-  },
   facebook: "https://www.facebook.com/affmoveisescolares/",
   instagram: "@affmoveis",
   /**
@@ -47,9 +38,6 @@ export const empresa = {
    */
   catalogoPdf: "/catalogo/catalogo-affmoveis.pdf",
 } as const;
-
-/** Endereço em uma linha. */
-export const enderecoCompleto = `${empresa.endereco.logradouro}, ${empresa.endereco.bairro}, ${empresa.cidade}/${empresa.uf}, CEP ${empresa.endereco.cep}`;
 
 export const contato = {
   /** Telefone do cadastro na Receita Federal. */
@@ -109,7 +97,6 @@ export const rodape: FooterColumn[] = [
   {
     titulo: "Contato",
     itens: [
-      { label: `${empresa.cidade} – ${empresa.uf}` },
       { label: `${exibir(contato.telefone)} · ${exibir(contato.email)}` },
       { label: empresa.instagram },
     ],

@@ -8,7 +8,7 @@ import { empresa } from "./site";
 export const hero = {
   eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
   titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
-  texto: `Indústria própria em ${empresa.cidade} (${empresa.uf}). Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
+  texto: `Indústria própria. Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
   imagemLegenda: "Foto: sala de aula com conjuntos AFFMOVEIS",
   ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaSecundario: { label: "Baixar catálogo (PDF)" },
@@ -68,7 +68,7 @@ export const ctaFinal = {
 
 /**
  * Home editorial (redesenho inspirado no ritmo de couroazul.com, paleta branca e azul).
- * Todos os fatos vêm de fontes já registradas: cadastro da Receita (fundação, cidade) e
+ * Todos os fatos vêm de fontes já registradas: cadastro da Receita (fundação) e
  * catálogo da empresa de 2023 (tubo SAE/ABNT 1006 de 1,6 mm, epóxi-pó com NBR 8094/8095,
  * tamanhos de mesa e cadeira). Nada de números, clientes, prazos ou selos novos.
  *
@@ -112,7 +112,7 @@ export const homeEditorial = {
     painel: {
       rotulo: "Fabricação própria",
       titulo: "Bem-vindo",
-      texto: `Desde ${empresa.fundacao}, a ${empresa.nome} fabrica em ${empresa.cidade} (${empresa.uf}) o mobiliário de escolas, secretarias de educação e órgãos públicos.`,
+      texto: `Desde ${empresa.fundacao}, a ${empresa.nome} fabrica o mobiliário de escolas, secretarias de educação e órgãos públicos.`,
       imagem: {
         src: "/images/home/welcome-ambiente.webp",
         alt: "Biblioteca escolar com mesas hexagonais e cadeiras coloridas da AFF Móveis",
@@ -212,7 +212,7 @@ export const homeEditorial = {
     titulo: { antes: "Fabricando", italico: "desde", depois: empresa.fundacao },
     ano: empresa.fundacao,
     paragrafos: [
-      `Fundada em ${empresa.fundacaoData} em ${empresa.cidade} (${empresa.uf}), a ${empresa.nome} se dedica ao mobiliário escolar e institucional, com fabricação própria do corte à pintura industrial.`,
+      `Fundada em ${empresa.fundacao}, a ${empresa.nome} se dedica ao mobiliário escolar e institucional, com fabricação própria do corte à pintura industrial.`,
       "Dos conjuntos infantis às cadeiras universitárias, o catálogo reúne linhas para cada etapa de ensino, além de refeitório e escritório.",
     ],
     link: { label: "Conhecer nossa história", href: "/sobre" },

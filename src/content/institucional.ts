@@ -10,9 +10,9 @@ import { empresa } from "./site";
 
 export const sobre = {
   titulo: "Sobre a AFFMOVEIS",
-  descricao: `Indústria de mobiliário escolar e institucional em ${empresa.cidade} (${empresa.uf}), em atividade desde ${empresa.fundacaoData}.`,
+  descricao: `Indústria de mobiliário escolar e institucional, em atividade desde ${empresa.fundacao}.`,
   historia: [
-    `A ${empresa.razaoSocial} — também conhecida como ${empresa.nomeFantasiaCadastro} — foi fundada em ${empresa.fundacaoData}, em ${empresa.cidade}, no Rio de Janeiro.`,
+    `A ${empresa.razaoSocial} — também conhecida como ${empresa.nomeFantasiaCadastro} — foi fundada em ${empresa.fundacao}.`,
     "Somos uma indústria metalúrgica e de marcenaria: fabricamos mobiliário escolar e institucional com estrutura de aço e componentes em madeira, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
     "Atendemos compras por licitação, além de escolas particulares e empresas.",
   ],
@@ -193,7 +193,7 @@ export const faq = {
         {
           pergunta: "Vocês entregam para todo o Brasil?",
           resposta: [
-            `Sim. A AFFMOVEIS entrega para todos os estados do Brasil, a partir da fábrica em ${empresa.cidade} (${empresa.uf}).`,
+            `Sim. A AFFMOVEIS entrega para todos os estados do Brasil.`,
             "Informe a cidade e o estado de entrega no pedido de orçamento para que o frete e o prazo sejam calculados junto com a proposta.",
           ],
         },
@@ -261,7 +261,7 @@ export const faq = {
         {
           pergunta: "Vocês são fabricantes ou revendedores?",
           resposta: [
-            `Somos fabricantes. Desde ${empresa.fundacao}, a AFFMOVEIS produz em ${empresa.cidade} (${empresa.uf}), com corte, solda, pintura e marcenaria na própria indústria.`,
+            `Somos fabricantes. Desde ${empresa.fundacao}, a AFFMOVEIS produz com corte, solda, pintura e marcenaria na própria indústria.`,
           ],
         },
         {
