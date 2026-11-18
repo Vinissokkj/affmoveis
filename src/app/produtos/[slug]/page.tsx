@@ -24,7 +24,7 @@ import {
   type Medida,
   type Produto,
 } from "@/content/products";
-import { gerarDescritivo, tamanhosDoProduto } from "@/content/descritivos";
+import { gerarDescritivo, TAMANHOS, tamanhosDoProduto } from "@/content/descritivos";
 import { empresa } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase, semPlaceholders, siteUrl } from "@/lib/seo";
@@ -69,7 +69,7 @@ function TabelaMedidas({ linhas }: { linhas: Medida[] }) {
   );
 }
 
-/** Medidas por tamanho, só dos tamanhos que o produto tem (produtos com descritivo). */
+/** Medidas por tamanho (assento e tampo ao chão), conforme a tabela da fábrica. */
 function TabelaTamanhos({ tamanhos }: { tamanhos: ReturnType<typeof tamanhosDoProduto> }) {
   return (
     <div className="overflow-x-auto">
@@ -100,13 +100,22 @@ function TextoPendente({ children }: { children: string }) {
   return <p className="max-w-[720px] type-body text-secondary">{children}</p>;
 }
 
+/**
+ * Produtos sem assento nem tampo de mesa escolar (armazenamento, quadro, bancada sob medida):
+ * a tabela padrão de alturas não se aplica a eles.
+ */
+const SEM_TABELA_DE_ALTURAS = new Set(["AFF 60", "AFF 61", "AFF 106", "AFF 62", "AFF 64", "AFF 67", "AFF 31", "AFF 202"]);
+
 function abas(p: Produto) {
   const tamanhos = tamanhosDoProduto(p.codigo);
+  // Tabela de alturas em todos os produtos com assento ou tampo: só os tamanhos do produto quando
+  // ele tem descritivo (definidos pela cliente); senão, a tabela padrão completa (maternal a adulto).
+  const comTabelaDeAlturas = !SEM_TABELA_DE_ALTURAS.has(p.codigo);
   const opcoes = tamanhos.flatMap((t) => {
     const d = gerarDescritivo(p.codigo, t.slug);
     return d ? [{ slug: t.slug, nome: t.nome, titulo: d.titulo, secoes: d.secoes, resumo: d.resumo, textoPlano: d.textoPlano }] : [];
   });
-  const temMedidas = tamanhos.length > 0 || p.medidas.some((col) => col.length > 0);
+  const temMedidas = comTabelaDeAlturas || p.medidas.some((col) => col.length > 0);
   return [
     ...(opcoes.length > 0
       ? [{ id: "descritivo", label: "Descritivo técnico", content: <DescritivoTecnico opcoes={opcoes} /> }]
@@ -118,8 +127,8 @@ function abas(p: Produto) {
         label: "Medidas técnicas",
         content: (
           <div className="flex flex-col gap-lg">
-            {tamanhos.length > 0 ? (
-              <TabelaTamanhos tamanhos={tamanhos} />
+            {comTabelaDeAlturas ? (
+              <TabelaTamanhos tamanhos={tamanhos.length > 0 ? tamanhos : TAMANHOS} />
             ) : (
               <div className="flex flex-col gap-2xs md:flex-row md:gap-3xl">
                 <TabelaMedidas linhas={p.medidas[0]} />

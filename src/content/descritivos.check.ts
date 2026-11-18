@@ -4,7 +4,7 @@ import { gerarDescritivo, tamanhosDoProduto } from "./descritivos";
 
 const produtos = {
   "AFF 08": ["maternal", "infantil", "juvenil"],
-  "AFF 05": ["infantil"],
+  "AFF 05": ["infantil", "juvenil", "adulto"],
   "AFF 06": ["infantil", "juvenil", "adulto"],
   "AFF 04": ["maternal", "infantil", "juvenil"],
   "AFF 19": ["adulto"],
@@ -20,7 +20,7 @@ for (const [codigo, tamanhos] of Object.entries(produtos)) {
     for (const [nome, txt] of [["completo", d.textoPlano], ["resumo", resumoTexto]] as const) {
       assert.ok(!/[{}]/.test(txt), `${codigo} ${t} ${nome}: marcador sobrando`);
     }
-    assert.ok(d.textoPlano.includes(`TAMANHO ${t.toUpperCase()}`) || codigo === "AFF 05");
+    assert.ok(d.textoPlano.includes(`TAMANHO ${t.toUpperCase()}`), `${codigo} ${t}: título com o tamanho`);
     assert.ok(!/[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{4,} [A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}/.test(d.resumo.map((s) => s.titulo).join(" ")), `${codigo}: títulos do resumo em caixa normal`);
     assert.ok(d.resumo.length > 0 && d.resumo.length <= d.secoes.length);
     assert.ok(d.resumo.every((s) => s.texto.length < 400));
@@ -50,6 +50,9 @@ assert.ok(resumoDe(a05).includes("59 cm da superfície do tampo ao chão"));
 assert.ok(resumoDe(a05).includes("35 cm do chão"));
 assert.equal(a05.resumo.filter((s) => s.titulo === "Ponteiras").length, 1);
 assert.equal(a05.secoes.filter((s) => s.titulo.startsWith("PONTEIRAS")).length, 2);
+const a05a = completo("AFF 05", "adulto");
+assert.ok(a05a.textoPlano.includes("76 cm da superfície do tampo ao chão"));
+assert.ok(a05a.textoPlano.includes("assento ao chão: 46 cm"));
 
 // AFF 06 (texto base adulto: 76 / 46)
 const a06 = completo("AFF 06", "adulto");

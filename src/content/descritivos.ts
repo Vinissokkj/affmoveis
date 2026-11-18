@@ -172,8 +172,9 @@ const descritivos: Record<string, DescritivoBase> = {
     ],
   },
   "AFF 05": {
-    tamanhos: ["infantil"],
-    titulo: "CONJUNTO DE MESA E CADEIRA EM RESINA PARA ENSINO INFANTIL",
+    // Cliente: infantil, juvenil e adulto. Texto base é do infantil (tampo 59 cm, assento 35 cm).
+    tamanhos: ["infantil", "juvenil", "adulto"],
+    titulo: "CONJUNTO DE MESA E CADEIRA EM RESINA – TAMANHO {TAMANHO}",
     secoes: [
       {
         titulo: "TAMPO",
