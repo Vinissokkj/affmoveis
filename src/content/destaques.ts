@@ -6,7 +6,7 @@ import { getProduto, type Produto } from "@/content/products";
  */
 export const destaquesSlugs: string[] = [
   "aff-08-conjunto-cirandinha",
-  "aff-109-conjunto-retangular-em-formica",
+  "aff-05-conjunto-retangular-em-resina-empilhavel",
   "aff-03-cadeira-com-prancheta-regulavel-em-resina",
   "aff-18-cadeira-universitaria-com-prancheta-em-resina",
   "aff-33-conjunto-refeitorio",

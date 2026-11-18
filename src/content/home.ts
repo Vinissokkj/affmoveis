@@ -106,7 +106,7 @@ export const homeEditorial = {
     produtos: [
       "aff-18-cadeira-universitaria-com-prancheta-em-resina",
       "aff-26-cadeira-estofada-universitaria-com-prancheta",
-      "aff-109-conjunto-retangular-em-formica",
+      "aff-05-conjunto-retangular-em-resina-empilhavel",
       "aff-08-conjunto-cirandinha",
     ],
     painel: {
@@ -176,8 +176,8 @@ export const homeEditorial = {
         frase: "Conjuntos padronizados em fórmica e em resina",
         href: "/produtos?categoria=conjunto-escolar",
         produtos: [
-          "aff-109-conjunto-retangular-em-formica",
           "aff-05-conjunto-retangular-em-resina-empilhavel",
+          "aff-11-conjunto-retangular",
           "aff-13-conjunto-retangular-em-formica",
         ],
       },

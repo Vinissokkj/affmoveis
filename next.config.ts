@@ -37,7 +37,7 @@ const nextConfig: NextConfig = {
     // 7 dias: as imagens às vezes são substituídas mantendo o mesmo nome.
     minimumCacheTTL: 604800,
   },
-  // Produtos duplicados removidos do catálogo: AFF 10 = AFF 22 e AFF 107 = AFF 109. AFF 30 saiu da linha.
+  // Produtos removidos do catálogo: AFF 10 = AFF 22; AFF 107, 109, 101 e 25 não são fabricados; AFF 30 saiu da linha.
   async redirects() {
     return [
       {
@@ -47,7 +47,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/produtos/aff-107-conjunto-retangular-em-formica",
-        destination: "/produtos/aff-109-conjunto-retangular-em-formica",
+        destination: "/produtos?categoria=conjunto-escolar",
+        permanent: true,
+      },
+      {
+        source: "/produtos/aff-109-conjunto-retangular-em-formica",
+        destination: "/produtos?categoria=conjunto-escolar",
+        permanent: true,
+      },
+      {
+        source: "/produtos/aff-101-cadeira-em-resina-com-prancheta-em-formica",
+        destination: "/produtos/aff-19-cadeira-em-resina-com-prancheta-em-formica",
+        permanent: true,
+      },
+      {
+        source: "/produtos/aff-25-conjunto-refeitorio-com-encosto",
+        destination: "/produtos/aff-25e-conjunto-refeitorio-com-encosto",
         permanent: true,
       },
       {

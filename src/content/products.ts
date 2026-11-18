@@ -401,18 +401,6 @@ const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGa
       { rotulo: "Detalhe", legenda: "Conjunto refeitório com encosto (AFF 25e), vista de cima, em galpão", tom: "info", src: "/images/produtos/galeria/aff-25e-conjunto-refeitorio-com-encosto-5.webp", alt: "Conjunto refeitório com encosto (AFF 25e), vista de cima, em galpão" },
     ],
   },
-  "AFF 101": {
-    imagem: { src: "/images/produtos/aff-101-cadeira-em-resina-com-prancheta-em-formica-foto.webp", alt: "Cadeira em resina com prancheta em fórmica (AFF 101) — AFFMOVEIS" },
-    galeria: [
-    ],
-  },
-  "AFF 109": {
-    imagem: { src: "/images/produtos/aff-109-conjunto-retangular-em-formica-foto.webp", alt: "Conjunto retangular em fórmica (AFF 109) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Outra cor", legenda: "Conjunto retangular em fórmica (AFF 109), em outra cor", src: "/images/produtos/galeria/aff-109-conjunto-retangular-em-formica-1.webp", alt: "Conjunto retangular em fórmica (AFF 109), em outra cor" },
-      { rotulo: "Outro modelo de estrutura", legenda: "Conjunto retangular em fórmica (AFF 109), com estrutura preta", src: "/images/produtos/galeria/aff-109-conjunto-retangular-em-formica-2.webp", alt: "Conjunto retangular em fórmica (AFF 109), com estrutura preta" },
-    ],
-  },
   // Códigos 200–203: provisórios, aguardando confirmação do cliente.
   "AFF 200": {
     imagem: { src: "/images/produtos/aff-200-cadeira-estofada-fixa-foto.webp", alt: "Cadeira estofada fixa (AFF 200) — AFFMOVEIS" },
@@ -463,9 +451,6 @@ const lista: Produto[] = [
     imagem: foto("aff-22-conjunto-hexagonal-em-formica", "AFF 22", "Conjunto hexagonal em fórmica"),
   }),
   // Conjunto escolar — "Do juvenil ao adulto"
-  modelo("AFF 109", "Conjunto retangular em fórmica", "conjunto-escolar", {
-    imagem: foto("aff-109-conjunto-retangular-em-formica", "AFF 109", "Conjunto retangular em fórmica"),
-  }),
   modelo("AFF 07", "Conjunto retangular em resina", "conjunto-escolar"),
   modelo("AFF 47", "Conjunto retangular em fórmica com cadeira em resina", "conjunto-escolar"),
   modelo("AFF 05", "Conjunto retangular em resina empilhável", "conjunto-escolar", {
@@ -483,7 +468,6 @@ const lista: Produto[] = [
   modelo("AFF 20", "Cadeira com prancheta em fórmica", "cadeira-frontal"),
   modelo("AFF 21", "Cadeira com prancheta frontal em fórmica", "cadeira-frontal"),
   modelo("AFF 112", "Cadeira estofada com prancheta regulável em resina", "cadeira-frontal"),
-  modelo("AFF 101", "Cadeira em resina com prancheta em fórmica", "cadeira-frontal"),
   // Cadeira universitária — "Ensino fundamental ao universitário"
   modelo("AFF 18", "Cadeira universitária com prancheta em resina", "cadeira-universitaria", {
     imagem: foto("aff-18-cadeira-universitaria-com-prancheta-em-resina", "AFF 18", "Cadeira universitária com prancheta em resina"),
@@ -529,7 +513,6 @@ const lista: Produto[] = [
   }),
   modelo("AFF 25e", "Conjunto refeitório com encosto", "refeitorio"),
   modelo("AFF 100", "Conjunto refeitório com cadeira em fórmica", "refeitorio"),
-  modelo("AFF 25", "Conjunto refeitório com encosto", "refeitorio"),
   modelo("AFF 46", "Conjunto refeitório com cadeira em resina", "refeitorio"),
   // Cadeiras e longarinas
   modelo("AFF 16", "Longarina estofada", "cadeira-universitaria", { faixas: [], ambientes: ["administracao"] }),

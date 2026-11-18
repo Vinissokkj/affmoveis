@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const SUGESTOES_SLUGS = [
-  "aff-109-conjunto-retangular-em-formica",
+  "aff-05-conjunto-retangular-em-resina-empilhavel",
   "aff-18-cadeira-universitaria-com-prancheta-em-resina",
   "aff-08-conjunto-cirandinha",
 ];
