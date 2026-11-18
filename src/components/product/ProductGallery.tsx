@@ -15,7 +15,7 @@ export function ProductGallery({
   vistas = [],
 }: {
   nome: string;
-  imagem?: { src: string; alt: string };
+  imagem?: { src: string; alt: string; ambientada?: boolean };
   vistas?: VistaGaleria[];
 }) {
   const principal: VistaGaleria = {
@@ -40,7 +40,7 @@ export function ProductGallery({
           tone={vista.tom}
           src={vista.src}
           alt={vista.alt ?? `${nome} — ${vista.rotulo}`}
-          fit="contain"
+          fit={atual === null && imagem?.ambientada ? "cover" : "contain"}
           priority
           sizes="(min-width: 1024px) 640px, 100vw"
           className="aspect-[640/520] w-full"

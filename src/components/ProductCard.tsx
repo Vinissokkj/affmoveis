@@ -49,7 +49,7 @@ export function ProductCard({
         label="Foto em preparo"
         src={produto.imagem?.src}
         alt={produto.imagem?.alt ?? `${produto.codigo} — ${produto.nome}`}
-        fit="contain"
+        fit={produto.imagem?.ambientada ? "cover" : "contain"}
         priority={prioridade}
         sizes="(min-width: 1280px) 300px, (min-width: 768px) 50vw, 100vw"
         className="h-[230px] w-full border-b border-default"

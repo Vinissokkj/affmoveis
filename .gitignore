@@ -44,3 +44,6 @@ next-env.d.ts
 /ImagensMoveis/
 
 # ferramentas de agentes
+
+# Fotos originais do cliente (as versões tratadas vão para public/images/produtos)
+/Imagens/

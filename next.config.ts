@@ -37,6 +37,21 @@ const nextConfig: NextConfig = {
     // 7 dias: as imagens às vezes são substituídas mantendo o mesmo nome.
     minimumCacheTTL: 604800,
   },
+  // Produtos duplicados removidos do catálogo: AFF 10 = AFF 22 e AFF 107 = AFF 109.
+  async redirects() {
+    return [
+      {
+        source: "/produtos/aff-10-conjunto-hexagonal",
+        destination: "/produtos/aff-22-conjunto-hexagonal-em-formica",
+        permanent: true,
+      },
+      {
+        source: "/produtos/aff-107-conjunto-retangular-em-formica",
+        destination: "/produtos/aff-109-conjunto-retangular-em-formica",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
