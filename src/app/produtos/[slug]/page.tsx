@@ -24,7 +24,7 @@ import {
   type Medida,
   type Produto,
 } from "@/content/products";
-import { gerarDescritivo, getTamanho, TAMANHOS, tamanhosDoProduto } from "@/content/descritivos";
+import { gerarDescritivo, getTamanho, TAMANHOS, tamanhosDoProduto, type TamanhoSlug } from "@/content/descritivos";
 import { empresa } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase, semPlaceholders, siteUrl } from "@/lib/seo";
@@ -106,6 +106,11 @@ function TextoPendente({ children }: { children: string }) {
  */
 const SEM_TABELA_DE_ALTURAS = new Set(["AFF 60", "AFF 61", "AFF 106", "AFF 62", "AFF 64", "AFF 67", "AFF 31", "AFF 202"]);
 
+/** Tamanhos da tabela de alturas definidos pela cliente para produtos sem descritivo. */
+const TAMANHOS_DA_TABELA: Record<string, TamanhoSlug[]> = {
+  "AFF 33": ["infantil", "juvenil", "adulto"],
+};
+
 function abas(p: Produto) {
   const tamanhos = tamanhosDoProduto(p.codigo);
   // Tabela de alturas em todos os produtos com assento ou tampo: só os tamanhos do produto quando
@@ -131,7 +136,13 @@ function abas(p: Produto) {
               <TabelaTamanhos
                 tamanhos={
                   // Linha do professor: só a altura adulto (pedido da cliente).
-                  p.linha === "professor-e-armario" ? [getTamanho("adulto")] : tamanhos.length > 0 ? tamanhos : TAMANHOS
+                  p.linha === "professor-e-armario"
+                    ? [getTamanho("adulto")]
+                    : TAMANHOS_DA_TABELA[p.codigo]
+                      ? TAMANHOS_DA_TABELA[p.codigo].map(getTamanho)
+                      : tamanhos.length > 0
+                        ? tamanhos
+                        : TAMANHOS
                 }
               />
             ) : (
