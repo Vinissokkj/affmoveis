@@ -22,7 +22,7 @@ export const sobre = {
     itens: [
       {
         titulo: "Móveis com estrutura metálica",
-        texto: "Fabricação de móveis com predominância de metal, a atividade principal da empresa no cadastro da Receita Federal.",
+        texto: "Fabricação de móveis com predominância de metal, a atividade principal da empresa.",
       },
       {
         titulo: "Móveis em madeira",

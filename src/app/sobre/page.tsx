@@ -270,7 +270,7 @@ export default function SobrePage() {
                 id="cadastro-oficial-titulo"
                 className="font-sans text-3xl font-semibold tracking-[-0.02em] text-primary"
               >
-                Identificação oficial na Receita Federal
+                Dados da empresa
               </h2>
               <p className="type-body text-secondary">
                 Informações públicas para consulta de pregoeiros, comissões de licitação, gestores escolares e departamentos de compras.
@@ -284,14 +284,10 @@ export default function SobrePage() {
                   { label: "Nome fantasia", value: empresa.nomeFantasiaCadastro },
                   { label: "CNPJ", value: exibir(empresa.cnpj) },
                   { label: "Início das atividades", value: empresa.fundacao },
-                  { label: "Porte empresarial", value: empresa.porte },
                 ]}
               />
             </div>
 
-            <p className="type-caption text-secondary">
-              Fonte: Cadastro Nacional da Pessoa Jurídica (Receita Federal do Brasil).
-            </p>
           </div>
 
           {/* Atividades registradas (CNAEs) */}

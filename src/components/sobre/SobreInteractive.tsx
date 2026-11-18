@@ -165,7 +165,7 @@ const ABAS_PERFIL: PerfilAba[] = [
     metricas: [
       { valor: "4 faixas", legenda: "ergonômicas (Maternal, Infantil, Juvenil e Adulto)" },
       { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
-      { valor: "EPP", legenda: "porte empresarial ativo na Receita Federal" },
+      { valor: "420 kg", legenda: "capacidade de carga da estrutura, conforme o catálogo" },
     ],
   },
   {

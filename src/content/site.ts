@@ -30,7 +30,6 @@ export const empresa = {
   descricao: "Mobiliário escolar e institucional.",
   fundacao: "1986",
   cnpj: "01.407.676/0001-67" as Dado,
-  porte: "Empresa de Pequeno Porte (EPP)",
   facebook: "https://www.facebook.com/affmoveisescolares/",
   instagram: "@affmoveis",
   /**

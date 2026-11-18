@@ -48,15 +48,11 @@ export default function OrgaosPublicosPage() {
                 items={[
                   { label: "Razão social", value: empresa.razaoSocial },
                   { label: "CNPJ", value: exibir(empresa.cnpj) },
-                  { label: "Porte", value: empresa.porte },
                   { label: "Telefone", value: exibir(contato.telefone) },
                   { label: "E-mail", value: exibir(contato.email) },
                 ]}
               />
             </div>
-            <p className="type-caption text-secondary">
-              Razão social, CNPJ, porte e telefone: cadastro público na Receita Federal.
-            </p>
           </div>
         </div>
       </Section>
