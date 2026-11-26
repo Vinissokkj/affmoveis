@@ -127,22 +127,22 @@ export function MainNav({ links }: MainNavProps) {
         id={panelId}
         aria-label="Principal (celular)"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-20 border-b border-default bg-page/98 shadow-card-hover backdrop-blur-md lg:hidden"
+        className="absolute inset-x-0 top-full z-20 border-b border-sky bg-gradient-to-b from-sky-soft to-sky shadow-card-hover lg:hidden"
       >
         <ul className="mx-auto box-content max-w-site px-md py-sm md:px-xl">
           {links.map((link, i) => (
-            <li key={link.href} className="border-b border-default last:border-b-0">
+            <li key={link.href} className="border-b border-brand/20 last:border-b-0">
               <Link
                 href={link.href}
                 onClick={onLinkClick(link.href)}
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                className="flex min-h-12 items-center justify-between gap-md py-sm text-primary transition-colors hover:text-link aria-[current=page]:text-link"
+                className="flex min-h-12 items-center justify-between gap-md py-sm text-brand-deep transition-colors hover:text-link aria-[current=page]:text-link"
               >
                 <span className="flex items-center gap-md">
                   <span className={cn("text-link tabular-nums", CAPS)}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-editorial text-xl font-medium tracking-[0.04em]">
+                  <span className="font-sans text-base font-bold tracking-[0.02em] text-brand-deep">
                     {link.label}
                   </span>
                 </span>

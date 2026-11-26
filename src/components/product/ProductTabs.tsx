@@ -64,7 +64,7 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
         role="tablist"
         aria-label="Detalhes do produto"
         onKeyDown={onKeyDown}
-        className="relative flex flex-wrap gap-x-md gap-y-xs border-b border-default lg:gap-x-lg xl:flex-nowrap xl:gap-xl"
+        className="relative flex flex-wrap gap-x-md gap-y-xs border-b border-sky lg:gap-x-lg xl:flex-nowrap xl:gap-xl"
       >
         {tabs.map((t, i) => (
           <button
@@ -83,8 +83,8 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
               "-mb-px min-h-11 shrink-0 border-b-[3px] whitespace-nowrap px-2xs py-sm transition-colors duration-300 xl:mb-0 xl:border-b-0",
               CAPS,
               ativa === i
-                ? "border-brand text-brand"
-                : "border-transparent text-secondary hover:text-primary",
+                ? "border-accent bg-sky-soft text-brand"
+                : "border-transparent text-secondary hover:bg-sky-soft hover:text-primary",
             )}
           >
             {t.label}
@@ -93,7 +93,7 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
         <span
           ref={inkRef}
           aria-hidden="true"
-          className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-[3px] bg-brand xl:block"
+          className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-[3px] bg-accent xl:block"
         />
       </div>
 

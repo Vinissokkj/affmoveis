@@ -55,7 +55,7 @@ const BOTAO = cn(
 
 /** Botão de conversão em superfície clara: vermelho. */
 const BOTAO_ACAO =
-  "border-action bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]";
+  "border-transparent bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]";
 /** Botão primário em superfície escura: branco com texto marinho, hover vermelho. */
 const BOTAO_ESCURO =
   "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]";
@@ -74,7 +74,7 @@ export default function HomePage() {
   const palavrasItalico = contarPartes(hero.titulo.italico);
 
   return (
-    <div className="relative overflow-x-clip bg-page text-primary">
+    <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
       {/* Cena 01 — Abertura: foto grande em diagonal, cartão claro sobreposto e blocos de cor da marca */}
@@ -140,7 +140,7 @@ export default function HomePage() {
                   href={hero.ctaPrimario.href}
                   className={cn(
                     BOTAO,
-                    "border-action bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
+                    "border-transparent bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
                   )}
                 >
                   <span>{hero.ctaPrimario.label}</span>
@@ -161,7 +161,7 @@ export default function HomePage() {
         </div>
 
         {/* Rodapé do hero: notas laterais e convite à rolagem */}
-        <div className="brand-strip relative z-10 -mt-px text-on-brand">
+        <div className="brand-strip brand-strip--diag relative z-10 -mt-px text-on-brand">
           <Container className="py-md">
             <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
               <p className={cn("hidden flex-1 text-on-brand/90 md:block", CAPS)}>{hero.notaEsquerda}</p>
@@ -289,12 +289,12 @@ export default function HomePage() {
         id="historia"
         data-tone="light"
         aria-labelledby="historia-titulo"
-        className="relative overflow-hidden border-b border-dashed border-cream bg-page text-primary"
+        className="relative overflow-hidden border-b border-dashed border-cream bg-gradient-to-br from-sky-soft via-page to-sky text-primary"
       >
         <Container className="relative overflow-hidden py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
           <span
             aria-hidden="true"
-            className="hm-outline pointer-events-none absolute top-1.5 right-4 font-editorial text-[clamp(2.75rem,9vw,4.25rem)] leading-[1.08] tracking-[0.04em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,8vw,5rem)] lg:top-4 lg:right-8 lg:text-[clamp(5.5rem,8vw,8.5rem)]"
+            className="hm-outline pointer-events-none absolute top-1.5 right-4 font-display font-extrabold text-[clamp(2.75rem,9vw,4.25rem)] leading-[1.08] tracking-[0.04em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,8vw,5rem)] lg:top-4 lg:right-8 lg:text-[clamp(5.5rem,8vw,8.5rem)]"
           >
             {historia.ano}
           </span>
@@ -482,7 +482,7 @@ export default function HomePage() {
         id="orcamento-cta"
         data-tone="dark"
         aria-labelledby="orcamento-cta-titulo"
-        className="brand-band clip-diag-t relative -mt-[calc(var(--diag-h)-10px)] overflow-hidden pt-[var(--diag-h)]"
+        className="brand-band clip-diag-t relative -mt-[calc(var(--diag-h)+1px)] overflow-hidden pt-[var(--diag-h)]"
       >
         <Container className="py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
           <div className="mx-auto flex max-w-[960px] flex-col items-center gap-xl text-center">
@@ -546,7 +546,7 @@ export default function HomePage() {
         id="saiba-mais"
         data-tone="light"
         aria-labelledby="saiba-mais-titulo"
-        className="relative border-t border-dashed border-cream bg-page text-primary"
+        className="relative border-t border-dashed border-cream bg-gradient-to-b from-sky to-sky-soft text-primary"
       >
         <Container className="flex flex-col gap-xl py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
           <div className="flex flex-col gap-xs">

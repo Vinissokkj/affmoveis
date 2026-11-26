@@ -42,7 +42,7 @@ export default function DestaquesPage() {
   };
 
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       {itens.length > 0 && <JsonLd data={listaJsonLd} />}
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Produtos", href: "/produtos" }, { label: "Destaques" }]}
@@ -51,8 +51,8 @@ export default function DestaquesPage() {
         description={t.intro}
       />
 
-      <section aria-label="Produtos em destaque" className="border-b border-dashed border-cream bg-page">
-        <Container className="flex flex-col gap-xl py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+      <section aria-label="Produtos em destaque">
+        <Container className="flex flex-col gap-xl py-2xl lg:py-3xl">
           {itens.length === 0 ? (
             <p className="text-secondary">Nenhum produto disponível no momento.</p>
           ) : (

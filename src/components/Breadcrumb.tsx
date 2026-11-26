@@ -6,12 +6,21 @@ import { cn } from "@/lib/cn";
 /** Trilha de navegação editorial ("Início › Produtos › …") com entrada animada. */
 export type BreadcrumbItem = { label: string; href?: string };
 
-export function Breadcrumb({ items, className }: { items: BreadcrumbItem[]; className?: string }) {
+export function Breadcrumb({
+  items,
+  className,
+  onColor = false,
+}: {
+  items: BreadcrumbItem[];
+  className?: string;
+  /** Sobre fundo colorido (sky/degradê): texto marinho em vez de cinza. */
+  onColor?: boolean;
+}) {
   return (
     <nav
       aria-label="Trilha de navegação"
       data-reveal="fade"
-      className={cn("text-secondary", CAPS, className)}
+      className={cn(onColor ? "text-brand-deep/80" : "text-secondary", CAPS, className)}
     >
       <ol className="flex flex-wrap items-center gap-x-xs gap-y-2xs">
         {items.map((item, i) => {
@@ -22,18 +31,18 @@ export function Breadcrumb({ items, className }: { items: BreadcrumbItem[]; clas
                 {item.href && !last ? (
                   <Link
                     href={item.href}
-                    className="-my-sm inline-block py-sm underline-offset-4 transition-colors hover:text-link hover:underline"
+                    className="-my-sm inline-block py-sm underline-offset-4 transition-colors hover:text-brand-deep hover:underline"
                   >
                     {item.label}
                   </Link>
                 ) : (
-                  <span aria-current={last ? "page" : undefined} className={last ? "text-primary" : undefined}>
+                  <span aria-current={last ? "page" : undefined} className={last ? "text-brand-deep" : undefined}>
                     {item.label}
                   </span>
                 )}
               </li>
               {!last && (
-                <li aria-hidden="true" className="text-link select-none">
+                <li aria-hidden="true" className="text-brand select-none">
                   ›
                 </li>
               )}

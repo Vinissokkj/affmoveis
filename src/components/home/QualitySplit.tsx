@@ -73,12 +73,12 @@ export function QualitySplit({
       id="qualidade"
       data-tone="light"
       aria-labelledby="qualidade-titulo"
-      className="border-b border-dashed border-cream bg-page text-primary"
+      className="border-b border-dashed border-cream bg-gradient-to-b from-sky-soft to-sky text-primary"
     >
       <Container className="lg:border-x lg:border-dashed lg:border-cream">
         <div className="grid lg:grid-cols-2 lg:divide-x lg:divide-dashed lg:divide-cream">
           {/* Painel esquerdo: manifesto e pilares */}
-          <div className="relative flex flex-col justify-between gap-2xl overflow-hidden bg-page py-3xl text-primary lg:py-4xl lg:pr-2xl">
+          <div className="relative flex flex-col justify-between gap-2xl overflow-hidden py-3xl text-primary lg:py-4xl lg:pr-2xl">
             <div className="relative z-10 flex max-w-[560px] flex-col gap-lg">
               <Eyebrow numero="06">{textos.eyebrow}</Eyebrow>
               <EditorialTitle
@@ -169,7 +169,7 @@ export function QualitySplit({
           </div>
 
           {/* Lado direito: foto de detalhe emoldurada + vitrine integrada */}
-          <div className="flex flex-col justify-between gap-xl border-t border-dashed border-cream bg-page py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
+          <div className="flex flex-col justify-between gap-xl border-t border-dashed border-cream py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
             <div data-reveal="diag" className="overflow-hidden rounded-lg border border-sky bg-page shadow-floor">
               <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
                 <Image

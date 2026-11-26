@@ -22,13 +22,13 @@ function Bloco({ id, numero, titulo, children }: { id: string; numero: string; t
     <section
       aria-labelledby={id}
       data-reveal="up"
-      className="flex flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover md:p-xl"
+      className="brand-surface brand-card-bar flex flex-col gap-sm p-lg md:p-xl"
     >
-      <div className="flex items-center justify-between gap-sm border-b border-default pb-xs">
-        <span className={cn("text-brand tabular-nums", CAPS)}>Seção {numero}</span>
-        <span aria-hidden="true" className="h-[2px] w-6 bg-error" />
+      <div className="flex items-center justify-between gap-sm border-b border-sky pb-xs">
+        <span className={cn("text-brand-deep tabular-nums", CAPS)}>Seção {numero}</span>
+        <span aria-hidden="true" className="h-[2px] w-6 bg-accent" />
       </div>
-      <h2 id={id} className="font-sans text-xl font-semibold text-primary">
+      <h2 id={id} className="font-sans text-xl font-bold text-brand-deep">
         {titulo}
       </h2>
       <div className="flex flex-col gap-sm type-body text-secondary [&_li]:ml-lg [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2xs">
@@ -44,7 +44,7 @@ function Bloco({ id, numero, titulo, children }: { id: string; numero: string; t
  */
 export default function PrivacidadePage() {
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Política de privacidade" }]}
         eyebrow="LGPD & Transparência"
@@ -53,10 +53,10 @@ export default function PrivacidadePage() {
         description={privacidade.descricao}
       />
 
-      <div className="border-b border-dashed border-cream bg-page">
-        <Container className="py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+      <div className="brand-section-alt">
+        <Container className="py-2xl lg:py-3xl">
           <div className="flex max-w-[820px] flex-col gap-lg">
-            <p className={cn("text-secondary", CAPS)}>Última atualização: {privacidade.atualizacao}.</p>
+            <p className={cn("text-brand-deep/75", CAPS)}>Última atualização: {privacidade.atualizacao}.</p>
 
             <Bloco id="controlador" numero="01" titulo="1. Quem é o controlador dos dados">
               <p>
@@ -66,7 +66,7 @@ export default function PrivacidadePage() {
 
             <Bloco id="dados" numero="02" titulo="2. Quais dados coletamos">
               <p>
-                O site só coleta dados pessoais no formulário do <Link href="/orcamento" className="text-link underline">Meu Orçamento</Link>, e apenas quando você decide enviar a solicitação:
+                O site só coleta dados pessoais no formulário do <Link href="/orcamento" className="text-link underline hover:text-brand">Meu Orçamento</Link>, e apenas quando você decide enviar a solicitação:
               </p>
               <ul>
                 <li>tipo de cliente, nome e cargo;</li>
@@ -109,7 +109,7 @@ export default function PrivacidadePage() {
                 Guardamos os pedidos de orçamento por até 12 meses após o último contato. Se o orçamento resultar em compra, os
                 dados passam a integrar os registros da venda e são mantidos pelo prazo exigido pela legislação fiscal, em
                 geral 5 anos. Você pode pedir a exclusão dos seus dados a qualquer momento pelo e-mail{" "}
-                <a href={`mailto:${exibir(contato.email)}`} className="text-link underline">
+                <a href={`mailto:${exibir(contato.email)}`} className="text-link underline hover:text-brand">
                   {exibir(contato.email)}
                 </a>
                 .
@@ -134,7 +134,7 @@ export default function PrivacidadePage() {
             <Bloco id="contato-privacidade" numero="08" titulo="8. Como falar conosco sobre privacidade">
               <p>
                 Para exercer seus direitos ou tirar dúvidas sobre privacidade, use o e-mail{" "}
-                <a href={`mailto:${exibir(contato.email)}`} className="text-link underline">
+                <a href={`mailto:${exibir(contato.email)}`} className="text-link underline hover:text-brand">
                   {exibir(contato.email)}
                 </a>{" "}
                 ou o telefone {exibir(contato.telefone)}.

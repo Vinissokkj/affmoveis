@@ -54,7 +54,7 @@ export function InputField({
           // py descontando a borda de 1 px: no Figma o traço não soma altura (50 px no total).
           "min-h-2xl w-full rounded-md border bg-page px-md py-[calc(var(--spacing-sm)-1px)] type-body text-primary placeholder:text-secondary",
           "focus-visible:outline-none focus:border-focus focus:shadow-[inset_0_0_0_1px_var(--color-border-focus)]",
-          error ? "border-error shadow-[inset_0_0_0_1px_var(--color-text-error)]" : "border-input",
+          error ? "border-error shadow-[inset_0_0_0_1px_var(--color-text-error)]" : "border-input hover:border-brand",
           className,
         )}
         {...rest}

@@ -16,8 +16,8 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-action text-on-action hover:bg-action-hover hover:text-on-action-hover",
   // Contorno como sombra interna: igual ao traço "inside" do Figma, sem somar altura.
   secondary:
-    "bg-page text-primary shadow-[inset_0_0_0_1.5px_var(--color-border-brand)] hover:bg-subtle",
-  tertiary: "text-link hover:bg-info",
+    "bg-page text-primary shadow-[inset_0_0_0_1.5px_var(--color-border-brand)] hover:bg-sky",
+  tertiary: "text-link hover:bg-sky",
 };
 
 export function buttonClasses({

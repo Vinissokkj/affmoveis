@@ -5,17 +5,16 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 
 /**
- * Seção arquitetônica em tema 100% claro (branco puro e azul-gelo sutil)
- * com linhas guias tracejadas alinhadas ao contêiner do site.
+ * Seção com fundo de marca (sky suave/degradê) ou banda escura; cartões brancos ficam por cima.
  */
 export type SectionTone = "page" | "subtle" | "cream" | "info" | "brand" | "brand-deep";
 
 const toneClasses: Record<SectionTone, string> = {
-  page: "bg-page text-primary border-b border-dashed border-cream",
-  subtle: "bg-subtle text-primary border-b border-dashed border-cream",
-  cream: "bg-page text-primary border-b border-dashed border-cream",
-  info: "bg-info/45 text-primary border-b border-dashed border-cream",
-  brand: "bg-sky-soft text-primary border-b border-dashed border-sky",
+  page: "brand-page text-primary",
+  subtle: "brand-section-alt text-primary",
+  cream: "brand-page text-primary",
+  info: "brand-section-sky text-primary",
+  brand: "brand-section-sky text-primary",
   "brand-deep": "brand-band text-on-brand",
 };
 
@@ -59,8 +58,7 @@ export function Section({
     >
       <Container
         className={cn(
-          "flex flex-col gap-xl lg:border-x lg:border-dashed lg:gap-2xl",
-          dark ? "lg:border-on-brand/20" : "lg:border-cream",
+          "flex flex-col gap-xl lg:gap-2xl",
           spacingClasses[spacing],
         )}
       >

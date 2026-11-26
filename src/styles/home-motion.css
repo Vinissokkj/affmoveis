@@ -120,6 +120,12 @@
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--color-bg-brand) 22%, transparent);
 }
+/* Marca-d'água discreta: traço sky claro, sempre atrás do produto. */
+.hm-outline--ghost {
+  z-index: 0;
+  opacity: 0.55;
+  -webkit-text-stroke-color: var(--sky-300);
+}
 .product-float-shadow {
   filter: brightness(1.03) contrast(1.04);
 }

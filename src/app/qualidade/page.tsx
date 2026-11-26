@@ -25,11 +25,11 @@ const paletas = [
 ];
 
 /**
- * Qualidade — Processo produtivo, especificações, sustentabilidade e cores em grade arquitetônica clara (Branco & Azul).
+ * Qualidade — Processo produtivo, especificações, sustentabilidade e cores sobre fundos de marca (sky) com cartões brancos.
  */
 export default function QualidadePage() {
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Qualidade" }]}
         eyebrow="Engenharia & Acabamento"
@@ -46,7 +46,7 @@ export default function QualidadePage() {
         className="scroll-mt-24"
       >
         <div className="grid gap-xl lg:grid-cols-12 lg:items-center">
-          <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover lg:col-span-5">
+          <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-sky bg-info shadow-card-blue lg:col-span-5">
             <Image
               src="/images/home/collage-sala.webp"
               alt="Conjuntos escolares AFFMOVEIS instalados em sala de aula"
@@ -67,7 +67,7 @@ export default function QualidadePage() {
 
       <Section
         id="materiais"
-        tone="page"
+        tone="subtle"
         numero="02"
         eyebrow={qualidade.especificacoes.eyebrow}
         title={qualidade.especificacoes.titulo}
@@ -80,6 +80,7 @@ export default function QualidadePage() {
 
       <Section
         id="tamanhos"
+        tone="page"
         spacing="md"
         numero="06"
         eyebrow="Ergonomia por faixa etária"
@@ -92,17 +93,17 @@ export default function QualidadePage() {
           </p>
           <div
             data-reveal="up"
-            className="overflow-x-auto rounded-lg border border-default bg-page p-sm shadow-card-hover md:p-lg"
+            className="brand-surface overflow-x-auto p-sm md:p-lg"
           >
             <table className="w-full min-w-[560px] border-collapse text-left type-body">
               <caption className="sr-only">{qualidade.tamanhos.titulo}</caption>
               <thead>
-                <tr className="border-b border-default">
+                <tr className="border-b border-sky">
                   <th scope="col" className="px-xs py-sm">
                     <span className="sr-only">Peça</span>
                   </th>
                   {qualidade.tamanhos.colunas.map((c, i) => (
-                    <th key={c} scope="col" className="px-xs py-sm font-sans text-lg font-semibold text-primary">
+                    <th key={c} scope="col" className="px-xs py-sm font-sans text-lg font-semibold text-brand-deep">
                       {c}
                       <span className="block font-sans type-caption font-normal text-secondary">
                         {qualidade.tamanhos.idades[i]}
@@ -113,14 +114,14 @@ export default function QualidadePage() {
               </thead>
               <tbody>
                 {(["mesa", "cadeira"] as const).map((linha) => (
-                  <tr key={linha} className="border-b border-default last:border-b-0">
-                    <th scope="row" className={cn("px-xs py-sm text-brand", CAPS)}>
+                  <tr key={linha} className="border-b border-sky last:border-b-0">
+                    <th scope="row" className={cn("px-xs py-sm text-brand-deep", CAPS)}>
                       {linha === "mesa" ? "Mesa" : "Cadeira"}
                     </th>
                     {qualidade.tamanhos[linha].map((v, i) => (
                       <td
                         key={qualidade.tamanhos.colunas[i]}
-                        className="px-xs py-sm font-sans text-xl font-semibold tabular-nums text-primary"
+                        className="px-xs py-sm font-sans text-xl font-semibold tabular-nums text-brand-deep"
                       >
                         {v}
                       </td>
@@ -135,7 +136,7 @@ export default function QualidadePage() {
 
       <Section
         id="sustentabilidade"
-        tone="page"
+        tone="subtle"
         numero="03"
         eyebrow={qualidade.sustentabilidade.eyebrow}
         title={qualidade.sustentabilidade.titulo}
@@ -146,6 +147,7 @@ export default function QualidadePage() {
 
       <Section
         id="acabamento"
+        tone="page"
         spacing="md"
         numero="04"
         eyebrow={qualidade.acabamento.eyebrow}
@@ -159,7 +161,7 @@ export default function QualidadePage() {
 
       <Section
         id="cores"
-        tone="page"
+        tone="subtle"
         numero="05"
         eyebrow={qualidade.cores.eyebrow}
         title={qualidade.cores.titulo}
@@ -170,21 +172,21 @@ export default function QualidadePage() {
             <div
               key={p.titulo}
               data-reveal="up"
-              className="flex flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover"
+              className="brand-surface flex flex-col gap-sm p-lg"
             >
-              <h3 className={cn("text-brand", CAPS)}>
+              <h3 className={cn("text-brand-deep", CAPS)}>
                 {p.titulo} ({p.cores.length})
               </h3>
               <ul className="flex flex-wrap gap-sm" aria-label={`Paleta: ${p.titulo}`}>
                 {p.cores.map((cor) => (
                   <li
                     key={cor.slug}
-                    className="inline-flex items-center gap-xs rounded-full border border-default bg-subtle px-sm py-2xs type-body-sm text-primary"
+                    className="inline-flex items-center gap-xs rounded-full border border-sky bg-sky-soft px-sm py-2xs type-body-sm text-brand-deep"
                   >
                     <span
                       aria-hidden="true"
                       style={{ backgroundColor: cor.amostra }}
-                      className="size-4 rounded-full border border-default"
+                      className="size-4 rounded-full border border-sky"
                     />
                     {cor.nome}
                   </li>
@@ -199,11 +201,11 @@ export default function QualidadePage() {
       <Section id="garantia" spacing="md" className="scroll-mt-24">
         <div
           data-reveal="up"
-          className="flex flex-col gap-lg rounded-lg border border-dashed border-cream bg-subtle p-lg md:flex-row md:items-center md:justify-between md:p-xl"
+          className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl"
         >
           <div className="flex flex-col gap-xs">
             <Eyebrow numero="07">Cobertura</Eyebrow>
-            <h2 className="font-sans text-2xl font-semibold text-primary">{qualidade.garantia.titulo}</h2>
+            <h2 className="type-display text-2xl text-brand-deep">{qualidade.garantia.titulo}</h2>
             <p className="type-body text-secondary">{qualidade.garantia.texto}</p>
           </div>
         </div>

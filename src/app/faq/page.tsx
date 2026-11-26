@@ -33,12 +33,12 @@ function faqJsonLd() {
 }
 
 /**
- * Perguntas frequentes — grupos numerados em grade arquitetônica clara (Branco & Azul),
+ * Perguntas frequentes — grupos numerados sobre fundos de marca (sky), sem diagonais,
  * com respostas em <details> nativo (funciona sem JavaScript e com teclado).
  */
 export default function FaqPage() {
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <JsonLd data={faqJsonLd()} />
 
       <PageHeader
@@ -54,7 +54,7 @@ export default function FaqPage() {
               <li key={g.id}>
                 <a
                   href={`#${g.id}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-default bg-subtle px-md type-body-sm text-primary transition-colors hover:border-brand hover:text-link"
+                  className="inline-flex min-h-11 items-center rounded-full border border-sky bg-page px-md type-body-sm font-medium text-brand-deep transition-colors hover:border-brand hover:text-link"
                 >
                   {g.titulo}
                 </a>
@@ -81,20 +81,20 @@ export default function FaqPage() {
                 <details
                   // As duas perguntas mais procuradas (entrega e valor) já vêm abertas.
                   open={gi === 0 && pi < 2}
-                  className="group rounded-lg border border-default bg-page shadow-card-hover open:border-brand"
+                  className="group brand-surface open:border-brand"
                 >
                   <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-md px-lg py-md text-left [&::-webkit-details-marker]:hidden">
-                    <h3 className="font-sans text-lg font-semibold text-primary">{p.pergunta}</h3>
+                    <h3 className="font-sans text-lg font-semibold text-brand-deep">{p.pergunta}</h3>
                     <span
                       aria-hidden="true"
-                      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-default text-link transition-transform duration-300 group-open:rotate-45 group-open:border-brand"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full border border-sky bg-sky-soft text-brand transition-transform duration-300 group-open:rotate-45 group-open:border-brand"
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
                         <path strokeLinecap="round" d="M12 5v14M5 12h14" />
                       </svg>
                     </span>
                   </summary>
-                  <div className="flex flex-col gap-sm border-t border-dashed border-cream px-lg py-md">
+                  <div className="flex flex-col gap-sm border-t border-sky px-lg py-md">
                     {p.resposta.map((r) => (
                       <p key={r} className="type-body text-secondary">
                         {r}
@@ -108,13 +108,13 @@ export default function FaqPage() {
         </Section>
       ))}
 
-      <Section id="outra-duvida" spacing="md" className="scroll-mt-24">
+      <Section id="outra-duvida" tone="page" spacing="md" className="scroll-mt-24">
         <div
           data-reveal="up"
-          className="flex flex-col gap-lg rounded-lg border border-dashed border-cream bg-subtle p-lg md:flex-row md:items-center md:justify-between md:p-xl"
+          className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl"
         >
           <div className="flex flex-col gap-xs">
-            <h2 className="font-sans text-2xl font-semibold text-primary">Não encontrou sua dúvida?</h2>
+            <h2 className="type-display text-2xl text-brand-deep">Não encontrou sua dúvida?</h2>
             <p className="type-body text-secondary">
               Fale com o time comercial: respondemos sobre modelos, prazos e frete.
             </p>

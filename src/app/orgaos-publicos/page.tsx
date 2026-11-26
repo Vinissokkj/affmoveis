@@ -19,12 +19,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Órgãos Públicos — Página em tema 100% claro (Branco & Azul) com grade arquitetônica.
+ * Órgãos Públicos — Página sobre fundos de marca (sky) com cartões brancos.
  * Âncoras usadas pelo rodapé: #como-comprar.
  */
 export default function OrgaosPublicosPage() {
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Órgãos Públicos" }]}
         eyebrow="Setor Público & Licitações"
@@ -42,7 +42,7 @@ export default function OrgaosPublicosPage() {
       >
         <div className="grid gap-2xl">
           <div data-reveal="up" className="flex max-w-[820px] flex-col gap-sm">
-            <div className="rounded-lg border border-default bg-page p-lg shadow-card-hover">
+            <div className="brand-surface p-lg">
               <Eyebrow className="mb-sm">Dados do fornecedor</Eyebrow>
               <DataList
                 items={[
@@ -59,6 +59,7 @@ export default function OrgaosPublicosPage() {
 
       <Section
         id="como-comprar"
+        tone="subtle"
         numero="02"
         eyebrow={conteudo.comoComprar.eyebrow}
         title={conteudo.comoComprar.titulo}
@@ -68,7 +69,7 @@ export default function OrgaosPublicosPage() {
         <Link
           href="/produtos"
           className={cn(
-            "hm-btn inline-flex min-h-11 self-start items-center justify-center rounded-md border border-brand bg-brand px-xl py-sm text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+            "hm-btn inline-flex min-h-11 self-start items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
             CAPS,
           )}
         >

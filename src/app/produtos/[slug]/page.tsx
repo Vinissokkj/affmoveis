@@ -60,7 +60,7 @@ function TabelaMedidas({ linhas }: { linhas: Medida[] }) {
   return (
     <dl className="flex flex-1 flex-col gap-2xs">
       {linhas.map((m) => (
-        <div key={m.rotulo} className="flex items-start justify-between gap-md border-b border-default px-xs py-sm type-body">
+        <div key={m.rotulo} className="flex items-start justify-between gap-md border-b border-sky px-xs py-sm type-body">
           <dt className="text-secondary">{m.rotulo}</dt>
           <dd className="text-right type-body-strong text-primary">{m.valor}</dd>
         </div>
@@ -73,10 +73,10 @@ function TabelaMedidas({ linhas }: { linhas: Medida[] }) {
 function TabelaTamanhos({ tamanhos }: { tamanhos: ReturnType<typeof tamanhosDoProduto> }) {
   return (
     <div className="overflow-x-auto">
-      <table className="w-full max-w-[640px] text-left type-body">
+      <table className="w-full text-left type-body">
         <caption className="sr-only">Alturas ao chão por tamanho</caption>
         <thead>
-          <tr className="border-b border-default">
+          <tr className="border-b border-sky bg-sky">
             <th scope="col" className="px-xs py-sm type-body-strong text-primary">Tamanho</th>
             <th scope="col" className="px-xs py-sm type-body-strong text-primary">Assento ao chão</th>
             <th scope="col" className="px-xs py-sm type-body-strong text-primary">Tampo ao chão</th>
@@ -84,7 +84,7 @@ function TabelaTamanhos({ tamanhos }: { tamanhos: ReturnType<typeof tamanhosDoPr
         </thead>
         <tbody>
           {tamanhos.map((t) => (
-            <tr key={t.slug} className="border-b border-default">
+            <tr key={t.slug} className="border-b border-sky">
               <th scope="row" className="px-xs py-sm text-secondary font-normal">{t.nome}</th>
               <td className="px-xs py-sm type-body-strong text-primary">{t.assento}</td>
               <td className="px-xs py-sm type-body-strong text-primary">{t.tampo}</td>
@@ -213,8 +213,8 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
   return (
     <>
       <JsonLd data={productJsonLd} />
-      <div className="border-b border-dashed border-cream bg-page">
-        <Container className="py-md lg:border-x lg:border-dashed lg:border-cream">
+      <div className="border-b border-sky bg-sky-soft">
+        <Container className="py-md">
           <Breadcrumb
             items={[
               { label: "Início", href: "/" },
@@ -227,13 +227,13 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
       </div>
 
       {/* Galeria + informações */}
-      <section className="border-b border-dashed border-cream bg-page">
-        <Container className="flex flex-col gap-xl py-xl lg:flex-row lg:items-start lg:gap-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+      <section>
+        <Container className="flex flex-col gap-xl py-xl lg:flex-row lg:items-start lg:gap-3xl lg:py-2xl">
           <ProductGallery nome={produto.nome} imagem={produto.imagem} vistas={produto.galeria} />
 
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <Eyebrow>{`COD. ${produto.codigo}`}</Eyebrow>
-            <h1 className="font-sans text-3xl leading-[1.1] font-semibold tracking-[-0.02em] text-primary md:text-4xl">
+            <h1 className="type-display text-brand-deep !text-3xl md:!text-4xl">
               <span className="sr-only">{produto.nome}</span>
               <SplitText texto={produto.nome} />
             </h1>
@@ -258,11 +258,11 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
       </section>
 
       {/* Detalhes em abas */}
-      <section aria-label="Detalhes técnicos" className="border-b border-dashed border-cream bg-page">
-        <Container className="py-xl lg:border-x lg:border-dashed lg:border-cream lg:py-2xl">
+      <section aria-label="Detalhes técnicos">
+        <Container className="py-xl lg:py-2xl">
           <div
             data-reveal="up"
-            className="rounded-lg border border-default bg-page p-lg shadow-card-hover md:p-xl"
+            className="brand-surface p-lg md:p-xl"
           >
             <ProductTabs tabs={abas(produto)} />
           </div>
@@ -271,13 +271,13 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
 
       {/* Relacionados */}
       {relacionados.length > 0 && (
-        <section aria-labelledby="relacionados-titulo" className="border-b border-dashed border-cream bg-page">
-          <Container className="flex flex-col gap-lg py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+        <section aria-labelledby="relacionados-titulo" className="brand-section-alt">
+          <Container className="flex flex-col gap-lg py-2xl lg:py-3xl">
             <div className="flex flex-col gap-xs">
               <Eyebrow>Complete o ambiente</Eyebrow>
               <h2
                 id="relacionados-titulo"
-                className="font-sans text-2xl font-semibold text-primary md:text-3xl"
+                className="type-display text-brand-deep !text-3xl md:!text-4xl"
               >
                 Itens que costumam ser pedidos juntos
               </h2>
@@ -301,17 +301,17 @@ export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug
   if (!getProduto(slug)) notFound();
 
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <ProdutoConteudo slug={slug} />
 
       {/* Padrão Fabril AFFMOVEIS (estático e compartilhado no App Shell) */}
-      <section aria-labelledby="padrao-fabril-titulo" className="border-b border-dashed border-cream bg-subtle/50">
-        <Container className="flex flex-col gap-xl py-2xl lg:flex-row lg:items-center lg:justify-between lg:border-x lg:border-dashed lg:border-cream">
+      <section aria-labelledby="padrao-fabril-titulo" className="brand-section-alt">
+        <Container className="flex flex-col gap-xl py-2xl lg:flex-row lg:items-center lg:justify-between">
           <div className="flex max-w-[540px] flex-col gap-sm" data-reveal="up">
             <Eyebrow>Padrão Fabril AFFMOVEIS</Eyebrow>
             <h2
               id="padrao-fabril-titulo"
-              className="font-sans text-2xl font-semibold text-primary md:text-3xl"
+              className="type-display text-brand-deep !text-3xl md:!text-4xl"
             >
               Fabricação própria da chapa ao acabamento
             </h2>
@@ -332,17 +332,17 @@ export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug
           </div>
 
           <dl className="grid flex-1 gap-md sm:grid-cols-3">
-            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+            <div data-reveal="up" className="brand-surface p-lg">
               <dt className={cn("text-link", CAPS)}>Aço estrutural</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">SAE/ABNT 1006</dd>
               <dd className="mt-2xs type-body-sm text-secondary">Parede de 1,6 mm</dd>
             </div>
-            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+            <div data-reveal="up" className="brand-surface p-lg">
               <dt className={cn("text-link", CAPS)}>Pintura</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">Epóxi-pó eletrostática</dd>
               <dd className="mt-2xs type-body-sm text-secondary">Alta resistência à corrosão</dd>
             </div>
-            <div data-reveal="up" className="rounded-lg border border-default bg-page p-lg">
+            <div data-reveal="up" className="brand-surface p-lg">
               <dt className={cn("text-link", CAPS)}>Parque fabril</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">
                 Fabricação própria

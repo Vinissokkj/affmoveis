@@ -87,11 +87,11 @@ export function QuoteItemsTable({
           return (
             <div
               key={item.id}
-              className="group flex flex-col gap-sm rounded-lg border border-transparent p-xs transition-colors hover:border-default hover:bg-page sm:flex-row sm:items-center sm:justify-between"
+              className="group flex flex-col gap-sm rounded-lg border border-transparent p-xs transition-colors hover:border-sky hover:bg-page sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex min-w-0 items-center gap-md">
                 {/* Miniatura com badge numérico circular no canto superior direito */}
-                <div className="relative size-16 shrink-0 rounded-lg border border-default bg-subtle p-1.5">
+                <div className="relative size-16 shrink-0 rounded-lg border border-sky bg-page p-1.5">
                   {imagem?.src ? (
                     <Image
                       src={imagem.src}
@@ -139,7 +139,7 @@ export function QuoteItemsTable({
                 <button
                   type="button"
                   onClick={() => orcamento.remover(item.id)}
-                  className="inline-flex min-h-9 items-center rounded-md px-xs type-caption font-medium text-secondary transition-colors hover:bg-info hover:text-error"
+                  className="inline-flex min-h-9 items-center rounded-md px-xs type-caption font-medium text-secondary transition-colors hover:bg-page hover:text-error"
                   aria-label={`Remover ${item.nome} do orçamento`}
                 >
                   Remover

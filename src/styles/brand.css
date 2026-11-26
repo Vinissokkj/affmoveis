@@ -66,13 +66,12 @@
 }
 /* Fundo único e contínuo: céu claro -> céu médio -> royal suave, com brilho atrás do cartão e toque quente. */
 .brand-hero-panel--a {
-  inset: -2rem 0 -4rem 28%; /* folga do parallax */
+  inset: -2rem 0 -4rem 0; /* folga do parallax */
   background:
     radial-gradient(46% 38% at 22% 52%, rgb(255 255 255 / 0.6), transparent 72%),
     radial-gradient(32% 42% at 4% 50%, rgb(255 196 40 / 0.11), transparent 72%),
     linear-gradient(180deg, transparent 62%, rgb(36 104 224 / 0.34) 100%),
     linear-gradient(145deg, var(--sky-100) 0%, var(--sky-200) 34%, var(--sky-300) 66%, rgb(36 104 224 / 0.55) 100%);
-  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
 }
 .brand-hero-stripe {
   display: none;
@@ -109,6 +108,14 @@
 }
 
 @media (min-width: 1024px) {
+  .brand-hero-panel--a {
+    left: 28%;
+    clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  /* A foto desce por baixo da faixa de notas: a diagonal da faixa encaixa sem cunha. */
+  .brand-hero-photo {
+    bottom: calc(var(--diag-h) * -1);
+  }
   .brand-hero-photo {
     clip-path: polygon(0 0, 100% 0, calc(100% - var(--diag-h)) 100%, 0 100%);
   }
@@ -230,4 +237,85 @@
     transform: translate3d(0, -4px, 0);
     box-shadow: var(--shadow-card-blue);
   }
+}
+
+/* ---------- Faixa de notas com topo diagonal (mesmo ângulo --diag-h da foto do hero) ---------- */
+.brand-strip--diag {
+  position: relative;
+  padding-top: var(--diag-h);
+  clip-path: polygon(0 var(--diag-h), 100% 0, 100% 100%, 0 100%);
+}
+/* Lâmina amarela fina acompanhando a diagonal. */
+.brand-strip--diag::before {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  height: calc(var(--diag-h) + 5px);
+  background: var(--color-bg-accent);
+  clip-path: polygon(0 var(--diag-h), 100% 0, 100% 5px, 0 calc(var(--diag-h) + 5px));
+  content: "";
+  pointer-events: none;
+}
+
+/* ---------- Fundos e painéis das páginas internas (texto sempre marinho sobre eles) ---------- */
+.brand-page {
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(60% 40% at 85% 0%, rgb(56 178 243 / 0.16), transparent 70%),
+    repeating-linear-gradient(115deg, rgb(14 155 224 / 0.035) 0 1px, transparent 1px 18px),
+    radial-gradient(70% 45% at 8% 50%, rgb(169 221 252 / 0.4), transparent 72%),
+    linear-gradient(180deg, var(--sky-50) 0%, var(--sky-100) 50%, var(--sky-50) 100%);
+}
+
+/* Cabeçalho de página: degradê sky -> royal suave; texto marinho (use data-tone="light"). */
+.brand-page-header {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: var(--diag-h);
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(50% 90% at 12% 20%, rgb(255 255 255 / 0.55), transparent 72%),
+    linear-gradient(120deg, var(--sky-100) 0%, var(--sky-200) 48%, var(--sky-300) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diag-h)), 0 100%);
+}
+/* Lâmina amarela fina na base diagonal. */
+.brand-page-header::after {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: -1;
+  height: calc(var(--diag-h) + 5px);
+  background: var(--color-bg-accent);
+  clip-path: polygon(0 calc(100% - 5px), 100% calc(100% - var(--diag-h) - 5px), 100% calc(100% - var(--diag-h)), 0 100%);
+  content: "";
+  pointer-events: none;
+}
+/* Variante escura (data-tone="dark"): degradê marinho/royal, texto branco. */
+.brand-page-header[data-tone="dark"] {
+  color: var(--color-text-on-brand);
+  background:
+    var(--gradient-deep-lines),
+    var(--gradient-deep-glow),
+    var(--gradient-deep);
+}
+.brand-page-header[data-tone="dark"] :focus-visible {
+  outline-color: var(--color-border-focus-on-brand);
+}
+
+.brand-surface {
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+  border: 1px solid var(--color-border-sky);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 28px -14px rgb(11 42 74 / 0.22);
+}
+.brand-surface-tint {
+  color: var(--color-text-primary);
+  background: linear-gradient(180deg, var(--sky-50), var(--sky-100));
+  border: 1px solid var(--sky-200);
+  border-radius: var(--radius-lg);
+}
+
+.brand-section-alt {
+  color: var(--color-text-primary);
+  background: linear-gradient(180deg, var(--sky-100) 0%, var(--sky-50) 55%, var(--sky-100) 100%);
 }

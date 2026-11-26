@@ -46,7 +46,7 @@ export function ColorSwatches({ legend, name, options, value, onChange, note }: 
               aria-hidden="true"
               style={{ background: o.amostra }}
               className={cn(
-                "block size-9 rounded-full border border-input",
+                "block size-9 rounded-full border border-input transition-shadow hover:shadow-[0_0_0_3px_var(--color-border-sky)]",
                 "after:absolute after:-inset-2xs after:content-['']",
                 "peer-checked:shadow-[0_0_0_3px_var(--color-border-focus)]",
                 "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-[color:var(--color-border-focus)]",

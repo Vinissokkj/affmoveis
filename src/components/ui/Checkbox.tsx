@@ -26,7 +26,7 @@ export function Checkbox({ label, alignTop = false, className, ...rest }: Checkb
       <span className={cn("relative inline-flex size-[18px] shrink-0", alignTop && "mt-[2px]")}>
         <input
           type="checkbox"
-          className="peer size-[18px] cursor-pointer appearance-none rounded-sm border-[1.5px] border-input bg-page checked:border-brand checked:bg-brand"
+          className="peer size-[18px] cursor-pointer appearance-none rounded-sm border-[1.5px] border-input bg-page hover:border-brand checked:border-brand checked:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-border-focus)]"
           {...rest}
         />
         <svg

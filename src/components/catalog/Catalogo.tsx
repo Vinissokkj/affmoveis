@@ -148,8 +148,8 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
         </nav>
       </PageHeader>
 
-      <section className="border-b border-dashed border-cream bg-page">
-        <Container className="flex flex-col gap-lg py-2xl lg:flex-row lg:items-start lg:gap-2xl lg:border-x lg:border-dashed lg:border-cream">
+      <section className="brand-page">
+        <Container className="flex flex-col gap-lg py-2xl lg:flex-row lg:items-start lg:gap-2xl">
         {/* Botão de filtros (só abaixo de 1024 px) */}
         <Button
           variant="secondary"
@@ -166,10 +166,10 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
         <aside
           id={painelId}
           aria-label="Filtros"
-          className={`${painelAberto ? "flex" : "hidden"} flex-col gap-lg rounded-lg border border-default bg-page p-lg shadow-card-hover lg:sticky lg:top-24 lg:flex lg:w-[272px] lg:shrink-0`}
+          className={`${painelAberto ? "flex" : "hidden"} flex-col gap-lg brand-surface p-lg lg:sticky lg:top-24 lg:flex lg:w-[272px] lg:shrink-0`}
         >
-          <div className="flex items-center justify-between gap-xs border-b border-default pb-sm">
-            <h2 className="font-sans text-xl font-semibold text-primary">Filtros</h2>
+          <div className="flex items-center justify-between gap-xs border-b border-sky pb-sm">
+            <h2 className="font-sans text-xl font-extrabold text-brand-deep">Filtros</h2>
             <button
               type="button"
               onClick={limpar}
@@ -184,7 +184,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               key={grupo.chave}
               id={`filtro-${grupo.chave}`}
               tabIndex={-1}
-              className="scroll-mt-24 border-b border-default pb-sm"
+              className="scroll-mt-24 border-b border-sky pb-sm"
             >
               <legend className={cn("mb-xs text-brand", CAPS)}>{grupo.titulo}</legend>
               <div className="flex flex-col lg:gap-xs">
@@ -226,9 +226,9 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-md border-b border-default pb-md">
+          <div className="flex flex-wrap items-center justify-between gap-md border-b border-sky pb-md">
             <p aria-live="polite" className="flex items-baseline gap-xs text-primary">
-              <span className="font-sans text-2xl font-semibold tabular-nums">{lista.length}</span>
+              <span className="font-sans text-2xl font-extrabold tabular-nums text-brand">{lista.length}</span>
               <span className={cn("text-secondary", CAPS)}>
                 {lista.length === 1 ? "produto listado" : "produtos listados"}
               </span>
@@ -258,8 +258,8 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               ))}
             </ul>
           ) : (
-            <div className="flex flex-col items-start gap-sm rounded-lg border border-default bg-subtle p-xl">
-              <h2 className="font-sans text-xl font-semibold text-primary">Nenhum produto com esses filtros</h2>
+            <div className="brand-surface flex flex-col items-start gap-sm p-xl">
+              <h2 className="font-sans text-xl font-extrabold text-brand-deep">Nenhum produto com esses filtros</h2>
               <p className="type-body text-secondary">Remova algum filtro ou limpe todos para ver o catálogo completo.</p>
               <button
                 type="button"
@@ -277,11 +277,11 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
           {/* Banner "Não encontrou o que procura?" */}
           <div
             data-reveal="up"
-            className="flex flex-col gap-lg rounded-lg border border-dashed border-cream bg-subtle px-lg py-lg md:flex-row md:items-center md:justify-between md:px-xl"
+            className="brand-surface-tint flex flex-col gap-lg px-lg py-lg md:flex-row md:items-center md:justify-between md:px-xl"
           >
             <div className="flex flex-1 flex-col gap-xs">
               <Eyebrow>Sob medida</Eyebrow>
-              <h2 className="font-sans text-2xl font-semibold text-primary">
+              <h2 className="font-sans text-2xl font-extrabold text-brand-deep">
                 Não encontrou o que procura?
               </h2>
               <p className="type-body-sm text-secondary">
@@ -294,7 +294,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
-                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-brand bg-brand px-lg py-sm text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]",
                   CAPS,
                 )}
               >
@@ -304,7 +304,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               <Link
                 href="/contato"
                 className={cn(
-                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-brand bg-brand px-lg py-sm text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]",
                   CAPS,
                 )}
               >

@@ -25,7 +25,7 @@ export function FinalCta() {
     <section
       data-tone="dark"
       aria-labelledby="cta-final-titulo"
-      className="relative overflow-hidden bg-page print:hidden"
+      className="relative overflow-hidden print:hidden"
     >
       <div
         aria-hidden="true"
@@ -37,7 +37,7 @@ export function FinalCta() {
             <p
               data-reveal="fade"
               className={cn(
-                "flex items-center justify-center gap-md text-white",
+                "flex items-center justify-center gap-md text-on-brand",
                 CAPS,
               )}
             >
@@ -57,7 +57,7 @@ export function FinalCta() {
             <h2
               id="cta-final-titulo"
               data-reveal="split"
-              className="type-display text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.12] text-white"
+              className="type-display text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.12] text-on-brand"
             >
               <span className="sr-only">{ctaFinal.titulo}</span>
               <SplitText texto={ctaFinal.titulo} />
@@ -66,7 +66,7 @@ export function FinalCta() {
             <p
               data-reveal="up"
               style={{ "--d": "160ms" } as CSSProperties}
-              className="max-w-[640px] type-body-lg text-white/90"
+              className="max-w-[640px] type-body-lg text-on-brand/90"
             >
               {encerramento.texto}
             </p>
@@ -80,7 +80,7 @@ export function FinalCta() {
                 href={ctaFinal.ctaPrimario.href}
                 className={cn(
                   BOTAO,
-                  "border-white bg-white text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)] hover:border-action",
+                  "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)] hover:border-action",
                 )}
               >
                 <span>{ctaFinal.ctaPrimario.label}</span>
@@ -91,7 +91,7 @@ export function FinalCta() {
                 href={encerramento.ctaCatalogo.href}
                 className={cn(
                   BOTAO,
-                  "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "border-on-brand bg-transparent text-on-brand hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
                 )}
               >
                 {encerramento.ctaCatalogo.label}
@@ -104,7 +104,7 @@ export function FinalCta() {
                   rel="noopener noreferrer"
                   className={cn(
                     BOTAO,
-                    "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "border-on-brand bg-transparent text-on-brand hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
                   )}
                 >
                   <svg
@@ -129,7 +129,7 @@ export function FinalCta() {
                   href="/contato"
                   className={cn(
                     BOTAO,
-                    "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "border-on-brand bg-transparent text-on-brand hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
                   )}
                 >
                   {ctaFinal.ctaWhatsapp.label}

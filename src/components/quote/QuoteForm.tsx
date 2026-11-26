@@ -131,8 +131,8 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
       aria-labelledby="seus-dados-titulo"
       className="flex flex-col gap-md print:hidden"
     >
-      <div className="flex items-center justify-between border-b border-default pb-sm">
-        <h2 id="seus-dados-titulo" className="type-body-strong text-primary">
+      <div className="flex items-center justify-between border-b border-sky pb-sm">
+        <h2 id="seus-dados-titulo" className="font-sans text-xl font-extrabold text-brand-deep">
           Dados para emissão da proposta
         </h2>
         <span className="type-caption text-secondary">Campos obrigatórios</span>
@@ -252,7 +252,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         onChange={(e) => atualizar("ata", e.target.value)}
       />
 
-      <div className="flex flex-col gap-2xs border-t border-default pt-sm">
+      <div className="flex flex-col gap-2xs border-t border-sky pt-sm">
         <Checkbox
           id="orc-lgpd"
           alignTop
@@ -278,25 +278,25 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
       </div>
 
       {aviso && (
-        <p role="alert" className="rounded-md border border-brand/20 bg-info p-sm type-body-sm text-primary">
+        <p role="alert" className="rounded-md border border-sky bg-sky p-sm type-body-sm text-primary">
           {aviso}
         </p>
       )}
 
       {/* Barra de ações estilo botão "Continue" da referência Pattern */}
-      <div className="flex flex-col gap-sm border-t border-default pt-md sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-sm border-t border-sky pt-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-xs">
           <button
             type="button"
             onClick={() => enviar("email")}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-default bg-page px-md py-xs type-body-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-subtle"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-sky"
           >
             Enviar por e-mail
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-default bg-page px-md py-xs type-body-sm font-medium text-secondary transition-colors hover:border-brand hover:text-primary"
+            className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-medium text-secondary transition-colors hover:border-brand hover:bg-sky hover:text-primary"
           >
             Baixar PDF
           </button>
@@ -304,7 +304,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
 
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center justify-center gap-xs rounded-md bg-brand px-xl py-sm type-button text-on-brand shadow-xs transition-colors hover:bg-brand-deep"
+          className="inline-flex min-h-12 items-center justify-center gap-xs rounded-md bg-action px-xl py-sm type-button text-on-action shadow-xs transition-colors hover:bg-action-hover hover:text-on-action-hover"
         >
           <span>Enviar orçamento</span>
           <span aria-hidden="true">→</span>

@@ -61,13 +61,13 @@ export function ProductSpotlight({
       id="apresentacao"
       data-tone="light"
       aria-label="Produtos em destaque"
-      className="border-b border-dashed border-cream bg-page text-primary"
+      className="brand-section-alt border-b border-dashed border-cream text-primary"
     >
       <Container className="lg:border-x lg:border-dashed lg:border-cream">
         <div className="grid lg:min-h-[780px] lg:grid-cols-2 lg:divide-x lg:divide-dashed lg:divide-cream">
           {/* Palco claro com a peça em foco */}
           <div
-            className="relative flex flex-col justify-between gap-xl overflow-hidden bg-page py-2xl lg:py-3xl lg:pr-2xl"
+            className="relative flex flex-col justify-between gap-xl overflow-hidden bg-gradient-to-b from-page to-info py-2xl lg:py-3xl lg:pr-2xl"
             onMouseEnter={() => setEmUso(true)}
             onMouseLeave={() => setEmUso(false)}
             onFocus={() => setEmUso(true)}
@@ -87,7 +87,7 @@ export function ProductSpotlight({
             <div className="relative my-lg flex flex-1 items-center justify-center">
               <p
                 aria-hidden="true"
-                className="hm-outline pointer-events-none absolute inset-x-0 px-xs text-center font-editorial text-[clamp(1.5rem,8.4vw,3.75rem)] leading-tight whitespace-nowrap uppercase tracking-[0.06em] select-none lg:text-[clamp(2.25rem,3.8vw,3.5rem)]"
+                className="hm-outline hm-outline--ghost pointer-events-none absolute inset-x-0 top-0 px-xs text-center font-display font-extrabold text-[clamp(1.25rem,6.2vw,3rem)] leading-tight whitespace-nowrap uppercase tracking-[0.04em] select-none lg:text-[clamp(1.75rem,3vw,2.75rem)]"
               >
                 {textos.marcaDagua}
               </p>

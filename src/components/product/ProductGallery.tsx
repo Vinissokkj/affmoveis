@@ -7,7 +7,7 @@ import type { VistaGaleria } from "@/content/products";
 import { cn } from "@/lib/cn";
 
 /**
- * Galeria do produto em superfície branca limpa com miniaturas interativas.
+ * Galeria do produto: palco claro dentro de moldura sky, com miniaturas interativas.
  */
 export function ProductGallery({
   nome,
@@ -33,7 +33,7 @@ export function ProductGallery({
     <div data-reveal="up" className="flex flex-col gap-sm lg:w-[640px] lg:shrink-0">
       <div
         key={atual ?? "principal"}
-        className="hm-swap overflow-hidden rounded-lg border border-default bg-page shadow-card-hover"
+        className="hm-swap overflow-hidden rounded-lg border border-sky bg-sky p-2xs shadow-card-blue"
       >
         <ImagePlaceholder
           label={vista.legenda}
@@ -43,7 +43,7 @@ export function ProductGallery({
           fit={atual === null && imagem?.ambientada ? "cover" : "contain"}
           priority
           sizes="(min-width: 1024px) 640px, 100vw"
-          className="aspect-[640/520] w-full"
+          className="aspect-[640/520] w-full rounded-md"
         />
       </div>
       {reais.length > 0 && (
@@ -58,8 +58,8 @@ export function ProductGallery({
                 className={cn(
                   "group relative flex h-20 w-full items-center justify-center overflow-hidden rounded-md border p-2xs text-center type-caption text-secondary transition-all duration-300",
                   atual === i
-                    ? "border-brand bg-info shadow-[inset_0_0_0_1px_var(--color-border-brand)]"
-                    : "border-default bg-subtle hover:border-brand/60 hover:bg-info/40",
+                    ? "border-brand bg-page shadow-[inset_0_0_0_1px_var(--color-border-brand)]"
+                    : "border-sky bg-page hover:border-brand/60 hover:bg-sky",
                 )}
               >
                 {v.src ? (

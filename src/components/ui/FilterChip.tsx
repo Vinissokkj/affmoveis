@@ -13,7 +13,7 @@ export function chipClasses(selected: boolean) {
     // py descontando a borda de 1 px: no Figma o traço não soma altura (38 px no total).
     "relative inline-flex min-h-9 items-center justify-center rounded-full border px-md py-[calc(var(--spacing-xs)-1px)] type-body-sm whitespace-nowrap transition-colors",
     "after:absolute after:inset-x-0 after:-inset-y-2xs after:content-['']",
-    selected ? "border-brand bg-brand text-on-brand" : "border-default bg-page text-primary hover:border-brand",
+    selected ? "border-brand bg-brand text-on-brand" : "border-sky bg-page text-primary hover:border-brand hover:bg-sky",
   );
 }
 

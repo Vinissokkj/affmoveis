@@ -83,7 +83,7 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
           // Sem includeSubDomains até o domínio final ser configurado.
           { key: "Strict-Transport-Security", value: "max-age=63072000" },

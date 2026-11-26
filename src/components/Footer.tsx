@@ -16,7 +16,7 @@ export function Footer() {
   return (
     <footer
       data-tone="dark"
-      className="relative overflow-hidden text-on-brand print:hidden"
+      className="relative -mt-[var(--diag-h)] overflow-hidden text-on-brand print:hidden"
     >
       {/* Lâmina amarela fina acompanhando a diagonal */}
       <div
@@ -27,14 +27,14 @@ export function Footer() {
         <Container className="relative flex flex-col overflow-hidden">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-2 right-4 font-editorial text-[clamp(2.5rem,9vw,4rem)] leading-[1.08] tracking-[0.06em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,white_12%,transparent)] select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,7vw,5rem)] lg:right-8"
+            className="pointer-events-none absolute top-2 right-4 font-display font-extrabold text-[clamp(2.5rem,9vw,4rem)] leading-[1.08] tracking-[0.06em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_color-mix(in_srgb,white_12%,transparent)] select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,7vw,5rem)] lg:right-8"
           >
             AFF
           </span>
           {/* Topo editorial do rodapé */}
-          <div className="relative z-10 flex flex-col justify-between gap-lg border-b border-white/20 py-xl sm:flex-row sm:items-end">
+          <div className="relative z-10 flex flex-col justify-between gap-lg border-b border-on-brand/20 py-xl sm:flex-row sm:items-end">
             <div className="flex flex-col gap-sm">
-              <span className="self-start rounded-md bg-white px-sm py-xs">
+              <span className="self-start rounded-md bg-page px-sm py-xs">
                 <Image
                   src="/images/logo-aff.webp"
                   alt="AFF Móveis Escolares"
@@ -45,10 +45,10 @@ export function Footer() {
               </span>
               <div className="flex items-center gap-xs" aria-hidden="true">
                 <span className="h-[2px] w-10 bg-accent" />
-                <span className="h-[2px] w-6 bg-white/60" />
+                <span className="h-[2px] w-6 bg-page/60" />
               </div>
             </div>
-            <p className={cn("text-white/85", CAPS)}>Desde {empresa.fundacao}</p>
+            <p className={cn("text-on-brand/85", CAPS)}>Desde {empresa.fundacao}</p>
           </div>
 
           {/* Colunas de navegação */}
@@ -62,13 +62,13 @@ export function Footer() {
                 )}
               >
                 <h2 className={cn("text-accent", CAPS)}>{coluna.titulo}</h2>
-                <ul className="flex flex-col gap-xs type-body-sm text-white/85">
+                <ul className="flex flex-col gap-xs type-body-sm text-on-brand/85">
                   {coluna.itens.map((item) => (
                     <li key={item.label}>
                       {item.href ? (
                         <Link
                           href={item.href}
-                          className={cn("inline-flex items-center gap-xs text-white", LINK)}
+                          className={cn("inline-flex items-center gap-xs text-on-brand", LINK)}
                         >
                           {item.label}
                         </Link>
@@ -83,18 +83,18 @@ export function Footer() {
           </div>
 
           {/* Linha legal */}
-          <div className="flex flex-col justify-between gap-sm border-t border-white/20 py-lg type-caption text-white/85 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-sm border-t border-on-brand/20 py-lg type-caption text-on-brand/85 sm:flex-row sm:items-center">
             <p>
               © {empresa.nome} · {empresa.razaoSocial} · CNPJ {exibir(empresa.cnpj)}
             </p>
             <div className="flex flex-wrap items-center gap-md">
-              <Link href="/privacidade" className={cn("text-white", LINK)}>
+              <Link href="/privacidade" className={cn("text-on-brand", LINK)}>
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className={cn("text-white", LINK)}>
+              <Link href="/orgaos-publicos" className={cn("text-on-brand", LINK)}>
                 Órgãos públicos
               </Link>
-              <Link href="/qualidade" className={cn("text-white", LINK)}>
+              <Link href="/qualidade" className={cn("text-on-brand", LINK)}>
                 Padrão de qualidade
               </Link>
             </div>

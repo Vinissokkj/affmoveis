@@ -81,7 +81,7 @@ export function LinesShowcase({
       id="linhas"
       data-tone="light"
       aria-labelledby="linhas-titulo"
-      className="relative overflow-hidden border-b border-dashed border-cream bg-page text-primary"
+      className="relative overflow-hidden border-b border-dashed border-cream bg-gradient-to-b from-page to-sky-soft text-primary"
     >
       <Container className="relative flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
         <div className="flex flex-col gap-sm">

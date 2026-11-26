@@ -42,12 +42,12 @@ export function QuantityStepper({
   };
 
   const celula = cn(
-    "flex size-12 shrink-0 items-center justify-center type-body-strong text-primary hover:bg-subtle disabled:cursor-not-allowed disabled:opacity-40",
+    "flex size-12 shrink-0 items-center justify-center type-body-strong text-primary hover:bg-sky focus-visible:bg-sky disabled:cursor-not-allowed disabled:opacity-40",
     compact && "md:h-10 md:w-9",
   );
 
   return (
-    <div className={cn("inline-flex items-center rounded-md border border-input bg-page", className)}>
+    <div className={cn("inline-flex items-center rounded-md border border-input bg-page focus-within:border-focus", className)}>
       <button
         type="button"
         className={cn(celula, "rounded-l-md")}

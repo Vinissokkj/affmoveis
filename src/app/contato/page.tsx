@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Contato — Tema 100% claro (Branco & Azul) com grade arquitetônica tracejada.
+ * Contato — fundos de marca (sky) com cartões brancos por cima.
  */
 export default function ContatoPage() {
   const whatsapp = whatsappUrl("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
@@ -45,7 +45,7 @@ export default function ContatoPage() {
   ];
 
   return (
-    <div className="bg-page text-primary">
+    <div className="brand-page text-primary">
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Contato" }]}
         eyebrow="Atendimento Comercial"
@@ -54,25 +54,25 @@ export default function ContatoPage() {
         description={contatoPagina.descricao}
       />
 
-      <section className="border-b border-dashed border-cream bg-page">
-        <Container className="flex flex-col gap-2xl py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+      <section className="brand-section-alt">
+        <Container className="flex flex-col gap-2xl py-2xl lg:py-3xl">
           <ul className="grid gap-lg md:grid-cols-3">
             {canais.map((c, i) => (
               <li
                 key={c.titulo}
                 data-reveal="up"
                 style={{ "--d": `${i * 80}ms` } as CSSProperties}
-                className="group flex min-w-0 flex-col gap-sm rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover"
+                className="brand-surface brand-card-bar group flex min-w-0 flex-col gap-sm p-lg"
               >
-                <div className="flex items-center justify-between gap-sm border-b border-default pb-xs">
-                  <h2 className={cn("text-brand", CAPS)}>
+                <div className="flex items-center justify-between gap-sm border-b border-sky pb-xs">
+                  <h2 className={cn("text-brand-deep", CAPS)}>
                     {String(i + 1).padStart(2, "0")} · {c.titulo}
                   </h2>
-                  <span aria-hidden="true" className="h-[2px] w-6 bg-error transition-all duration-300 group-hover:w-10" />
+                  <span aria-hidden="true" className="h-[2px] w-6 bg-accent transition-all duration-300 group-hover:w-10" />
                 </div>
                 <p
                   className={cn(
-                    "font-sans font-semibold text-primary",
+                    "font-sans font-semibold text-brand-deep",
                     c.titulo === "E-mail"
                       ? "break-words text-base xl:text-[1.0625rem]"
                       : "break-words text-xl",
@@ -85,7 +85,7 @@ export default function ContatoPage() {
                     href={c.acao.href}
                     target={c.acao.externo ? "_blank" : undefined}
                     rel={c.acao.externo ? "noopener noreferrer" : undefined}
-                    className={cn(LINK_TRACO, "mt-auto pt-sm text-link hover:text-primary")}
+                    className={cn(LINK_TRACO, "mt-auto pt-sm text-link hover:text-brand-deep")}
                   >
                     <span>{c.acao.label}</span>
                     <Traco />
@@ -100,10 +100,10 @@ export default function ContatoPage() {
             <section
               aria-labelledby="horario"
               data-reveal="up"
-              className="flex h-full flex-col gap-sm rounded-lg border border-default bg-page p-lg shadow-card-hover md:p-xl"
+              className="brand-surface flex h-full flex-col gap-sm p-lg md:p-xl"
             >
               <Eyebrow>Horário de atendimento</Eyebrow>
-              <h2 id="horario" className="font-sans text-xl leading-snug font-semibold text-primary md:text-2xl">
+              <h2 id="horario" className="type-display text-xl leading-snug text-brand-deep md:text-2xl">
                 {exibir(contato.horario)}
               </h2>
             </section>
@@ -112,10 +112,10 @@ export default function ContatoPage() {
               aria-labelledby="orcamento-cta"
               data-reveal="up"
               style={{ "--d": "90ms" } as CSSProperties}
-              className="flex h-full flex-col gap-sm rounded-lg border border-dashed border-cream bg-subtle p-lg md:p-xl"
+              className="brand-surface-tint flex h-full flex-col gap-sm p-lg md:p-xl"
             >
               <Eyebrow>Cotação rápida</Eyebrow>
-              <h2 id="orcamento-cta" className="font-sans text-2xl font-semibold text-primary">
+              <h2 id="orcamento-cta" className="type-display text-2xl text-brand-deep">
                 Precisa de um orçamento?
               </h2>
               <p className="type-body text-secondary">
@@ -125,7 +125,7 @@ export default function ContatoPage() {
                 <Link
                   href="/produtos"
                   className={cn(
-                    "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-brand bg-brand px-xl py-sm text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
                     CAPS,
                   )}
                 >
@@ -134,7 +134,7 @@ export default function ContatoPage() {
                 <Link
                   href="/orcamento"
                   className={cn(
-                    "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-default bg-page px-xl py-sm text-primary hover:border-brand",
+                    "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-xl py-sm text-brand-deep hover:border-brand",
                     CAPS,
                   )}
                 >

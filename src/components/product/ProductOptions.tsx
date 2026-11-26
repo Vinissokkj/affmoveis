@@ -23,7 +23,7 @@ export type ProductOptionsProps = {
 };
 
 /**
- * Opções do produto em cartão branco limpo (100% Tema Claro).
+ * Opções do produto em cartão branco (.brand-surface) sobre o fundo de página.
  */
 export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: ProductOptionsProps) {
 
@@ -39,7 +39,7 @@ export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: Pr
   return (
     <div
       data-reveal="up"
-      className="flex flex-col gap-md rounded-lg border border-default bg-page p-lg shadow-card-hover"
+      className="brand-surface flex flex-col gap-md p-lg"
     >
       {estruturas.length > 0 && (
         <ColorSwatches
@@ -66,7 +66,7 @@ export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: Pr
             {resinas.map((cor) => (
               <li
                 key={cor.slug}
-                className="inline-flex items-center gap-xs rounded-full border border-default bg-subtle px-sm py-2xs type-body-sm text-primary"
+                className="inline-flex items-center gap-xs rounded-full border border-sky bg-sky-soft px-sm py-2xs type-body-sm text-primary"
               >
                 <span
                   aria-hidden="true"

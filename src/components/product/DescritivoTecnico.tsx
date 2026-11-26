@@ -57,7 +57,7 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
                   "min-h-11 rounded-md border px-lg py-sm type-body-strong transition-colors duration-300",
                   o.slug === atual.slug
                     ? "border-brand bg-brand text-on-brand"
-                    : "border-default bg-page text-primary hover:border-brand",
+                    : "border-sky bg-page text-primary hover:border-brand hover:bg-sky",
                 )}
               >
                 {o.nome}
@@ -72,7 +72,7 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
               aria-pressed={completo}
               onClick={() => setCompleto((c) => !c)}
               className={cn(
-                "min-h-11 rounded-md border border-default bg-page px-lg py-sm text-primary hover:border-brand",
+                "min-h-11 rounded-md border border-sky bg-page px-lg py-sm text-primary hover:border-brand hover:bg-sky",
                 CAPS,
               )}
             >
@@ -93,7 +93,7 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
         </div>
       </div>
 
-      <article className="flex max-w-[860px] flex-col gap-md">
+      <article className="brand-surface-tint flex max-w-[860px] flex-col gap-md p-md md:p-lg">
         <h3 className="type-body-strong text-primary">{atual.titulo}</h3>
         {secoes.map((s) => (
           <p key={s.titulo} className="type-body text-secondary">
