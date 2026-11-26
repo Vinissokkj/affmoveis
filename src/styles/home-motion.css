@@ -10,18 +10,41 @@
  */
 
 :root {
-  --header-h: 73px;
+  --header-h: 72px;
   --hm-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --hm-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ---------- Header em tema claro permanente ---------- */
+/* ---------- Header azul com placa branca para a logo ---------- */
 .site-header {
-  background-color: var(--color-bg-page);
+  background-image: linear-gradient(
+    100deg,
+    var(--color-bg-brand-deep) 0%,
+    var(--color-bg-brand) 55%,
+    var(--color-bg-brand-vivid) 100%
+  );
+  overflow-x: clip;
   transition: box-shadow 0.3s ease;
 }
+/* Camada marinho que escurece a barra ao rolar (sem mudar a altura). */
+.site-header::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--color-bg-brand-deep);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
 .site-header[data-scrolled] {
-  box-shadow: 0 6px 24px -6px rgb(11 42 74 / 0.07);
+  box-shadow: 0 8px 28px -6px rgb(9 30 52 / 0.45);
+}
+.site-header[data-scrolled]::before {
+  opacity: 0.4;
+}
+.site-header .site-logo {
+  transform-origin: left center;
 }
 .site-header .site-nav-link,
 .site-header .site-menu-btn,
@@ -31,6 +54,14 @@
     background-color 0.3s ease,
     border-color 0.3s ease,
     box-shadow 0.3s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .site-logo {
+    transition: transform 0.3s var(--hm-ease);
+  }
+  .site-header[data-scrolled] .site-logo {
+    transform: scale(0.92);
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -157,6 +188,17 @@
 
 /* ---------- Tudo o que se move ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* Painéis do hero entram em lâmina, em sequência. "backwards" devolve o transform ao parallax. */
+  .brand-hero-panel--a,
+  .brand-hero-panel--b,
+  .brand-hero-stripe {
+    animation: hm-panel-in 0.9s var(--hm-ease) backwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .brand-hero-card {
+    animation: hm-card-in 0.8s var(--hm-ease) both;
+    animation-delay: 200ms;
+  }
   .hm-load .hm-c {
     animation: hm-rise 0.55s var(--hm-ease) both;
     animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms) + var(--i, 0) * 35ms);
@@ -320,5 +362,23 @@
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes hm-panel-in {
+  from {
+    transform: translate3d(-110%, 0, 0) skewX(-8deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) skewX(0);
+  }
+}
+@keyframes hm-card-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

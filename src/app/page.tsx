@@ -97,8 +97,8 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Container className="relative grid w-full lg:grid-cols-12 lg:py-3xl">
-            <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 lg:p-2xl">
+          <Container className="relative grid lg:grid-cols-12 lg:py-3xl">
+            <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 xl:p-2xl">
               <p className={cn("hm-load-up inline-flex items-center gap-sm text-link", CAPS)}>
                 <span aria-hidden="true" className="block h-1 w-8 bg-accent" />
                 {hero.eyebrow}

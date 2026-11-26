@@ -74,8 +74,8 @@ export function MainNav({ links }: MainNavProps) {
                 onClick={onLinkClick(link.href)}
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className={cn(
-                  "site-nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-primary transition-colors hover:text-link aria-[current=page]:text-link",
-                  "after:absolute after:inset-x-0 after:bottom-2 after:h-[2px] after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
+                  "site-nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-on-brand transition-colors",
+                  "after:absolute after:inset-x-0 after:bottom-2 after:h-[2px] after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
                   CAPS,
                 )}
               >
@@ -91,7 +91,7 @@ export function MainNav({ links }: MainNavProps) {
         variant="tertiary"
         aria-label={quoteLabel}
         className={cn(
-          "site-quote-btn hm-btn shrink-0 rounded-sm border border-brand bg-brand px-md py-xs text-on-brand [--btn-fill:var(--color-bg-info)] [--btn-fill-text:var(--color-text-primary)]",
+          "site-quote-btn hm-btn shrink-0 rounded-sm border border-on-brand bg-page px-md py-xs text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]",
           CAPS,
         )}
       >
@@ -106,7 +106,7 @@ export function MainNav({ links }: MainNavProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="site-menu-btn inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-default text-primary transition-colors hover:border-brand hover:bg-subtle lg:hidden"
+        className="site-menu-btn inline-flex size-11 shrink-0 items-center justify-center rounded-sm border border-on-brand bg-page text-brand-deep transition-colors hover:bg-info lg:hidden"
       >
         <span className="sr-only">{open ? "Fechar menu" : "Abrir menu"}</span>
         <svg

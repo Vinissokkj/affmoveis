@@ -382,7 +382,7 @@ export function SeletorAmbientes() {
                   </div>
                   <Link
                     href={amb.href}
-                    className="inline-flex min-h-10 shrink-0 items-center gap-xs rounded-md bg-brand px-md py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-action-hover"
+                    className="inline-flex min-h-10 shrink-0 items-center gap-xs rounded-md bg-brand px-md py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-deep"
                   >
                     <span>{amb.ctaLabel}</span>
                     <span aria-hidden="true">→</span>

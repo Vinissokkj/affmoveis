@@ -304,7 +304,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
 
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center justify-center gap-xs rounded-md bg-brand px-xl py-sm type-button text-on-brand shadow-xs transition-colors hover:bg-action-hover"
+          className="inline-flex min-h-12 items-center justify-center gap-xs rounded-md bg-brand px-xl py-sm type-button text-on-brand shadow-xs transition-colors hover:bg-brand-deep"
         >
           <span>Enviar orçamento</span>
           <span aria-hidden="true">→</span>

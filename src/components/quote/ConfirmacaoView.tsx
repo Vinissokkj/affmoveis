@@ -41,7 +41,7 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
             </p>
             <Link
               href="/produtos"
-              className="mt-xs inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-action-hover"
+              className="mt-xs inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-brand-deep"
             >
               Ver produtos
             </Link>
@@ -98,7 +98,7 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-action-hover"
+                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-brand-deep"
                 >
                   Baixar resumo em PDF
                 </button>

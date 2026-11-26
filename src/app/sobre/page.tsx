@@ -106,7 +106,7 @@ export default function SobrePage() {
             <div className="flex flex-wrap items-center gap-sm">
               <Link
                 href="#inspetor-fabril"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-lg py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-action-hover"
+                className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-lg py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-deep"
               >
                 Inspecionar padrão fabril
               </Link>

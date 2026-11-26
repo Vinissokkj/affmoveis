@@ -17,12 +17,20 @@
   --navy-950: #091e34;
   --navy-900: #0b2a4a;
   --navy-800: #0b2a4a;
-  --blue-600: #165b8c;
-  --blue-500: #1d70ab;
-  --blue-100: #eaf2f8;
+  --blue-800: #12387f;
+  --blue-700: #1243a0;
+  --blue-600: #1552c2;
+  --blue-500: #2468e0;
+  --blue-400: #4f8deb;
+  --blue-300: #8ab3f4;
+  --blue-200: #b9d1f9;
+  --blue-100: #dce8fc;
+  --blue-50: #eef4fe;
   --ice-100: #f4f7fb;
   --ice-200: #d5e0ec;
   --yellow-500: #f5c518;
+  --yellow-400: #ffc72c;
+  --red-600: #d62839;
   --gray-900: #091e34;
   --gray-600: #47586b;
   --gray-300: #c2cfde;
@@ -57,29 +65,32 @@
   /* ---------- Cores semânticas (100% Tema Claro) ---------- */
   --color-bg-page: var(--white);
   --color-bg-subtle: var(--gray-100);
-  --color-bg-cream: var(--ice-100);
-  --color-bg-brand: var(--navy-800);
+  --color-bg-cream: var(--blue-50);
+  --color-bg-brand: var(--blue-600);
+  --color-bg-brand-vivid: var(--blue-500);
   --color-bg-brand-deep: var(--navy-900);
   --color-bg-brand-darker: var(--navy-950);
-  --color-bg-info: var(--blue-100);
-  --color-bg-action: var(--navy-800);
-  --color-bg-action-hover: var(--blue-600);
-  --color-bg-accent: var(--yellow-500);
+  --color-bg-info: #e6effc;
+  --color-bg-action: var(--red-600);
+  --color-bg-action-hover: var(--red-700);
+  --color-bg-accent: var(--yellow-400);
 
   --color-text-primary: var(--gray-900);
   --color-text-secondary: var(--gray-600);
   --color-text-on-brand: var(--white);
   --color-text-on-action: var(--white);
   --color-text-on-action-hover: var(--white);
-  --color-text-link: var(--blue-600);
+  --color-text-link: var(--blue-700);
+  --color-text-on-accent: var(--navy-900);
   --color-text-success: var(--green-700);
   --color-text-error: var(--red-700);
 
   --color-border-default: var(--gray-300);
   --color-border-input: #7e92a8;
-  --color-border-cream: var(--ice-200);
-  --color-border-brand: var(--navy-800);
-  --color-border-focus: var(--blue-600);
+  --color-border-cream: #d3e1f6;
+  --color-border-brand: var(--blue-600);
+  --color-border-focus: var(--blue-500);
+  --color-border-focus-on-brand: var(--yellow-400);
 }
 
 @theme {
@@ -93,6 +104,7 @@
   --background-color-subtle: var(--color-bg-subtle);
   --background-color-cream: var(--color-bg-cream);
   --background-color-brand: var(--color-bg-brand);
+  --background-color-brand-vivid: var(--color-bg-brand-vivid);
   --background-color-brand-deep: var(--color-bg-brand-deep);
   --background-color-brand-darker: var(--color-bg-brand-darker);
   --background-color-info: var(--color-bg-info);
@@ -105,7 +117,9 @@
   --text-color-primary: var(--color-text-primary);
   --text-color-secondary: var(--color-text-secondary);
   --text-color-brand: var(--color-bg-brand);
+  --text-color-brand-deep: var(--color-bg-brand-deep);
   --text-color-on-brand: var(--color-text-on-brand);
+  --text-color-on-accent: var(--color-text-on-accent);
   --text-color-on-action: var(--color-text-on-action);
   --text-color-on-action-hover: var(--color-text-on-action-hover);
   --text-color-link: var(--color-text-link);
@@ -118,6 +132,7 @@
   --border-color-brand: var(--color-border-brand);
   --border-color-on-brand: var(--color-text-on-brand);
   --border-color-focus: var(--color-border-focus);
+  --border-color-focus-on-brand: var(--color-border-focus-on-brand);
   --border-color-error: var(--color-text-error);
 
   /* ---------- Espaçamento (px) ---------- */
@@ -187,6 +202,13 @@
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 700;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 @utility type-body-lg {
   font-family: var(--font-sans);

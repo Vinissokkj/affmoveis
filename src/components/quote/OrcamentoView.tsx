@@ -140,7 +140,7 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
                   <div className="flex justify-end">
                     <Link
                       href="/produtos"
-                      className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-action-hover"
+                      className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-brand-deep"
                     >
                       Explorar catálogo
                     </Link>

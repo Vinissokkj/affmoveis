@@ -1,0 +1,143 @@
+/*
+ * Linguagem visual da marca (Fase 1): azul dominante, vermelho de conversão, amarelo de detalhe.
+ * Blocos de cor em diagonal, logo em placa e cartão claro sobre foto grande.
+ * Para reverter: remova o @import deste arquivo em globals.css.
+ */
+
+:root {
+  --diag-h: clamp(20px, 4vw, 64px);
+  --logo-cut: 18px;
+  --logo-extend: 1.25rem;
+}
+
+/* ---------- Diagonais ---------- */
+.clip-diag-b {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diag-h)), 0 100%);
+}
+.clip-diag-t {
+  clip-path: polygon(0 var(--diag-h), 100% 0, 100% 100%, 0 100%);
+}
+.clip-diag-r {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--diag-h)) 100%, 0 100%);
+}
+
+/* ---------- Logo em placa (header) ---------- */
+.brand-logo-plate {
+  position: relative;
+  isolation: isolate;
+}
+.brand-logo-plate::before,
+.brand-logo-plate::after {
+  position: absolute;
+  top: -0.75rem;
+  bottom: -0.75rem;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+.brand-logo-plate::before {
+  left: -100vw;
+  right: calc(var(--logo-extend) * -1);
+  background: var(--color-bg-page);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--logo-cut)) 100%, 0 100%);
+}
+/* Faixa amarela fina que acompanha o corte da placa. */
+.brand-logo-plate::after {
+  right: calc(var(--logo-extend) * -1 - 6px);
+  width: calc(var(--logo-cut) + 6px);
+  background: var(--color-bg-accent);
+  clip-path: polygon(var(--logo-cut) 0, 100% 0, 6px 100%, 0 100%);
+}
+
+/* ---------- Hero ---------- */
+.brand-hero {
+  background: linear-gradient(
+    100deg,
+    var(--color-bg-brand-deep) 0%,
+    var(--color-bg-brand) 55%,
+    var(--color-bg-brand-vivid) 100%
+  );
+}
+.brand-hero-panel--a,
+.brand-hero-panel--b,
+.brand-hero-stripe {
+  position: absolute;
+  pointer-events: none;
+}
+.brand-hero-panel--a {
+  inset: 0 0 0 28%;
+  background: color-mix(in srgb, var(--blue-400) 35%, transparent);
+  clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
+}
+.brand-hero-panel--b {
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  height: 34%;
+  background: var(--color-bg-brand-deep);
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+}
+.brand-hero-stripe {
+  display: none;
+}
+.brand-hero-photo {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diag-h)), 0 100%);
+}
+.brand-hero-photo img {
+  filter: brightness(1.15) saturate(1.1);
+}
+.brand-hero-card {
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-page);
+  box-shadow: 0 28px 60px -18px rgb(9 30 52 / 0.55);
+}
+/* Marcador amarelo atrás do texto. */
+.brand-mark {
+  background: linear-gradient(
+    to top,
+    transparent 4%,
+    var(--color-bg-accent) 4%,
+    var(--color-bg-accent) 38%,
+    transparent 38%
+  );
+}
+
+@media (min-width: 1024px) {
+  .brand-hero-photo {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--diag-h)) 100%, 0 100%);
+  }
+  .brand-hero-stripe {
+    display: block;
+    top: 0;
+    bottom: 0;
+    left: calc(62vw - var(--diag-h) + 6px);
+    width: 0;
+  }
+  .brand-hero-stripe::before,
+  .brand-hero-stripe::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    content: "";
+  }
+  /* Lâmina amarela fina na mesma inclinação da borda da foto. */
+  .brand-hero-stripe::before {
+    left: 0;
+    width: calc(var(--diag-h) + 14px);
+    background: var(--color-bg-accent);
+    clip-path: polygon(var(--diag-h) 0, 100% 0, 14px 100%, 0 100%);
+  }
+  /* Lasca vermelha ao lado. */
+  .brand-hero-stripe::after {
+    left: 26px;
+    width: calc(var(--diag-h) + 8px);
+    background: var(--color-bg-action);
+    clip-path: polygon(var(--diag-h) 0, 100% 0, 8px 100%, 0 100%);
+  }
+}
+
+/* ---------- Foco sobre azul ---------- */
+[data-tone="dark"] :focus-visible,
+.site-header :focus-visible {
+  outline-color: var(--color-border-focus-on-brand);
+}
