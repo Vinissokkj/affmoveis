@@ -2,15 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MainNav } from "@/components/MainNav";
 import { Container } from "@/components/ui/Container";
-import { empresa, type NavLink } from "@/content/site";
-
-const navExpandida: NavLink[] = [
-  { label: "Produtos", href: "/produtos" },
-  { label: "Órgãos Públicos", href: "/orgaos-publicos" },
-  { label: "Qualidade", href: "/qualidade" },
-  { label: "Sobre", href: "/sobre" },
-  { label: "Contato", href: "/contato" },
-];
+import { empresa, navPrincipal } from "@/content/site";
 
 /**
  * Header — Barra branca com a logo sobre um bloco azul-céu em corte diagonal
@@ -41,7 +33,7 @@ export function Header() {
             className="site-logo h-10 w-auto sm:h-11"
           />
         </Link>
-        <MainNav links={navExpandida} />
+        <MainNav links={navPrincipal} />
       </Container>
     </header>
   );
