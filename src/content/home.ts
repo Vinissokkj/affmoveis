@@ -104,9 +104,9 @@ export const homeEditorial = {
     marcaDagua: "Feito para durar",
     verFicha: "Ver ficha técnica",
     produtos: [
-      "aff-18-cadeira-universitaria-com-prancheta-em-resina",
-      "aff-03-cadeira-com-prancheta-regulavel-em-resina",
       "aff-05-conjunto-retangular-em-resina-empilhavel",
+      "aff-03-cadeira-com-prancheta-regulavel-em-resina",
+      "aff-18-cadeira-universitaria-com-prancheta-em-resina",
       "aff-08-conjunto-cirandinha",
     ],
     painel: {

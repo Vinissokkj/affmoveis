@@ -347,6 +347,13 @@ const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGa
 };
 
 const lista: Produto[] = [
+  // Destaques no topo do catálogo
+  modelo("AFF 05", "Conjunto retangular em resina empilhável", "conjunto-escolar", {
+    imagem: foto("aff-05-conjunto-retangular-em-resina-empilhavel", "AFF 05", "Conjunto retangular em resina empilhável"),
+  }),
+  modelo("AFF 03", "Cadeira com prancheta regulável em resina", "cadeira-frontal", {
+    imagem: foto("aff-03-cadeira-com-prancheta-regulavel-em-resina", "AFF 03", "Cadeira com prancheta regulável em resina"),
+  }),
   // Linha infantil em resina — "Educação Infantil do maternal ao juvenil"
   modelo("AFF 08", "Conjunto Cirandinha", "infantil", {
     materiais: ["resina"],
@@ -367,16 +374,10 @@ const lista: Produto[] = [
   // Conjunto escolar — "Do juvenil ao adulto"
   modelo("AFF 07", "Conjunto retangular em resina", "conjunto-escolar"),
   modelo("AFF 47", "Conjunto retangular em fórmica com cadeira em resina", "conjunto-escolar"),
-  modelo("AFF 05", "Conjunto retangular em resina empilhável", "conjunto-escolar", {
-    imagem: foto("aff-05-conjunto-retangular-em-resina-empilhavel", "AFF 05", "Conjunto retangular em resina empilhável"),
-  }),
   modelo("AFF 111", "Conjunto retangular em fórmica com banco estofado", "conjunto-escolar"),
   modelo("AFF 04", "Conjunto tetra-trapézio", "conjunto-escolar"),
   // Cadeira frontal
   modelo("AFF 45", "Cadeira em resina com prancheta frontal em fórmica", "cadeira-frontal"),
-  modelo("AFF 03", "Cadeira com prancheta regulável em resina", "cadeira-frontal", {
-    imagem: foto("aff-03-cadeira-com-prancheta-regulavel-em-resina", "AFF 03", "Cadeira com prancheta regulável em resina"),
-  }),
   modelo("AFF 28", "Cadeira estofada com prancheta em fórmica", "cadeira-frontal"),
   // Cadeira universitária — "Ensino fundamental ao universitário"
   modelo("AFF 18", "Cadeira universitária com prancheta em resina", "cadeira-universitaria", {

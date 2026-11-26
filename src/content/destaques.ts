@@ -5,10 +5,10 @@ import { getProduto, type Produto } from "@/content/products";
  * A ordem do array é a ordem de exibição.
  */
 export const destaquesSlugs: string[] = [
-  "aff-08-conjunto-cirandinha",
   "aff-05-conjunto-retangular-em-resina-empilhavel",
   "aff-03-cadeira-com-prancheta-regulavel-em-resina",
   "aff-18-cadeira-universitaria-com-prancheta-em-resina",
+  "aff-08-conjunto-cirandinha",
   "aff-33-conjunto-refeitorio",
   "aff-06-conjunto-professor-retangular",
 ];
