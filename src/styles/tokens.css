@@ -7,7 +7,7 @@
  *      A paleta padrão do Tailwind é removida (--color-*: initial) para impedir cores fora dos tokens.
  *
  * Componentes devem usar somente as classes semânticas:
- *   bg-page, bg-subtle, bg-cream, bg-info, bg-brand, bg-action, bg-action-hover, bg-accent
+ *   bg-page, bg-subtle, bg-cream, bg-info, bg-sky-soft, bg-sky, bg-sky-strong, bg-sky-vivid, bg-accent-sky, bg-brand, bg-action, bg-action-hover, bg-accent
  *   text-primary, text-secondary, text-brand, text-on-brand, text-on-action, text-on-action-hover, text-link, text-success, text-error
  *   border-default, border-cream, border-brand, border-focus
  */
@@ -26,6 +26,12 @@
   --blue-200: #b9d1f9;
   --blue-100: #dce8fc;
   --blue-50: #eef4fe;
+  --sky-50: #eaf7ff;
+  --sky-100: #d3eefe;
+  --sky-200: #a9ddfc;
+  --sky-300: #6cc6f8;
+  --sky-400: #38b2f3;
+  --sky-500: #0e9be0;
   --ice-100: #f4f7fb;
   --ice-200: #d5e0ec;
   --yellow-500: #f5c518;
@@ -74,6 +80,11 @@
   --color-bg-action: var(--red-600);
   --color-bg-action-hover: var(--red-700);
   --color-bg-accent: var(--yellow-400);
+  --color-bg-sky-soft: var(--sky-50);
+  --color-bg-sky: var(--sky-100);
+  --color-bg-sky-strong: var(--sky-200);
+  --color-bg-sky-vivid: var(--sky-300);
+  --color-accent-sky: var(--sky-500);
 
   --color-text-primary: var(--gray-900);
   --color-text-secondary: var(--gray-600);
@@ -88,9 +99,16 @@
   --color-border-default: var(--gray-300);
   --color-border-input: #7e92a8;
   --color-border-cream: #d3e1f6;
+  --color-border-sky: var(--sky-200);
   --color-border-brand: var(--blue-600);
   --color-border-focus: var(--blue-500);
   --color-border-focus-on-brand: var(--yellow-400);
+
+  /* ---------- Degradês de marca (azul profundo): reutilizar em faixas, rodapé e CTA ---------- */
+  --gradient-deep: linear-gradient(105deg, var(--navy-950) 0%, var(--blue-800) 55%, var(--blue-700) 100%);
+  --gradient-deep-blade: linear-gradient(180deg, var(--blue-800) 0%, var(--blue-700) 100%);
+  --gradient-deep-glow: radial-gradient(60% 140% at 22% 115%, rgb(56 178 243 / 0.2), transparent 70%);
+  --gradient-deep-lines: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 14px);
 }
 
 @theme {
@@ -111,6 +129,11 @@
   --background-color-action: var(--color-bg-action);
   --background-color-action-hover: var(--color-bg-action-hover);
   --background-color-accent: var(--color-bg-accent);
+  --background-color-sky-soft: var(--color-bg-sky-soft);
+  --background-color-sky: var(--color-bg-sky);
+  --background-color-sky-strong: var(--color-bg-sky-strong);
+  --background-color-sky-vivid: var(--color-bg-sky-vivid);
+  --background-color-accent-sky: var(--color-accent-sky);
   --background-color-error: var(--color-text-error);
   --background-color-link: var(--color-text-link);
 
@@ -130,6 +153,7 @@
   --border-color-input: var(--color-border-input);
   --border-color-cream: var(--color-border-cream);
   --border-color-brand: var(--color-border-brand);
+  --border-color-sky: var(--color-border-sky);
   --border-color-on-brand: var(--color-text-on-brand);
   --border-color-focus: var(--color-border-focus);
   --border-color-focus-on-brand: var(--color-border-focus-on-brand);

@@ -1,6 +1,7 @@
 /*
- * Linguagem visual da marca (Fase 1): azul dominante, vermelho de conversão, amarelo de detalhe.
- * Blocos de cor em diagonal, logo em placa e cartão claro sobre foto grande.
+ * Linguagem visual da marca (Fase 1b): superfícies claras (branco e azul-céu) contra blocos marinho,
+ * azul royal só em ação/realce, vermelho de conversão, amarelo de detalhe.
+ * Blocos de cor em diagonal, logo sobre bloco azul-céu e cartão branco sobre foto grande.
  * Para reverter: remova o @import deste arquivo em globals.css.
  */
 
@@ -38,7 +39,7 @@
 .brand-logo-plate::before {
   left: -100vw;
   right: calc(var(--logo-extend) * -1);
-  background: var(--color-bg-page);
+  background: var(--color-bg-sky);
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--logo-cut)) 100%, 0 100%);
 }
 /* Faixa amarela fina que acompanha o corte da placa. */
@@ -49,14 +50,14 @@
   clip-path: polygon(var(--logo-cut) 0, 100% 0, 6px 100%, 0 100%);
 }
 
+/* O logo tem fundo branco opaco: multiplica para se fundir ao bloco azul-céu. */
+.brand-logo-plate .site-logo {
+  mix-blend-mode: multiply;
+}
+
 /* ---------- Hero ---------- */
 .brand-hero {
-  background: linear-gradient(
-    100deg,
-    var(--color-bg-brand-deep) 0%,
-    var(--color-bg-brand) 55%,
-    var(--color-bg-brand-vivid) 100%
-  );
+  background: var(--color-bg-sky);
 }
 .brand-hero-panel--a,
 .brand-hero-panel--b,
@@ -66,15 +67,15 @@
 }
 .brand-hero-panel--a {
   inset: 0 0 0 28%;
-  background: color-mix(in srgb, var(--blue-400) 35%, transparent);
+  background: linear-gradient(100deg, var(--color-bg-sky-strong), var(--color-bg-sky-vivid));
   clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
 }
 .brand-hero-panel--b {
   right: 0;
-  bottom: 0;
-  width: 46%;
-  height: 34%;
-  background: var(--color-bg-brand-deep);
+  bottom: -4rem; /* cobre a folga deixada pelo parallax */
+  width: 38%;
+  height: calc(28% + 4rem);
+  background: var(--gradient-deep-blade);
   clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
 }
 .brand-hero-stripe {
@@ -83,13 +84,22 @@
 .brand-hero-photo {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diag-h)), 0 100%);
 }
-.brand-hero-photo img {
-  filter: brightness(1.15) saturate(1.1);
+/* Véu marinho na borda esquerda da foto: mantém a régua lateral legível (só em telas largas). */
+@media (min-width: 1280px) {
+  .brand-hero-photo::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 140px;
+    background: linear-gradient(90deg, rgb(9 30 52 / 0.62), transparent);
+    content: "";
+    pointer-events: none;
+  }
 }
 .brand-hero-card {
   border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-sky);
   background: var(--color-bg-page);
-  box-shadow: 0 28px 60px -18px rgb(9 30 52 / 0.55);
+  box-shadow: 0 28px 60px -20px rgb(9 30 52 / 0.45);
 }
 /* Marcador amarelo atrás do texto. */
 .brand-mark {
@@ -137,7 +147,27 @@
 }
 
 /* ---------- Foco sobre azul ---------- */
-[data-tone="dark"] :focus-visible,
-.site-header :focus-visible {
+.brand-strip :focus-visible {
   outline-color: var(--color-border-focus-on-brand);
+}
+
+/* ---------- Faixa de notas: degradê azul profundo com brilho suave ---------- */
+.brand-strip {
+  background:
+    var(--gradient-deep-lines),
+    var(--gradient-deep-glow),
+    var(--gradient-deep);
+  background-size: auto, 140% 100%, auto;
+  background-repeat: repeat, no-repeat, no-repeat;
+  background-position: 0 0, 0% 0, 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-strip {
+    animation: brand-glow 18s ease-in-out infinite alternate;
+  }
+  @keyframes brand-glow {
+    to {
+      background-position: 0 0, 100% 0, 0 0;
+    }
+  }
 }

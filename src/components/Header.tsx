@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { empresa, navPrincipal } from "@/content/site";
 
 /**
- * Header — Barra azul em gradiente com a logo sobre uma placa branca em corte diagonal
+ * Header — Barra branca com a logo sobre um bloco azul-céu em corte diagonal
  * (estilos em src/styles/brand.css e home-motion.css).
  */
 export function Header() {

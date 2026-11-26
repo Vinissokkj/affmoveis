@@ -88,8 +88,8 @@ export const homeEditorial = {
     titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
     texto: hero.texto,
     imagem: {
-      src: "/images/home/hero-ambiente.webp",
-      alt: "Sala de aula mobiliada com conjuntos escolares da AFF Móveis",
+      src: "/images/home/hero-sala-infantil.webp",
+      alt: "Sala de educação infantil com mesas hexagonais amarelas e cadeiras coloridas AFFMOVEIS",
     },
     ctaPrimario: hero.ctaPrimario,
     ctaSecundario: { label: "Ver catálogo", href: "/produtos" },

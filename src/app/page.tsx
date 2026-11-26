@@ -73,7 +73,7 @@ export default function HomePage() {
         data-hero=""
         data-tone="dark"
         aria-labelledby="hero-titulo"
-        className="hm-hero brand-hero relative flex flex-col justify-between overflow-hidden text-on-brand"
+        className="hm-hero brand-hero relative flex flex-col justify-between overflow-hidden text-primary"
       >
         <div className="relative z-10 flex flex-1 flex-col lg:justify-center">
           {/* Blocos de cor decorativos */}
@@ -92,7 +92,7 @@ export default function HomePage() {
                 fill
                 preload
                 sizes="(min-width: 1024px) 62vw, 100vw"
-                className="object-cover"
+                className="object-cover object-[50%_70%]"
               />
             </div>
           </div>
@@ -152,8 +152,8 @@ export default function HomePage() {
         </div>
 
         {/* Rodapé do hero: notas laterais e convite à rolagem */}
-        <div className="relative z-10">
-          <Container className="pt-lg pb-lg">
+        <div className="brand-strip relative z-10 -mt-px text-on-brand">
+          <Container className="py-md">
             <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
               <p className={cn("hidden flex-1 text-on-brand/90 md:block", CAPS)}>{hero.notaEsquerda}</p>
               <a

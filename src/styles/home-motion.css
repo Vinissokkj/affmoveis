@@ -15,33 +15,17 @@
   --hm-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* ---------- Header azul com placa branca para a logo ---------- */
+/* ---------- Header claro com bloco azul-céu atrás da logo ---------- */
 .site-header {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-bg-brand-deep) 0%,
-    var(--color-bg-brand) 55%,
-    var(--color-bg-brand-vivid) 100%
-  );
+  background: var(--color-bg-page);
+  box-shadow: 0 1px 0 var(--color-border-sky);
   overflow-x: clip;
   transition: box-shadow 0.3s ease;
 }
-/* Camada marinho que escurece a barra ao rolar (sem mudar a altura). */
-.site-header::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--color-bg-brand-deep);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
 .site-header[data-scrolled] {
-  box-shadow: 0 8px 28px -6px rgb(9 30 52 / 0.45);
-}
-.site-header[data-scrolled]::before {
-  opacity: 0.4;
+  box-shadow:
+    0 1px 0 var(--color-border-sky),
+    0 8px 24px -8px rgb(9 30 52 / 0.22);
 }
 .site-header .site-logo {
   transform-origin: left center;
