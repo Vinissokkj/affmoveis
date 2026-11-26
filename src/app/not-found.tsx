@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
+import { Eyebrow } from "@/components/home/EditorialTitle";
 import { Container } from "@/components/ui/Container";
-import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
   title: "Página não encontrada",
   robots: { index: false, follow: true },
 };
 
-/** 404 em português no identidade azul do site. */
+/** 404 em português na identidade azul do site. */
 export default function NotFound() {
   return (
     <section className="brand-page relative overflow-hidden">
@@ -30,19 +29,13 @@ export default function NotFound() {
         <div className="mt-xs flex flex-col gap-md sm:flex-row">
           <Link
             href="/produtos"
-            className={cn(
-              "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
-              CAPS,
-            )}
+            className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
           >
-            Ver produtos →
+            Ver produtos
           </Link>
           <Link
             href="/"
-            className={cn(
-              "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-xl py-sm text-brand-deep hover:border-brand",
-              CAPS,
-            )}
+            className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-xl py-sm text-sm font-semibold text-brand-deep hover:border-brand"
           >
             Voltar ao início
           </Link>

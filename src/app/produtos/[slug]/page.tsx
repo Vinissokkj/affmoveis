@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { FinalCta } from "@/components/FinalCta";
-import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
-import { SplitText } from "@/components/home/SplitText";
+import { Eyebrow } from "@/components/home/EditorialTitle";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
 import { DescritivoTecnico } from "@/components/product/DescritivoTecnico";
@@ -233,9 +233,8 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
 
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <Eyebrow>{`COD. ${produto.codigo}`}</Eyebrow>
-            <h1 className="type-display text-brand-deep !text-3xl md:!text-4xl">
-              <span className="sr-only">{produto.nome}</span>
-              <SplitText texto={produto.nome} />
+            <h1 className="font-sans text-3xl leading-tight font-extrabold tracking-[-0.02em] text-brand-deep md:text-4xl">
+              {produto.nome}
             </h1>
             <p className="type-body-lg text-secondary">{produto.descricao}</p>
             {produto.tags.length > 0 && (
@@ -260,10 +259,7 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
       {/* Detalhes em abas */}
       <section aria-label="Detalhes técnicos">
         <Container className="py-xl lg:py-2xl">
-          <div
-            data-reveal="up"
-            className="brand-surface p-lg md:p-xl"
-          >
+          <div className="brand-surface p-lg md:p-xl">
             <ProductTabs tabs={abas(produto)} />
           </div>
         </Container>
@@ -277,7 +273,7 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
               <Eyebrow>Complete o ambiente</Eyebrow>
               <h2
                 id="relacionados-titulo"
-                className="type-display text-brand-deep !text-3xl md:!text-4xl"
+                className="font-sans text-3xl leading-tight font-extrabold tracking-[-0.02em] text-brand-deep md:text-4xl"
               >
                 Itens que costumam ser pedidos juntos
               </h2>
@@ -296,22 +292,27 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
   );
 }
 
-export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
+async function ProdutoDinamico({ params }: { params: PageProps<"/produtos/[slug]">["params"] }) {
   const { slug } = await params;
   if (!getProduto(slug)) notFound();
+  return <ProdutoConteudo slug={slug} />;
+}
 
+export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
   return (
     <div className="brand-page text-primary">
-      <ProdutoConteudo slug={slug} />
+      <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
+        <ProdutoDinamico params={params} />
+      </Suspense>
 
       {/* Padrão Fabril AFFMOVEIS (estático e compartilhado no App Shell) */}
       <section aria-labelledby="padrao-fabril-titulo" className="brand-section-alt">
         <Container className="flex flex-col gap-xl py-2xl lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex max-w-[540px] flex-col gap-sm" data-reveal="up">
+          <div className="flex max-w-[540px] flex-col gap-sm">
             <Eyebrow>Padrão Fabril AFFMOVEIS</Eyebrow>
             <h2
               id="padrao-fabril-titulo"
-              className="type-display text-brand-deep !text-3xl md:!text-4xl"
+              className="font-sans text-3xl leading-tight font-extrabold tracking-[-0.02em] text-brand-deep md:text-4xl"
             >
               Fabricação própria da chapa ao acabamento
             </h2>
@@ -322,28 +323,26 @@ export default async function ProdutoPage({ params }: PageProps<"/produtos/[slug
             <Link
               href="/qualidade"
               className={cn(
-                "hm-btn mt-xs inline-flex min-h-11 items-center gap-xs self-start rounded-md border border-brand bg-page px-lg py-sm text-primary",
-                CAPS,
+                "hm-btn mt-xs inline-flex min-h-11 items-center self-start rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary",
               )}
             >
-              <span>Ver padrão de qualidade</span>
-              <span aria-hidden="true">→</span>
+              Ver padrão de qualidade
             </Link>
           </div>
 
           <dl className="grid flex-1 gap-md sm:grid-cols-3">
-            <div data-reveal="up" className="brand-surface p-lg">
-              <dt className={cn("text-link", CAPS)}>Aço estrutural</dt>
+            <div className="brand-surface p-lg">
+              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-link">Aço estrutural</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">SAE/ABNT 1006</dd>
               <dd className="mt-2xs type-body-sm text-secondary">Parede de 1,6 mm</dd>
             </div>
-            <div data-reveal="up" className="brand-surface p-lg">
-              <dt className={cn("text-link", CAPS)}>Pintura</dt>
+            <div className="brand-surface p-lg">
+              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-link">Pintura</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">Epóxi-pó eletrostática</dd>
               <dd className="mt-2xs type-body-sm text-secondary">Alta resistência à corrosão</dd>
             </div>
-            <div data-reveal="up" className="brand-surface p-lg">
-              <dt className={cn("text-link", CAPS)}>Parque fabril</dt>
+            <div className="brand-surface p-lg">
+              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-link">Parque fabril</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">
                 Fabricação própria
               </dd>

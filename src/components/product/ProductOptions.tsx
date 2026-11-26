@@ -37,10 +37,7 @@ export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: Pr
   );
 
   return (
-    <div
-      data-reveal="up"
-      className="brand-surface flex flex-col gap-md p-lg"
-    >
+    <div className="brand-surface flex flex-col gap-md p-lg">
       {estruturas.length > 0 && (
         <ColorSwatches
           legend="Cor da estrutura"
@@ -105,7 +102,7 @@ export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: Pr
           }}
         />
         <Button variant="tertiary" fullWidth href={whatsapp ?? "/contato"}>
-          Dúvida sobre este item? Falar no WhatsApp
+          {whatsapp ? "Dúvida sobre este item? Falar no WhatsApp" : "Dúvida sobre este item? Falar com a equipe"}
         </Button>
       </div>
     </div>

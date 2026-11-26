@@ -3,10 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import {
-  CAPS,
   EditorialTitle,
   Eyebrow,
-  LINK_TRACO,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
@@ -48,10 +46,13 @@ function vitrine(slug: string): VitrineItem {
 /** Atraso de animação em milissegundos (variável --d lida pelo CSS). */
 const atraso = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-const BOTAO = cn(
-  "hm-btn inline-flex min-h-12 items-center justify-center gap-sm rounded-md border px-xl py-sm text-center",
-  CAPS,
-);
+const BOTAO =
+  "hm-btn inline-flex min-h-12 items-center justify-center gap-sm rounded-md border px-xl py-sm text-center text-sm font-semibold";
+
+const LINK_ACAO =
+  "group inline-flex min-h-11 items-center gap-sm text-sm font-semibold transition-colors";
+
+const META_LABEL = "text-xs font-semibold uppercase tracking-[0.06em]";
 
 /** Botão de conversão em superfície clara: vermelho. */
 const BOTAO_ACAO =
@@ -108,9 +109,9 @@ export default function HomePage() {
 
           <Container className="relative grid lg:grid-cols-12 lg:py-3xl">
             <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 xl:p-2xl">
-              <p className={cn("hm-load-up inline-flex items-center gap-sm text-link", CAPS)}>
-                <span aria-hidden="true" className="block h-1 w-8 bg-accent" />
-                {hero.eyebrow}
+              <p className={cn("hm-load-up inline-flex items-center gap-sm leading-snug text-link", META_LABEL)}>
+                <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
+                <span>{hero.eyebrow}</span>
               </p>
 
               <h1
@@ -135,22 +136,25 @@ export default function HomePage() {
                 {hero.texto}
               </p>
 
-              <div style={atraso(300)} className="hm-load-up flex flex-wrap items-center gap-md">
+              <div
+                style={atraso(300)}
+                className="hm-load-up flex w-full flex-col items-stretch gap-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-md"
+              >
                 <Link
                   href={hero.ctaPrimario.href}
                   className={cn(
                     BOTAO,
-                    "border-transparent bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
+                    "w-full sm:w-auto",
+                    BOTAO_ACAO,
                   )}
                 >
-                  <span>{hero.ctaPrimario.label}</span>
-                  <span aria-hidden="true">→</span>
+                  {hero.ctaPrimario.label}
                 </Link>
                 <Link
                   href={hero.ctaSecundario.href}
                   className={cn(
                     BOTAO,
-                    "border-brand bg-page text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "w-full border-brand bg-page text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)] sm:w-auto",
                   )}
                 >
                   {hero.ctaSecundario.label}
@@ -164,18 +168,18 @@ export default function HomePage() {
         <div className="brand-strip brand-strip--diag relative z-10 -mt-px text-on-brand">
           <Container className="py-md">
             <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
-              <p className={cn("hidden flex-1 text-on-brand/90 md:block", CAPS)}>{hero.notaEsquerda}</p>
+              <p className={cn("hidden flex-1 text-on-brand/90 md:block", META_LABEL)}>{hero.notaEsquerda}</p>
               <a
                 href="#apresentacao"
                 className={cn(
                   "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-on-brand transition-colors hover:text-accent md:mx-0",
-                  CAPS,
+                  META_LABEL,
                 )}
               >
                 <span>{hero.rolar}</span>
                 <span className="hm-cue-line" aria-hidden="true" />
               </a>
-              <p className={cn("hidden flex-1 text-right text-on-brand/90 md:block", CAPS)}>
+              <p className={cn("hidden flex-1 text-right text-on-brand/90 md:block", META_LABEL)}>
                 {hero.notaDireita}
               </p>
             </div>
@@ -196,34 +200,26 @@ export default function HomePage() {
         <Container className="py-3xl lg:border-x lg:border-dashed lg:border-sky lg:py-4xl">
           <div className="grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-sky-strong">
             <div className="flex flex-col gap-lg lg:col-span-6 lg:pr-2xl">
-              <Eyebrow numero="03">{industria.eyebrow}</Eyebrow>
+              <Eyebrow>{industria.eyebrow}</Eyebrow>
               <EditorialTitle id="industria-titulo" titulo={industria.titulo} />
               <div className="flex items-baseline gap-md">
-                <span data-reveal="up" className="type-body-lg font-semibold text-brand-deep">
+                <span className="type-body-lg font-semibold text-brand-deep">
                   {industria.desde.rotulo}
                 </span>
-                <span
-                  data-reveal="split"
-                  style={{ "--stagger": "80ms" } as CSSProperties}
-                  className="type-display text-6xl text-brand sm:text-7xl"
-                >
-                  <span className="sr-only">{industria.desde.ano}</span>
-                  <SplitText texto={industria.desde.ano} />
+                <span className="type-display text-6xl text-brand sm:text-7xl">
+                  {industria.desde.ano}
                 </span>
               </div>
-              <span data-reveal="line" aria-hidden="true" className="block h-px w-full max-w-[460px] bg-brand/25" />
-              <p data-reveal="up" className="max-w-[480px] type-body-lg text-brand-deep">
+              <span aria-hidden="true" className="block h-px w-full max-w-[460px] bg-brand/25" />
+              <p className="max-w-[480px] type-body-lg text-brand-deep">
                 {industria.texto}
               </p>
             </div>
 
             <div className="relative z-20 lg:col-span-6 lg:pl-2xl">
-              <div
-                data-reveal="up"
-                className="brand-card-bar group flex flex-col gap-lg overflow-hidden rounded-lg border border-sky bg-page p-lg pt-xl shadow-floor sm:p-xl sm:pt-2xl"
-              >
+              <div className="brand-card-bar group flex flex-col gap-lg overflow-hidden rounded-lg border border-sky bg-page p-lg pt-xl shadow-floor sm:p-xl sm:pt-2xl">
                 <div className="flex items-center justify-between gap-md border-b border-dashed border-cream pb-md">
-                  <span className={cn("text-brand", CAPS)}>{industria.cartao.rotulo}</span>
+                  <span className={cn("text-brand", META_LABEL)}>{industria.cartao.rotulo}</span>
                   <span className="rounded-full bg-info px-sm py-0.5 text-xs font-semibold text-link">
                     {industria.cartao.selo}
                   </span>
@@ -234,10 +230,7 @@ export default function HomePage() {
                 </p>
 
                 <div className="grid items-center gap-md sm:grid-cols-[200px_1fr]">
-                  <div
-                    data-reveal="diag"
-                    className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle"
-                  >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle">
                     <Image
                       src={industria.cartao.imagem.src}
                       alt={industria.cartao.imagem.alt}
@@ -259,18 +252,14 @@ export default function HomePage() {
                 <div className="flex flex-wrap items-center justify-between gap-md border-t border-dashed border-cream pt-sm">
                   <Link
                     href={industria.cartao.linkSobre.href}
-                    className={cn(LINK_TRACO, "text-primary hover:text-link")}
+                    className={cn(LINK_ACAO, "text-primary hover:text-link")}
                   >
                     <span>{industria.cartao.linkSobre.label}</span>
                     <Traco />
-                    <span aria-hidden="true">→</span>
                   </Link>
                   <Link
                     href={industria.cartao.linkOrcamento.href}
-                    className={cn(
-                      "inline-flex min-h-11 items-center text-link underline underline-offset-4 hover:text-primary",
-                      CAPS,
-                    )}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 hover:text-primary"
                   >
                     {industria.cartao.linkOrcamento.label}
                   </Link>
@@ -292,47 +281,38 @@ export default function HomePage() {
         className="relative overflow-hidden border-b border-dashed border-cream bg-gradient-to-br from-sky-soft via-page to-sky text-primary"
       >
         <Container className="relative overflow-hidden py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-          <span
-            aria-hidden="true"
-            className="hm-outline pointer-events-none absolute top-1.5 right-4 font-display font-extrabold text-[clamp(2.75rem,9vw,4.25rem)] leading-[1.08] tracking-[0.04em] whitespace-nowrap select-none sm:top-3 sm:right-6 sm:text-[clamp(3.25rem,8vw,5rem)] lg:top-4 lg:right-8 lg:text-[clamp(5.5rem,8vw,8.5rem)]"
-          >
-            {historia.ano}
-          </span>
           <div className="relative z-10 grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pr-2xl">
               <div className="flex max-w-[560px] flex-col gap-lg">
-                <Eyebrow numero="05">{historia.eyebrow}</Eyebrow>
+                <Eyebrow>{historia.eyebrow}</Eyebrow>
                 <EditorialTitle id="historia-titulo" titulo={historia.titulo} />
                 {historia.paragrafos.map((paragrafo, i) => (
                   <p
                     key={paragrafo}
-                    data-reveal="up"
-                    style={atraso(i * 100)}
                     className={cn("text-secondary", i === 0 ? "type-body-lg" : "type-body")}
                   >
                     {paragrafo}
                   </p>
                 ))}
-                <div data-reveal="up">
-                  <Link href={historia.link.href} className={cn(LINK_TRACO, "text-primary hover:text-link")}>
+                <div>
+                  <Link href={historia.link.href} className={cn(LINK_ACAO, "text-primary hover:text-link")}>
                     <span>{historia.link.label}</span>
                     <Traco />
-                    <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </div>
 
               <ul className="grid gap-lg sm:grid-cols-2">
-                {destaquesHistoria.map((item, i) => (
-                  <li key={item.slug} data-reveal="up" style={atraso(i * 120)}>
+                {destaquesHistoria.map((item) => (
+                  <li key={item.slug}>
                     <Link
                       href={`/produtos/${item.slug}`}
                       className="brand-card-bar group flex h-full flex-col overflow-hidden rounded-lg border border-default bg-page p-lg pt-xl"
                     >
                       <span className="flex items-center justify-between gap-xs border-b border-default pb-sm">
-                        <span className={cn("text-secondary tabular-nums", CAPS)}>COD. {item.codigo}</span>
-                        <span className={cn("text-link transition-transform duration-300 group-hover:translate-x-1", CAPS)}>
-                          {historia.verItem} →
+                        <span className={cn("text-secondary tabular-nums", META_LABEL)}>COD. {item.codigo}</span>
+                        <span className="text-xs font-semibold text-link transition-colors group-hover:text-primary">
+                          {historia.verItem}
                         </span>
                       </span>
                       <span className="product-stage relative flex h-44 items-center justify-center rounded-md py-md">
@@ -357,10 +337,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pl-2xl">
               <div className="grid grid-cols-12 items-end gap-md">
                 <div className="col-span-7">
-                  <div
-                    data-reveal="diag"
-                    className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor"
-                  >
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor">
                     <Image
                       src={historia.colagem[0].src}
                       alt={historia.colagem[0].alt}
@@ -368,17 +345,10 @@ export default function HomePage() {
                       sizes="(max-width: 1024px) 60vw, 340px"
                       className="object-cover"
                     />
-                    <span className="absolute bottom-xs left-xs rounded-sm bg-page/90 px-xs py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-primary">
-                      Marcenaria própria
-                    </span>
                   </div>
                 </div>
                 <div className="col-span-5 flex flex-col gap-md">
-                  <div
-                    data-reveal="diag"
-                    style={atraso(120)}
-                    className="relative aspect-[4/3] overflow-hidden rounded-lg border border-default bg-subtle"
-                  >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-default bg-subtle">
                     <Image
                       src={historia.colagem[1].src}
                       alt={historia.colagem[1].alt}
@@ -387,11 +357,7 @@ export default function HomePage() {
                       className="object-cover"
                     />
                   </div>
-                  <div
-                    data-reveal="diag"
-                    style={atraso(240)}
-                    className="relative aspect-[3/4] overflow-hidden rounded-lg border border-default bg-subtle"
-                  >
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-default bg-subtle">
                     <Image
                       src={historia.colagem[2].src}
                       alt={historia.colagem[2].alt}
@@ -403,13 +369,10 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div
-                data-reveal="up"
-                className="rounded-lg border border-sky bg-sky-soft p-lg sm:p-xl"
-              >
+              <div className="rounded-lg border border-sky bg-sky-soft p-lg sm:p-xl">
                 <div className="flex flex-col gap-md">
-                  <p className={cn("flex items-center gap-md text-brand-deep", CAPS)}>
-                    <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
+                  <p className={cn("flex items-center gap-md text-brand-deep", META_LABEL)}>
+                    <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
                     {orgaosPublicos.eyebrow}
                   </p>
                   <h3 className="font-sans text-2xl font-extrabold text-brand-deep sm:text-3xl">
@@ -417,9 +380,8 @@ export default function HomePage() {
                   </h3>
                   <p className="type-body text-secondary">{orgaosPublicos.texto}</p>
                   <div>
-                    <Link href={orgaosPublicos.cta.href} className={cn(BOTAO, BOTAO_ACAO)}>
-                      <span>{orgaosPublicos.cta.label}</span>
-                      <span aria-hidden="true">→</span>
+                    <Link href={orgaosPublicos.cta.href} className={cn(BOTAO, BOTAO_ACAO, "w-full sm:w-auto")}>
+                      {orgaosPublicos.cta.label}
                     </Link>
                   </div>
                 </div>
@@ -441,12 +403,9 @@ export default function HomePage() {
       >
         <Container className="flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
           <div className="flex flex-col gap-sm">
-            <Eyebrow numero="07" onBrand>
-              {comoFunciona.eyebrow}
-            </Eyebrow>
-            <h2 id="como-funciona-titulo" data-reveal="split" className="type-display text-on-brand">
-              <span className="sr-only">{comoFunciona.titulo}</span>
-              <SplitText texto={comoFunciona.titulo} />
+            <Eyebrow onBrand>{comoFunciona.eyebrow}</Eyebrow>
+            <h2 id="como-funciona-titulo" className="type-display text-on-brand">
+              {comoFunciona.titulo}
             </h2>
           </div>
 
@@ -460,14 +419,12 @@ export default function HomePage() {
                 )}
               >
                 <span
-                  data-reveal="up"
-                  style={atraso(i * 140)}
                   aria-hidden="true"
                   className="type-display text-[clamp(4rem,9vw,7rem)] leading-none tabular-nums text-accent"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <div data-reveal="up" style={atraso(i * 140 + 100)} className="flex flex-col gap-xs">
+                <div className="flex flex-col gap-xs">
                   <h3 className="font-sans text-2xl font-bold text-on-brand">{passo.titulo}</h3>
                   <p className="type-body text-on-brand/90">{passo.texto}</p>
                 </div>
@@ -486,29 +443,25 @@ export default function HomePage() {
       >
         <Container className="py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
           <div className="mx-auto flex max-w-[960px] flex-col items-center gap-xl text-center">
-            <p data-reveal="fade" className={cn("flex items-center justify-center gap-md text-on-brand/90", CAPS)}>
-              <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
-              <span>
-                <span className="tabular-nums">08</span> · {encerramento.eyebrow}
-              </span>
-              <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
+            <p className={cn("flex items-center justify-center gap-md text-on-brand/90", META_LABEL)}>
+              <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
+              <span>{encerramento.eyebrow}</span>
+              <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
             </p>
 
-            <h2 id="orcamento-cta-titulo" data-reveal="split" className="type-display text-on-brand">
-              <span className="sr-only">{encerramento.titulo}</span>
-              <SplitText texto={encerramento.titulo} />
+            <h2 id="orcamento-cta-titulo" className="type-display text-on-brand">
+              {encerramento.titulo}
             </h2>
 
-            <p data-reveal="up" style={atraso(160)} className="max-w-[660px] type-body-lg text-on-brand/90">
+            <p className="max-w-[660px] type-body-lg text-on-brand/90">
               {encerramento.texto}
             </p>
 
-            <div data-reveal="up" style={atraso(260)} className="flex flex-wrap items-center justify-center gap-md">
-              <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO)}>
-                <span>{ctaFinal.ctaPrimario.label}</span>
-                <span aria-hidden="true">→</span>
+            <div className="flex w-full flex-col items-stretch justify-center gap-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
+              <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO, "w-full sm:w-auto")}>
+                {ctaFinal.ctaPrimario.label}
               </Link>
-              <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO)}>
+              <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}>
                 {encerramento.ctaCatalogo.label}
               </Link>
               {whatsappHref && (
@@ -516,7 +469,7 @@ export default function HomePage() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(BOTAO, BOTAO_ESCURO_CONTORNO)}
+                  className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -591,10 +544,9 @@ export default function HomePage() {
                     {item.titulo}
                   </span>
                   <span className="type-body-sm text-secondary">{item.descricao}</span>
-                  <span className={cn(LINK_TRACO, "mt-auto pt-xs text-link group-hover:text-primary")}>
+                  <span className={cn(LINK_ACAO, "mt-auto pt-xs text-link group-hover:text-primary")}>
                     <span>Acessar</span>
                     <Traco />
-                    <span aria-hidden="true">→</span>
                   </span>
                 </Link>
               </li>

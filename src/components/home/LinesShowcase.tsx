@@ -2,15 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import {
-  CAPS,
   Eyebrow,
-  LINK_TRACO,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
-import { SplitText } from "@/components/home/SplitText";
 import { Container } from "@/components/ui/Container";
 import type { homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -21,13 +18,6 @@ export type AbaLinha = {
   frase: string;
   href: string;
   produtos: VitrineItem[];
-};
-
-const ICONES: Record<string, React.ReactNode> = {
-  tubo: <path d="M4 7h16M4 17h16M7 7v10M17 7v10" />,
-  pintura: <path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z" />,
-  industria: <path d="M3 20h18M5 20V9l5 3V9l5 3V6l4 2v12" />,
-  atas: <path d="M7 3h8l4 4v14H7V3zM15 3v4h4M10 12h6M10 16h4" />,
 };
 
 /**
@@ -46,12 +36,14 @@ export function LinesShowcase({
   const produto = aba.produtos[modelo] ?? aba.produtos[0];
 
   const listaRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const tintaRef = useRef<HTMLSpanElement>(null);
+
   useEffect(() => {
     const posicionar = () => {
       const lista = listaRef.current;
       const tinta = tintaRef.current;
-      const botao = lista?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      const botao = lista?.querySelector<HTMLElement>('[aria-selected="true"]');
       if (!lista || !tinta || !botao) return;
       tinta.style.width = `${botao.offsetWidth}px`;
       tinta.style.transform = `translate3d(${botao.offsetLeft}px, 0, 0)`;
@@ -76,6 +68,24 @@ export function LinesShowcase({
     setModelo(0);
   };
 
+  const handleTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let proximo: number | null = null;
+    if (e.key === "ArrowRight") {
+      proximo = (index + 1) % abas.length;
+    } else if (e.key === "ArrowLeft") {
+      proximo = (index - 1 + abas.length) % abas.length;
+    } else if (e.key === "Home") {
+      proximo = 0;
+    } else if (e.key === "End") {
+      proximo = abas.length - 1;
+    }
+    if (proximo !== null) {
+      e.preventDefault();
+      trocarAba(proximo);
+      tabRefs.current[proximo]?.focus();
+    }
+  };
+
   return (
     <section
       id="linhas"
@@ -85,42 +95,47 @@ export function LinesShowcase({
     >
       <Container className="relative flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
         <div className="flex flex-col gap-sm">
-          <Eyebrow numero="04">{textos.eyebrow}</Eyebrow>
-          <h2
-            id="linhas-titulo"
-            data-reveal="split"
-            className="type-display max-w-[900px] text-primary"
-          >
-            <span className="sr-only">{textos.titulo}</span>
-            <SplitText texto={textos.titulo} />
+          <Eyebrow>{textos.eyebrow}</Eyebrow>
+          <h2 id="linhas-titulo" className="type-display max-w-[900px] text-primary">
+            {textos.titulo}
           </h2>
         </div>
 
-        {/* Abas */}
-        <div data-reveal="up" className="border-b border-default">
+        {/* Abas ARIA */}
+        <div className="border-b border-default">
           <div
             ref={listaRef}
-            role="group"
+            role="tablist"
             aria-label="Linhas de mobiliário"
             className="relative -mb-px flex flex-wrap gap-x-md gap-y-xs lg:flex-nowrap lg:gap-xl"
           >
-            {abas.map((t, i) => (
-              <button
-                key={t.id}
-                type="button"
-                aria-pressed={i === abaAtiva}
-                onClick={() => trocarAba(i)}
-                className={cn(
-                  "min-h-11 shrink-0 border-b-2 px-xs pb-sm whitespace-nowrap transition-colors duration-300 hover:bg-sky-soft lg:border-b-0",
-                  CAPS,
-                  i === abaAtiva
-                    ? "border-brand text-brand"
-                    : "border-transparent text-secondary hover:text-primary",
-                )}
-              >
-                {t.titulo}
-              </button>
-            ))}
+            {abas.map((t, i) => {
+              const selecionada = i === abaAtiva;
+              return (
+                <button
+                  key={t.id}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  id={`linha-tab-${t.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selecionada}
+                  aria-controls={`linha-panel-${t.id}`}
+                  tabIndex={selecionada ? 0 : -1}
+                  onClick={() => trocarAba(i)}
+                  onKeyDown={(e) => handleTabKeyDown(e, i)}
+                  className={cn(
+                    "min-h-11 shrink-0 cursor-pointer border-b-2 px-xs pb-sm text-sm font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-sky-soft lg:border-b-0",
+                    selecionada
+                      ? "border-brand text-brand"
+                      : "border-transparent text-secondary hover:text-primary",
+                  )}
+                >
+                  {t.titulo}
+                </button>
+              );
+            })}
             <span
               ref={tintaRef}
               aria-hidden="true"
@@ -129,11 +144,18 @@ export function LinesShowcase({
           </div>
         </div>
 
-        <div className="grid items-center gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
+        <div
+          id={`linha-panel-${aba.id}`}
+          role="tabpanel"
+          aria-labelledby={`linha-tab-${aba.id}`}
+          className="grid items-center gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream"
+        >
           {/* Coluna editorial */}
           <div className="flex flex-col gap-xl lg:col-span-5 lg:pr-2xl">
             <div key={aba.id} className="flex flex-col gap-xs">
-              <p className={cn("hm-swap-text text-link", CAPS)}>{aba.titulo}</p>
+              <p className="hm-swap-text text-xs font-semibold uppercase tracking-[0.06em] text-link">
+                {aba.titulo}
+              </p>
               <p
                 style={{ "--d": "70ms" } as React.CSSProperties}
                 className="hm-swap-text font-sans text-2xl leading-snug font-semibold text-primary sm:text-3xl"
@@ -142,38 +164,11 @@ export function LinesShowcase({
               </p>
             </div>
 
-            <ul className="grid grid-cols-1 gap-sm sm:grid-cols-2">
-              {textos.selos.map((selo, i) => (
-                <li
-                  key={selo.id}
-                  data-reveal="up"
-                  style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
-                  className="flex items-center gap-sm rounded-md border border-sky bg-sky-soft p-sm"
-                >
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-on-brand">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="size-4"
-                    >
-                      {ICONES[selo.id]}
-                    </svg>
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="type-body-sm font-semibold text-primary">{selo.titulo}</span>
-                    <span className="type-caption text-secondary">{selo.detalhe}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div data-reveal="up" className="flex flex-col gap-xs">
-              <span id="linhas-modelos" className={cn("text-secondary", CAPS)}>
+            <div className="flex flex-col gap-xs">
+              <span
+                id="linhas-modelos"
+                className="text-xs font-semibold uppercase tracking-[0.06em] text-secondary"
+              >
                 {textos.selecionar}
               </span>
               <div
@@ -192,7 +187,7 @@ export function LinesShowcase({
                       onClick={() => setModelo(i)}
                       style={{ "--d": `${i * 60}ms` } as React.CSSProperties}
                       className={cn(
-                        "hm-swap-text flex min-h-11 items-center justify-between gap-md rounded-md border px-md py-sm text-left transition-colors duration-300",
+                        "hm-swap-text flex min-h-11 cursor-pointer items-center justify-between gap-md rounded-md border px-md py-sm text-left transition-colors duration-300",
                         selecionado
                           ? "border-brand bg-brand text-on-brand"
                           : "border-default bg-page text-primary hover:border-brand hover:bg-sky-soft",
@@ -201,8 +196,7 @@ export function LinesShowcase({
                       <span className="type-body-sm font-semibold">{p.nome}</span>
                       <span
                         className={cn(
-                          "shrink-0",
-                          CAPS,
+                          "shrink-0 text-xs font-semibold uppercase tracking-[0.06em] tabular-nums",
                           selecionado ? "text-accent" : "text-link",
                         )}
                       >
@@ -215,53 +209,52 @@ export function LinesShowcase({
             </div>
           </div>
 
-          {/* Palco integrado claro */}
+          {/* Palco integrado limpo */}
           <div className="flex flex-col gap-lg lg:col-span-7 lg:pl-2xl">
-            <div data-reveal="diag" className="overflow-hidden rounded-lg border border-sky bg-linear-to-br from-sky to-sky-strong p-xs shadow-floor sm:p-sm">
-              <div className="relative flex flex-col rounded-md bg-page p-lg sm:p-xl">
-                <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-md">
-                  <div key={produto.slug} className="hm-swap absolute inset-0 mix-blend-multiply">
-                    <Image
-                      src={produto.src}
-                      alt={produto.alt}
-                      fill
-                      sizes="(min-width: 1024px) 680px, 100vw"
-                      className="product-float-shadow object-contain p-sm"
-                    />
-                  </div>
+            <div className="overflow-hidden rounded-lg border border-default bg-page shadow-floor">
+              <div className="product-stage relative aspect-[4/3] w-full overflow-hidden">
+                <div key={produto.slug} className="hm-swap absolute inset-0 mix-blend-multiply">
+                  <Image
+                    src={produto.src}
+                    alt={produto.alt}
+                    fill
+                    sizes="(min-width: 1024px) 680px, 100vw"
+                    className="product-float-shadow object-contain p-md sm:p-lg"
+                  />
                 </div>
-                <div
-                  aria-live="polite"
-                  className="mt-lg flex flex-col gap-sm rounded-md border border-sky bg-page p-md sm:flex-row sm:items-center sm:justify-between"
+              </div>
+              <div
+                aria-live="polite"
+                className="flex flex-col gap-sm border-t border-default bg-page p-lg sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div key={produto.slug} className="hm-swap-text">
+                  <p className="text-xs font-semibold uppercase tracking-[0.06em] tabular-nums text-link">
+                    COD. {produto.codigo}
+                  </p>
+                  <h3 className="font-sans text-xl font-semibold text-primary">
+                    {produto.nome}
+                  </h3>
+                </div>
+                <Link
+                  href={`/produtos/${produto.slug}`}
+                  className="hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
                 >
-                  <div key={produto.slug} className="hm-swap-text">
-                    <p className={cn("text-link", CAPS)}>COD. {produto.codigo}</p>
-                    <h3 className="font-sans text-xl font-semibold text-primary">
-                      {produto.nome}
-                    </h3>
-                  </div>
-                  <Link
-                    href={`/produtos/${produto.slug}`}
-                    className={cn(
-                      "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-action bg-action px-lg py-sm text-on-brand [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-brand)]",
-                      CAPS,
-                    )}
-                  >
-                    {textos.verFicha}
-                    <span className="sr-only"> — {produto.nome}</span>
-                  </Link>
-                </div>
+                  {textos.verFicha}
+                  <span className="sr-only"> — {produto.nome}</span>
+                </Link>
               </div>
             </div>
 
-            <div data-reveal="fade" className="flex justify-end">
-              <Link href={aba.href} className={cn(LINK_TRACO, "text-primary hover:text-link")}>
+            <div className="flex justify-end">
+              <Link
+                href={aba.href}
+                className="group inline-flex min-h-11 items-center gap-sm text-sm font-semibold text-primary transition-colors hover:text-link"
+              >
                 <span>
                   {textos.verLinha}
                   <span className="sr-only"> — {aba.titulo}</span>
                 </span>
                 <Traco />
-                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

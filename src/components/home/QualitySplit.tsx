@@ -4,10 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  CAPS,
   EditorialTitle,
   Eyebrow,
-  LINK_TRACO,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
@@ -80,14 +78,14 @@ export function QualitySplit({
           {/* Painel esquerdo: manifesto e pilares */}
           <div className="relative flex flex-col justify-between gap-2xl overflow-hidden py-3xl text-primary lg:py-4xl lg:pr-2xl">
             <div className="relative z-10 flex max-w-[560px] flex-col gap-lg">
-              <Eyebrow numero="06">{textos.eyebrow}</Eyebrow>
+              <Eyebrow>{textos.eyebrow}</Eyebrow>
               <EditorialTitle
                 id="qualidade-titulo"
                 titulo={textos.titulo}
                 className="text-primary"
                 italicClassName="text-primary"
               />
-              <p data-reveal="up" className="type-body-lg text-secondary">
+              <p className="type-body-lg text-secondary">
                 {textos.texto}
               </p>
             </div>
@@ -96,11 +94,7 @@ export function QualitySplit({
               {textos.pilares.map((pilar, i) => {
                 const aberto = i === pilarAtivo;
                 return (
-                  <li
-                    key={pilar.id}
-                    data-reveal="left"
-                    style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
-                  >
+                  <li key={pilar.id}>
                     <div
                       className={cn(
                         "rounded-lg border transition-all duration-300",
@@ -114,7 +108,7 @@ export function QualitySplit({
                         aria-expanded={aberto}
                         aria-controls={`pilar-${pilar.id}`}
                         onClick={() => escolherPilar(i)}
-                        className="flex min-h-11 w-full items-start gap-md rounded-lg p-md text-left sm:p-lg"
+                        className="flex min-h-11 w-full cursor-pointer items-start gap-md rounded-lg p-md text-left sm:p-lg"
                       >
                         <span
                           className={cn(
@@ -128,14 +122,11 @@ export function QualitySplit({
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-2xs">
                           <span className="flex items-center justify-between gap-sm">
-                            <span className={cn("text-link tabular-nums", CAPS)}>
-                              Pilar {String(i + 1).padStart(2, "0")}
-                            </span>
+                            <span className="type-body-strong text-primary">{pilar.titulo}</span>
                             {aberto && (
-                              <span aria-hidden="true" className="h-[3px] w-6 bg-accent" />
+                              <span aria-hidden="true" className="h-[3px] w-6 shrink-0 bg-accent" />
                             )}
                           </span>
-                          <span className="type-body-strong text-primary">{pilar.titulo}</span>
                           <span className="type-body-sm text-secondary">{pilar.resumo}</span>
                         </span>
                       </button>
@@ -147,7 +138,7 @@ export function QualitySplit({
                       >
                         <div>
                           <div className="-mt-xs px-md pb-md sm:-mt-sm sm:px-lg sm:pb-lg">
-                            <p className="ml-14 border-t border-default pt-xs type-body-sm text-primary">
+                            <p className="border-t border-default pt-xs type-body-sm text-primary sm:ml-14">
                               {pilar.detalhe}
                             </p>
                           </div>
@@ -159,18 +150,20 @@ export function QualitySplit({
               })}
             </ul>
 
-            <div data-reveal="fade" className="relative z-10">
-              <Link href={textos.link.href} className={cn(LINK_TRACO, "text-primary hover:text-link")}>
+            <div className="relative z-10">
+              <Link
+                href={textos.link.href}
+                className="group inline-flex min-h-11 items-center gap-sm text-sm font-semibold text-primary transition-colors hover:text-link"
+              >
                 <span>{textos.link.label}</span>
                 <Traco />
-                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
 
           {/* Lado direito: foto de detalhe emoldurada + vitrine integrada */}
           <div className="flex flex-col justify-between gap-xl border-t border-dashed border-cream py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
-            <div data-reveal="diag" className="overflow-hidden rounded-lg border border-sky bg-page shadow-floor">
+            <div className="overflow-hidden rounded-lg border border-sky bg-subtle shadow-floor">
               <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
                 <Image
                   src={textos.macro.imagem.src}
@@ -180,22 +173,15 @@ export function QualitySplit({
                   className="hm-zoom object-cover"
                 />
               </div>
-              <div className="flex items-center justify-between gap-md border-t border-default bg-page px-md py-sm">
-                <div>
-                  <p className={cn("text-link", CAPS)}>{textos.macro.rotulo}</p>
-                  <p className="font-sans text-lg font-semibold text-primary">
-                    {textos.macro.titulo}
-                  </p>
-                </div>
-                <span aria-hidden="true" className="hidden h-[3px] w-8 shrink-0 bg-accent sm:block" />
-              </div>
             </div>
 
             {produto && (
               <div className="rounded-lg border border-sky bg-linear-to-b from-sky-soft to-page p-lg shadow-floor sm:p-xl">
                 <div className="flex flex-wrap items-center justify-between gap-sm border-b border-default pb-md">
                   <div key={produto.slug} aria-live="polite" className="hm-swap-text">
-                    <p className={cn("text-secondary", CAPS)}>{textos.vitrine.rotulo}</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
+                      {textos.vitrine.rotulo}
+                    </p>
                     <h3 className="mt-2xs font-sans text-xl font-semibold text-primary">
                       {produto.codigo} — {produto.nome}
                     </h3>
@@ -217,8 +203,7 @@ export function QualitySplit({
                             aria-label={`${p.codigo} — ${p.nome}`}
                             onClick={() => setProdutoAtivo(i)}
                             className={cn(
-                              "min-h-10 rounded-md border px-sm tabular-nums transition-colors duration-300",
-                              CAPS,
+                              "inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border px-sm text-sm font-semibold tabular-nums transition-colors duration-300",
                               selecionado
                                 ? "border-brand bg-brand text-on-brand"
                                 : "border-default bg-page text-primary hover:border-brand hover:bg-sky-soft",
@@ -254,23 +239,16 @@ export function QualitySplit({
                     <div className="flex flex-wrap items-center gap-md">
                       <Link
                         href={`/produtos/${produto.slug}`}
-                        className={cn(
-                          "hm-btn inline-flex min-h-11 items-center gap-xs rounded-md border border-action bg-action px-md py-xs text-on-brand [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-brand)]",
-                          CAPS,
-                        )}
+                        className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-md py-xs text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
                       >
                         <span>
                           {textos.vitrine.verItem}
                           <span className="sr-only"> — {produto.nome}</span>
                         </span>
-                        <span aria-hidden="true">→</span>
                       </Link>
                       <Link
                         href="/produtos"
-                        className={cn(
-                          "inline-flex min-h-11 items-center text-link underline underline-offset-4 hover:text-primary",
-                          CAPS,
-                        )}
+                        className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 hover:text-primary"
                       >
                         {textos.vitrine.verCatalogo}
                       </Link>

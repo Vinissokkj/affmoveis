@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { FinalCta } from "@/components/FinalCta";
-import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
+import { Eyebrow } from "@/components/home/EditorialTitle";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/Button";
@@ -25,25 +25,33 @@ import {
   type GrupoFiltro,
   type Ordem,
 } from "@/lib/catalogo";
-import { cn } from "@/lib/cn";
 import { EVENTO_IR_AMBIENTE } from "@/lib/eventos";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 /**
  * Catálogo — Figma "Catálogo — Desktop 1440" (nó 5:6).
- * O estado dos filtros vive na URL (?faixa=…), então a busca pode ser compartilhada.
+ * O estado dos filtros vive na URL (?faixa=…&q=…), então a busca pode ser compartilhada.
  */
+
+function normalizarBusca(texto: string) {
+  return texto
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
 
 /** Lê os filtros da URL. Deve ficar dentro de <Suspense> (ver page.tsx). */
 export function Catalogo() {
   const searchParams = useSearchParams();
   const filtros = useMemo(() => lerFiltros(searchParams), [searchParams]);
-  return <CatalogoView filtros={filtros} />;
+  const busca = searchParams.get("q") ?? "";
+  return <CatalogoView filtros={filtros} busca={busca} />;
 }
 
 /** Versão sem filtros, usada no HTML inicial (pré-renderizado). */
 export function CatalogoInicial() {
-  return <CatalogoView filtros={filtrosVazios} />;
+  return <CatalogoView filtros={filtrosVazios} busca="" />;
 }
 
 const ANCORA_AMBIENTE = "#filtro-ambiente";
@@ -68,12 +76,13 @@ function useHash() {
   );
 }
 
-function CatalogoView({ filtros }: { filtros: Filtros }) {
+function CatalogoView({ filtros, busca = "" }: { filtros: Filtros; busca?: string }) {
   const hash = useHash();
   const [painelAlternado, setPainelAberto] = useState<boolean | null>(null);
   // Vindo do menu "Ambientes", o painel de filtros já abre (inclusive no celular).
   const painelAberto = painelAlternado ?? hash === ANCORA_AMBIENTE;
   const painelId = useId();
+  const buscaId = useId();
 
   useEffect(() => {
     if (hash === ANCORA_AMBIENTE) irParaAmbiente();
@@ -90,8 +99,11 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
     return () => window.removeEventListener(EVENTO_IR_AMBIENTE, onIr);
   }, []);
 
-  const aplicar = (novo: Filtros) => {
-    const qs = escreverFiltros(novo);
+  const aplicar = (novo: Filtros, novaBusca: string = busca) => {
+    const params = new URLSearchParams(escreverFiltros(novo));
+    const termo = novaBusca.trim();
+    if (termo) params.set("q", termo);
+    const qs = params.toString();
     // replaceState mantém o histórico limpo e é sincronizado com useSearchParams pelo Next.
     window.history.replaceState(null, "", (qs ? `/produtos?${qs}` : "/produtos") + window.location.hash);
   };
@@ -101,9 +113,14 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
     aplicar({ ...filtros, [chave]: atual.includes(slug) ? atual.filter((v) => v !== slug) : [...atual, slug] });
   };
 
-  const limpar = () => aplicar({ ...filtrosVazios, categoria: filtros.categoria, ordem: filtros.ordem });
+  const limpar = () => aplicar({ ...filtrosVazios, categoria: filtros.categoria, ordem: filtros.ordem }, "");
 
-  const lista = useMemo(() => filtrarProdutos(produtos, filtros), [filtros]);
+  const lista = useMemo(() => {
+    const base = filtrarProdutos(produtos, filtros);
+    const q = normalizarBusca(busca);
+    if (!q) return base;
+    return base.filter((p) => normalizarBusca(`${p.codigo} ${p.nome} ${p.resumo}`).includes(q));
+  }, [filtros, busca]);
   const linha = getLinha(filtros.categoria);
   const titulo = linha?.nome ?? catalogoGeral.nome;
   const descricao = linha?.descricao ?? catalogoGeral.descricao;
@@ -131,11 +148,15 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
         title={titulo}
         description={descricao}
       >
-        <nav aria-label="Filtrar por linha" className="flex flex-wrap gap-xs border-t border-default pt-md">
+        <nav
+          aria-label="Filtrar por linha"
+          className="-mx-4 flex flex-nowrap gap-xs overflow-x-auto border-t border-default px-4 pt-md pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"
+        >
           <FilterChip
             label="Todas as linhas"
             selected={!filtros.categoria}
             onClick={() => aplicar({ ...filtros, categoria: null })}
+            className="shrink-0"
           />
           {linhas.map((l) => (
             <FilterChip
@@ -143,17 +164,18 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               label={l.nome}
               selected={filtros.categoria === l.slug}
               onClick={() => aplicar({ ...filtros, categoria: l.slug })}
+              className="shrink-0"
             />
           ))}
         </nav>
       </PageHeader>
 
       <section className="brand-page">
-        <Container className="flex flex-col gap-lg py-2xl lg:flex-row lg:items-start lg:gap-2xl">
+        <Container className="flex flex-col gap-lg py-xl lg:flex-row lg:items-start lg:gap-2xl lg:py-2xl">
         {/* Botão de filtros (só abaixo de 1024 px) */}
         <Button
           variant="secondary"
-          className="lg:hidden"
+          className="cursor-pointer lg:hidden"
           aria-expanded={painelAberto}
           aria-controls={painelId}
           onClick={() => setPainelAberto(!painelAberto)}
@@ -173,7 +195,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
             <button
               type="button"
               onClick={limpar}
-              className="min-h-11 type-body-sm font-medium text-link transition-colors hover:text-primary hover:underline lg:min-h-0"
+              className="min-h-11 cursor-pointer type-body-sm font-medium text-link transition-colors hover:text-primary hover:underline"
             >
               Limpar tudo
             </button>
@@ -186,7 +208,9 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               tabIndex={-1}
               className="scroll-mt-24 border-b border-sky pb-sm"
             >
-              <legend className={cn("mb-xs text-brand", CAPS)}>{grupo.titulo}</legend>
+              <legend className="mb-xs text-xs font-semibold uppercase tracking-[0.06em] text-brand">
+                {grupo.titulo}
+              </legend>
               <div className="flex flex-col lg:gap-xs">
                 {grupo.opcoes.map((opcao) => (
                   <Checkbox
@@ -205,6 +229,32 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
 
         {/* Resultados */}
         <section aria-label="Resultados" className="flex min-w-0 flex-1 flex-col gap-lg">
+          {/* Busca por código ou nome */}
+          <div className="flex items-center gap-xs">
+            <label htmlFor={buscaId} className="sr-only">
+              Buscar por código ou nome
+            </label>
+            <div className="relative flex-1">
+              <input
+                id={buscaId}
+                type="search"
+                value={busca}
+                onChange={(e) => aplicar(filtros, e.target.value)}
+                placeholder="Buscar por código ou nome, ex.: AFF 05"
+                className="min-h-11 w-full rounded-md border border-input bg-page px-md py-xs type-body text-primary placeholder:text-secondary transition-colors hover:border-brand focus:border-focus focus:shadow-[inset_0_0_0_1px_var(--color-border-focus)] focus-visible:outline-none"
+              />
+            </div>
+            {busca.trim() !== "" && (
+              <button
+                type="button"
+                onClick={() => aplicar(filtros, "")}
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-md border border-sky bg-page px-md text-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky hover:text-primary"
+              >
+                Limpar busca
+              </button>
+            )}
+          </div>
+
           {ativos.length > 0 && (
             <div className="flex flex-wrap items-center gap-xs">
               {ativos.map((a) => (
@@ -219,7 +269,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
               <button
                 type="button"
                 onClick={limpar}
-                className="min-h-11 px-2xs type-body-sm text-link hover:underline"
+                className="min-h-11 cursor-pointer px-2xs type-body-sm text-link hover:underline"
               >
                 Limpar tudo
               </button>
@@ -229,16 +279,16 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
           <div className="flex flex-wrap items-center justify-between gap-md border-b border-sky pb-md">
             <p aria-live="polite" className="flex items-baseline gap-xs text-primary">
               <span className="font-sans text-2xl font-extrabold tabular-nums text-brand">{lista.length}</span>
-              <span className={cn("text-secondary", CAPS)}>
+              <span className="text-sm font-medium text-secondary">
                 {lista.length === 1 ? "produto listado" : "produtos listados"}
               </span>
             </p>
             <label className="flex items-center gap-xs type-body-sm text-secondary">
-              <span className={CAPS}>Ordenar por:</span>
+              <span className="text-sm font-medium">Ordenar por:</span>
               <select
                 value={filtros.ordem}
                 onChange={(e) => aplicar({ ...filtros, ordem: e.target.value as Ordem })}
-                className="min-h-11 cursor-pointer rounded-md border border-input bg-page px-sm py-2xs type-body-sm text-primary transition-colors hover:border-brand focus-visible:border-focus lg:min-h-9"
+                className="min-h-11 cursor-pointer rounded-md border border-input bg-page px-sm py-2xs type-body-sm text-primary transition-colors hover:border-brand focus-visible:border-focus"
               >
                 {ordens.map((o) => (
                   <option key={o.slug} value={o.slug}>
@@ -259,15 +309,14 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
             </ul>
           ) : (
             <div className="brand-surface flex flex-col items-start gap-sm p-xl">
-              <h2 className="font-sans text-xl font-extrabold text-brand-deep">Nenhum produto com esses filtros</h2>
-              <p className="type-body text-secondary">Remova algum filtro ou limpe todos para ver o catálogo completo.</p>
+              <h2 className="font-sans text-xl font-extrabold text-brand-deep">Nenhum produto encontrado</h2>
+              <p className="type-body text-secondary">
+                Tente ajustar o termo de busca ou limpe os filtros para ver o catálogo completo.
+              </p>
               <button
                 type="button"
                 onClick={limpar}
-                className={cn(
-                  "hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-brand bg-page px-lg py-sm text-primary",
-                  CAPS,
-                )}
+                className="hm-btn inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary"
               >
                 Limpar filtros
               </button>
@@ -275,10 +324,7 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
           )}
 
           {/* Banner "Não encontrou o que procura?" */}
-          <div
-            data-reveal="up"
-            className="brand-surface-tint flex flex-col gap-lg px-lg py-lg md:flex-row md:items-center md:justify-between md:px-xl"
-          >
+          <div className="brand-surface-tint flex flex-col gap-lg px-lg py-lg md:flex-row md:items-center md:justify-between md:px-xl">
             <div className="flex flex-1 flex-col gap-xs">
               <Eyebrow>Sob medida</Eyebrow>
               <h2 className="font-sans text-2xl font-extrabold text-brand-deep">
@@ -293,20 +339,15 @@ function CatalogoView({ filtros }: { filtros: Filtros }) {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(
-                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]",
-                  CAPS,
-                )}
+                className="hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]"
               >
                 Falar com o comercial
+                <span className="sr-only"> (abre em nova aba)</span>
               </a>
             ) : (
               <Link
                 href="/contato"
-                className={cn(
-                  "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]",
-                  CAPS,
-                )}
+                className="hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-transparent bg-action px-lg py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action-hover)]"
               >
                 Falar com o comercial
               </Link>

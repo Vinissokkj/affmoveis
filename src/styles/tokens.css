@@ -16,7 +16,7 @@
   /* ---------- Cores primitivas (Branco & Azul AFFMOVEIS) ---------- */
   --navy-950: #091e34;
   --navy-900: #0b2a4a;
-  --navy-800: #0b2a4a;
+  --navy-800: #11365e;
   --blue-800: #12387f;
   --blue-700: #1243a0;
   --blue-600: #1552c2;
@@ -141,6 +141,7 @@
   --text-color-secondary: var(--color-text-secondary);
   --text-color-brand: var(--color-bg-brand);
   --text-color-brand-deep: var(--color-bg-brand-deep);
+  --text-color-accent: var(--color-bg-accent);
   --text-color-on-brand: var(--color-text-on-brand);
   --text-color-on-accent: var(--color-text-on-accent);
   --text-color-on-action: var(--color-text-on-action);
@@ -153,11 +154,17 @@
   --border-color-input: var(--color-border-input);
   --border-color-cream: var(--color-border-cream);
   --border-color-brand: var(--color-border-brand);
+  --border-color-accent: var(--color-bg-accent);
+  --border-color-action: var(--color-bg-action);
   --border-color-sky: var(--color-border-sky);
   --border-color-on-brand: var(--color-text-on-brand);
   --border-color-focus: var(--color-border-focus);
   --border-color-focus-on-brand: var(--color-border-focus-on-brand);
   --border-color-error: var(--color-text-error);
+
+  --outline-color-accent: var(--color-bg-accent);
+  --outline-color-focus: var(--color-border-focus);
+  --outline-color-focus-on-brand: var(--color-border-focus-on-brand);
 
   /* ---------- Espaçamento (px) ---------- */
   --spacing-2xs: 4px;
@@ -211,14 +218,14 @@
 /* ---------- Tipografia ---------- */
 @utility type-h1 {
   font-family: var(--font-display);
-  font-size: 3rem;
-  line-height: 3.5rem;
+  font-size: clamp(2rem, 1.35rem + 2.4vw, 3rem);
+  line-height: 1.15;
   font-weight: 800;
 }
 @utility type-h2 {
   font-family: var(--font-display);
-  font-size: 2.25rem;
-  line-height: 2.75rem;
+  font-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
   font-weight: 700;
 }
 @utility type-h3 {

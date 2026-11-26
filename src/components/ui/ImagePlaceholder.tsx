@@ -14,6 +14,9 @@ export type ImagePlaceholderProps = {
   src?: string;
   alt?: string;
   sizes?: string;
+  /** Pré-carrega imagem LCP (Next.js 16 `preload`). */
+  preload?: boolean;
+  /** Alias legado de `preload`, mantido para compatibilidade. */
   priority?: boolean;
   tone?: "subtle" | "info";
   fit?: "cover" | "contain";
@@ -27,12 +30,14 @@ export function ImagePlaceholder({
   src,
   alt,
   sizes = "100vw",
+  preload,
   priority,
   tone = "subtle",
   fit = "cover",
   compact = false,
   className,
 }: ImagePlaceholderProps) {
+  const shouldPreload = Boolean(preload || priority);
   const stageClass = fit === "contain" ? "product-stage" : tone === "info" ? "bg-info" : "bg-subtle";
 
   if (src) {
@@ -49,7 +54,7 @@ export function ImagePlaceholder({
           alt={alt ?? ""}
           fill
           sizes={sizes}
-          {...(priority ? { loading: "eager" as const, fetchPriority: "high" as const } : {})}
+          preload={shouldPreload}
           className={
             fit === "contain"
               ? cn(

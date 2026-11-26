@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCta } from "@/components/FinalCta";
-import { CAPS } from "@/components/home/EditorialTitle";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductCard } from "@/components/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { getDestaques, destaquesTexto as t } from "@/content/destaques";
 import { produtoHref } from "@/content/products";
-import { cn } from "@/lib/cn";
 import { openGraphBase, siteUrl } from "@/lib/seo";
 
 const CAMINHO = "/produtos/destaques";
@@ -67,13 +65,9 @@ export default function DestaquesPage() {
 
           <Link
             href="/produtos"
-            className={cn(
-              "hm-btn inline-flex min-h-11 items-center gap-xs self-start rounded-md border border-brand bg-page px-lg py-sm text-primary",
-              CAPS,
-            )}
+            className="hm-btn inline-flex min-h-11 items-center self-start rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary"
           >
-            <span>Ver catálogo completo</span>
-            <span aria-hidden="true">→</span>
+            Ver catálogo completo
           </Link>
         </Container>
       </section>

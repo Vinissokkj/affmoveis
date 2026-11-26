@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CAPS } from "@/components/home/EditorialTitle";
 import { cn } from "@/lib/cn";
 
 /**
@@ -43,7 +42,7 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
     <div className="flex flex-col gap-lg">
       <div className="flex flex-col gap-md sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-col gap-xs">
-          <span id="descritivo-tamanho" className={cn("text-secondary", CAPS)}>
+          <span id="descritivo-tamanho" className="text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
             Tamanho
           </span>
           <div role="group" aria-labelledby="descritivo-tamanho" className="flex flex-wrap gap-xs">
@@ -54,7 +53,7 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
                 aria-pressed={o.slug === atual.slug}
                 onClick={() => escolher(o.slug)}
                 className={cn(
-                  "min-h-11 rounded-md border px-lg py-sm type-body-strong transition-colors duration-300",
+                  "min-h-11 cursor-pointer rounded-md border px-lg py-sm type-body-strong transition-colors duration-300",
                   o.slug === atual.slug
                     ? "border-brand bg-brand text-on-brand"
                     : "border-sky bg-page text-primary hover:border-brand hover:bg-sky",
@@ -71,17 +70,14 @@ export function DescritivoTecnico({ opcoes }: { opcoes: DescritivoOpcao[] }) {
               type="button"
               aria-pressed={completo}
               onClick={() => setCompleto((c) => !c)}
-              className={cn(
-                "min-h-11 rounded-md border border-sky bg-page px-lg py-sm text-primary hover:border-brand hover:bg-sky",
-                CAPS,
-              )}
+              className="min-h-11 cursor-pointer rounded-md border border-sky bg-page px-lg py-sm text-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-sky"
             >
               {completo ? "Ver resumo" : "Ver descritivo completo"}
             </button>
             <button
               type="button"
               onClick={copiar}
-              className={cn("min-h-11 rounded-md border border-brand bg-page px-lg py-sm text-primary", CAPS)}
+              className="min-h-11 cursor-pointer rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary transition-colors hover:bg-sky"
             >
               Copiar descritivo completo
             </button>

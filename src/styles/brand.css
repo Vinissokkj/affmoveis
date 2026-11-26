@@ -172,16 +172,6 @@
   background-repeat: repeat, no-repeat, no-repeat;
   background-position: 0 0, 0% 0, 0 0;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .brand-strip {
-    animation: brand-glow 18s ease-in-out infinite alternate;
-  }
-  @keyframes brand-glow {
-    to {
-      background-position: 0 0, 100% 0, 0 0;
-    }
-  }
-}
 
 /* ---------- Seção azul-céu suave com topo diagonal (fundo e divisor) ---------- */
 .brand-section-sky {

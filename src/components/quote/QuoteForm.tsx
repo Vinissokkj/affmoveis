@@ -22,6 +22,16 @@ import {
 } from "@/lib/validacao";
 import { whatsappUrl } from "@/lib/whatsapp";
 
+const ROTULOS_CAMPOS: Record<CampoValidado, string> = {
+  nome: "Nome e cargo",
+  orgao: "Órgão, escola ou razão social",
+  cnpj: "CNPJ",
+  cidade: "Cidade / UF",
+  email: "E-mail corporativo ou institucional",
+  telefone: "Telefone / WhatsApp",
+  lgpd: "Concordância LGPD",
+};
+
 /**
  * Formulário "Seus dados" integrado ao layout limpo de checkout (referência Pattern).
  * Campos exatamente os do design (LGPD: nada além disso). Só o nº da ata é opcional.
@@ -121,8 +131,11 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
   const campo = (nome: CampoValidado) => ({
     error: erros[nome],
     onBlur: () => sair(nome),
+    required: true as const,
     "aria-required": true as const,
   });
+
+  const camposComErro = ordemCampos.filter((c) => erros[c]);
 
   return (
     <form
@@ -131,20 +144,37 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
       aria-labelledby="seus-dados-titulo"
       className="flex flex-col gap-md print:hidden"
     >
-      <div className="flex items-center justify-between border-b border-sky pb-sm">
+      <div className="flex flex-wrap items-center justify-between gap-xs border-b border-sky pb-sm">
         <h2 id="seus-dados-titulo" className="font-sans text-xl font-extrabold text-brand-deep">
           Dados para emissão da proposta
         </h2>
-        <span className="type-caption text-secondary">Campos obrigatórios</span>
+        <span className="type-caption text-secondary">Campos com * são obrigatórios</span>
       </div>
 
       {resumoErro && (
         <div
           role="alert"
-          className="flex items-center gap-xs rounded-md border border-error/30 bg-page px-md py-sm type-body-sm text-error"
+          className="flex flex-col gap-xs rounded-md border border-error bg-page px-md py-sm type-body-sm text-error"
         >
-          <span aria-hidden="true" className="font-bold">!</span>
-          <span>{resumoErro}</span>
+          <p className="flex items-center gap-xs font-semibold">
+            <span aria-hidden="true">!</span>
+            <span>{resumoErro}</span>
+          </p>
+          {camposComErro.length > 0 && (
+            <ul className="list-disc pl-lg text-primary">
+              {camposComErro.map((c) => (
+                <li key={c}>
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById(`orc-${c}`)?.focus()}
+                    className="cursor-pointer text-left font-medium text-error underline-offset-2 hover:underline"
+                  >
+                    {ROTULOS_CAMPOS[c]}: {erros[c]}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -289,14 +319,14 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
           <button
             type="button"
             onClick={() => enviar("email")}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-sky"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-sky"
           >
             Enviar por e-mail
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-medium text-secondary transition-colors hover:border-brand hover:bg-sky hover:text-primary"
+            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-medium text-secondary transition-colors hover:border-brand hover:bg-sky hover:text-primary"
           >
             Baixar PDF
           </button>
@@ -304,10 +334,9 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
 
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center justify-center gap-xs rounded-md bg-action px-xl py-sm type-button text-on-action shadow-xs transition-colors hover:bg-action-hover hover:text-on-action-hover"
+          className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-action px-xl py-sm type-button text-on-action shadow-xs transition-colors hover:bg-action-hover hover:text-on-action-hover"
         >
-          <span>Enviar orçamento</span>
-          <span aria-hidden="true">→</span>
+          Enviar orçamento pelo WhatsApp
         </button>
       </div>
 

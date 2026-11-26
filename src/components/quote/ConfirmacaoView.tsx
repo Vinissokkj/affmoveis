@@ -87,9 +87,10 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
                     href={reenvio}
                     target={envio.canal === "whatsapp" ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="font-semibold text-link underline"
+                    className="inline-flex min-h-11 items-center font-semibold text-link underline"
                   >
                     Clique aqui para enviar novamente
+                    {envio.canal === "whatsapp" && <span className="sr-only"> (abre em nova aba)</span>}
                   </a>
                 </div>
               )}
@@ -98,7 +99,7 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-brand-deep"
+                  className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-brand px-xl py-sm type-button text-on-brand transition-colors hover:bg-brand-deep"
                 >
                   Baixar resumo em PDF
                 </button>
@@ -112,13 +113,13 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
             </div>
 
             <div className="flex flex-wrap items-center gap-x-lg gap-y-xs border-t border-sky pt-md type-body-sm print:hidden">
-              <Link href="/privacidade" className="text-link hover:underline">
+              <Link href="/privacidade" className="inline-flex min-h-11 items-center text-link hover:underline">
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className="text-link hover:underline">
+              <Link href="/orgaos-publicos" className="inline-flex min-h-11 items-center text-link hover:underline">
                 Compras públicas
               </Link>
-              <Link href="/contato" className="text-link hover:underline">
+              <Link href="/contato" className="inline-flex min-h-11 items-center text-link hover:underline">
                 Falar com o comercial
               </Link>
             </div>

@@ -2,7 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { MainNav } from "@/components/MainNav";
 import { Container } from "@/components/ui/Container";
-import { empresa, navPrincipal } from "@/content/site";
+import { empresa, type NavLink } from "@/content/site";
+
+const navExpandida: NavLink[] = [
+  { label: "Produtos", href: "/produtos" },
+  { label: "Órgãos Públicos", href: "/orgaos-publicos" },
+  { label: "Qualidade", href: "/qualidade" },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Contato", href: "/contato" },
+];
 
 /**
  * Header — Barra branca com a logo sobre um bloco azul-céu em corte diagonal
@@ -29,11 +37,11 @@ export function Header() {
             alt="AFF Móveis Escolares"
             width={132}
             height={67}
-            loading="eager"
+            preload
             className="site-logo h-10 w-auto sm:h-11"
           />
         </Link>
-        <MainNav links={navPrincipal} />
+        <MainNav links={navExpandida} />
       </Container>
     </header>
   );

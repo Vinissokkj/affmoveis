@@ -30,7 +30,7 @@ export function ProductGallery({
   const vista = atual === null ? principal : reais[atual];
 
   return (
-    <div data-reveal="up" className="flex flex-col gap-sm lg:w-[640px] lg:shrink-0">
+    <div className="flex flex-col gap-sm lg:w-[640px] lg:shrink-0">
       <div
         key={atual ?? "principal"}
         className="hm-swap overflow-hidden rounded-lg border border-sky bg-sky p-2xs shadow-card-blue"
@@ -56,7 +56,7 @@ export function ProductGallery({
                 aria-pressed={atual === i}
                 aria-label={`Ver foto: ${v.rotulo}`}
                 className={cn(
-                  "group relative flex h-20 w-full items-center justify-center overflow-hidden rounded-md border p-2xs text-center type-caption text-secondary transition-all duration-300",
+                  "group relative flex h-20 min-h-11 min-w-11 w-full cursor-pointer items-center justify-center overflow-hidden rounded-md border p-2xs text-center type-caption text-secondary transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--color-border-focus)]",
                   atual === i
                     ? "border-brand bg-page shadow-[inset_0_0_0_1px_var(--color-border-brand)]"
                     : "border-sky bg-page hover:border-brand/60 hover:bg-sky",

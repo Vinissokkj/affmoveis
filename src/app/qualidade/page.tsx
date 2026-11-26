@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { FinalCta } from "@/components/FinalCta";
-import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
+import { Eyebrow } from "@/components/home/EditorialTitle";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { qualidade } from "@/content/institucional";
 import { coresEstrutura, coresResinaAdulto, coresResinaInfantil, coresTampo } from "@/content/products";
-import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -40,7 +39,6 @@ export default function QualidadePage() {
 
       <Section
         id="processo"
-        numero="01"
         eyebrow={qualidade.processo.eyebrow}
         title={qualidade.processo.titulo}
         className="scroll-mt-24"
@@ -56,7 +54,7 @@ export default function QualidadePage() {
               className="object-cover"
             />
           </figure>
-          <p data-reveal="up" className="type-body-lg text-secondary lg:col-span-7">
+          <p className="type-body-lg text-secondary lg:col-span-7">
             Do corte inicial de tubos e chapas até a pintura eletrostática e a conferência de montagem, todas as
             etapas acontecem sob controle interno para assegurar padronização entre lotes escolares e contratos
             públicos.
@@ -68,7 +66,6 @@ export default function QualidadePage() {
       <Section
         id="materiais"
         tone="subtle"
-        numero="02"
         eyebrow={qualidade.especificacoes.eyebrow}
         title={qualidade.especificacoes.titulo}
         className="scroll-mt-24"
@@ -82,19 +79,15 @@ export default function QualidadePage() {
         id="tamanhos"
         tone="page"
         spacing="md"
-        numero="06"
         eyebrow="Ergonomia por faixa etária"
         title={qualidade.tamanhos.titulo}
         className="scroll-mt-24"
       >
         <div className="flex flex-col gap-md">
-          <p data-reveal="up" className="type-body text-secondary">
+          <p className="type-body text-secondary">
             {qualidade.tamanhos.nota}
           </p>
-          <div
-            data-reveal="up"
-            className="brand-surface overflow-x-auto p-sm md:p-lg"
-          >
+          <div className="brand-surface overflow-x-auto p-sm md:p-lg">
             <table className="w-full min-w-[560px] border-collapse text-left type-body">
               <caption className="sr-only">{qualidade.tamanhos.titulo}</caption>
               <thead>
@@ -115,7 +108,7 @@ export default function QualidadePage() {
               <tbody>
                 {(["mesa", "cadeira"] as const).map((linha) => (
                   <tr key={linha} className="border-b border-sky last:border-b-0">
-                    <th scope="row" className={cn("px-xs py-sm text-brand-deep", CAPS)}>
+                    <th scope="row" className="px-xs py-sm text-sm font-semibold text-brand-deep">
                       {linha === "mesa" ? "Mesa" : "Cadeira"}
                     </th>
                     {qualidade.tamanhos[linha].map((v, i) => (
@@ -137,7 +130,6 @@ export default function QualidadePage() {
       <Section
         id="sustentabilidade"
         tone="subtle"
-        numero="03"
         eyebrow={qualidade.sustentabilidade.eyebrow}
         title={qualidade.sustentabilidade.titulo}
         className="scroll-mt-24"
@@ -149,12 +141,11 @@ export default function QualidadePage() {
         id="acabamento"
         tone="page"
         spacing="md"
-        numero="04"
         eyebrow={qualidade.acabamento.eyebrow}
         title={qualidade.acabamento.titulo}
         className="scroll-mt-24"
       >
-        <p data-reveal="up" className="max-w-[820px] type-body-lg text-secondary">
+        <p className="max-w-[820px] type-body-lg text-secondary">
           {qualidade.acabamento.texto}
         </p>
       </Section>
@@ -162,7 +153,6 @@ export default function QualidadePage() {
       <Section
         id="cores"
         tone="subtle"
-        numero="05"
         eyebrow={qualidade.cores.eyebrow}
         title={qualidade.cores.titulo}
         className="scroll-mt-24"
@@ -171,10 +161,9 @@ export default function QualidadePage() {
           {paletas.map((p) => (
             <div
               key={p.titulo}
-              data-reveal="up"
               className="brand-surface flex flex-col gap-sm p-lg"
             >
-              <h3 className={cn("text-brand-deep", CAPS)}>
+              <h3 className="text-sm font-semibold text-brand-deep">
                 {p.titulo} ({p.cores.length})
               </h3>
               <ul className="flex flex-wrap gap-sm" aria-label={`Paleta: ${p.titulo}`}>
@@ -199,12 +188,9 @@ export default function QualidadePage() {
       </Section>
 
       <Section id="garantia" spacing="md" className="scroll-mt-24">
-        <div
-          data-reveal="up"
-          className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl"
-        >
+        <div className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl">
           <div className="flex flex-col gap-xs">
-            <Eyebrow numero="07">Cobertura</Eyebrow>
+            <Eyebrow>Cobertura</Eyebrow>
             <h2 className="type-display text-2xl text-brand-deep">{qualidade.garantia.titulo}</h2>
             <p className="type-body text-secondary">{qualidade.garantia.texto}</p>
           </div>

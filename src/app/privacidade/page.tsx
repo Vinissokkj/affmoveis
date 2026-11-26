@@ -17,17 +17,12 @@ export const metadata: Metadata = {
   openGraph: { ...openGraphBase, title: "Política de privacidade — AFFMOVEIS", description: privacidade.descricao, url: "/privacidade" },
 };
 
-function Bloco({ id, numero, titulo, children }: { id: string; numero: string; titulo: string; children: ReactNode }) {
+function Bloco({ id, titulo, children }: { id: string; titulo: string; children: ReactNode }) {
   return (
     <section
       aria-labelledby={id}
-      data-reveal="up"
       className="brand-surface brand-card-bar flex flex-col gap-sm p-lg md:p-xl"
     >
-      <div className="flex items-center justify-between gap-sm border-b border-sky pb-xs">
-        <span className={cn("text-brand-deep tabular-nums", CAPS)}>Seção {numero}</span>
-        <span aria-hidden="true" className="h-[2px] w-6 bg-accent" />
-      </div>
       <h2 id={id} className="font-sans text-xl font-bold text-brand-deep">
         {titulo}
       </h2>
@@ -58,13 +53,13 @@ export default function PrivacidadePage() {
           <div className="flex max-w-[820px] flex-col gap-lg">
             <p className={cn("text-brand-deep/75", CAPS)}>Última atualização: {privacidade.atualizacao}.</p>
 
-            <Bloco id="controlador" numero="01" titulo="1. Quem é o controlador dos dados">
+            <Bloco id="controlador" titulo="1. Quem é o controlador dos dados">
               <p>
                 {empresa.razaoSocial} ({empresa.nome}), CNPJ {exibir(empresa.cnpj)}.
               </p>
             </Bloco>
 
-            <Bloco id="dados" numero="02" titulo="2. Quais dados coletamos">
+            <Bloco id="dados" titulo="2. Quais dados coletamos">
               <p>
                 O site só coleta dados pessoais no formulário do <Link href="/orcamento" className="text-link underline hover:text-brand">Meu Orçamento</Link>, e apenas quando você decide enviar a solicitação:
               </p>
@@ -78,7 +73,7 @@ export default function PrivacidadePage() {
               <p>Não usamos cookies de publicidade nem ferramentas de rastreamento ou estatística de navegação.</p>
             </Bloco>
 
-            <Bloco id="finalidade" numero="03" titulo="3. Para que usamos e base legal">
+            <Bloco id="finalidade" titulo="3. Para que usamos e base legal">
               <p>
                 Os dados são usados somente para responder à sua solicitação de orçamento e entrar em contato sobre ela. A base
                 legal é o seu consentimento, dado na caixa de concordância do formulário (art. 7º, I, da LGPD), e a execução de
@@ -86,7 +81,7 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="envio" numero="04" titulo="4. Como os dados chegam até nós">
+            <Bloco id="envio" titulo="4. Como os dados chegam até nós">
               <p>
                 O site não guarda os dados do formulário em servidor. Ao enviar, você escolhe o canal: o WhatsApp ou o seu
                 programa de e-mail é aberto com a mensagem pronta, e o envio acontece por esse serviço, sujeito também às
@@ -99,7 +94,7 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="armazenamento" numero="05" titulo="5. Armazenamento e prazo de guarda">
+            <Bloco id="armazenamento" titulo="5. Armazenamento e prazo de guarda">
               <p>
                 O site não armazena os dados do seu pedido de orçamento. Ao enviar, a mensagem segue pelo WhatsApp ou pelo
                 e-mail comercial da {empresa.nome}, e é nesses canais que ela fica guardada. No seu navegador ficam apenas os
@@ -116,11 +111,11 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="compartilhamento" numero="06" titulo="6. Compartilhamento">
+            <Bloco id="compartilhamento" titulo="6. Compartilhamento">
               <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
             </Bloco>
 
-            <Bloco id="direitos" numero="07" titulo="7. Seus direitos">
+            <Bloco id="direitos" titulo="7. Seus direitos">
               <p>Conforme o art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
               <ul>
                 <li>confirmação de que tratamos seus dados e acesso a eles;</li>
@@ -131,17 +126,17 @@ export default function PrivacidadePage() {
               </ul>
             </Bloco>
 
-            <Bloco id="contato-privacidade" numero="08" titulo="8. Como falar conosco sobre privacidade">
+            <Bloco id="contato-privacidade" titulo="8. Como falar conosco sobre privacidade">
               <p>
                 Para exercer seus direitos ou tirar dúvidas sobre privacidade, use o e-mail{" "}
                 <a href={`mailto:${exibir(contato.email)}`} className="text-link underline hover:text-brand">
                   {exibir(contato.email)}
                 </a>{" "}
-                ou o telefone {exibir(contato.telefone)}.
+                ou os telefones {contato.telefones.join(", ")}.
               </p>
             </Bloco>
 
-            <Bloco id="alteracoes" numero="09" titulo="9. Alterações nesta política">
+            <Bloco id="alteracoes" titulo="9. Alterações nesta política">
               <p>Esta política pode ser atualizada. A data da última atualização fica sempre no topo desta página.</p>
             </Bloco>
           </div>

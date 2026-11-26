@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { CAPS } from "@/components/home/EditorialTitle";
 import { Button } from "@/components/ui/Button";
 import type { NavLink } from "@/content/site";
 import { cn } from "@/lib/cn";
@@ -66,7 +65,7 @@ export function MainNav({ links }: MainNavProps) {
     <div className="flex items-center gap-xs lg:contents">
       {/* Menu desktop */}
       <nav aria-label="Principal" className="hidden lg:block">
-        <ul className="flex items-center gap-lg xl:gap-xl">
+        <ul className="flex items-center gap-md xl:gap-lg">
           {links.map((link) => (
             <li key={link.href}>
               <Link
@@ -74,9 +73,8 @@ export function MainNav({ links }: MainNavProps) {
                 onClick={onLinkClick(link.href)}
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
                 className={cn(
-                  "site-nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-brand-deep transition-colors hover:text-link",
+                  "site-nav-link relative inline-flex min-h-11 items-center whitespace-nowrap text-sm font-semibold text-brand-deep transition-colors hover:text-link aria-[current=page]:text-link",
                   "after:absolute after:inset-x-0 after:bottom-2 after:h-[2px] after:origin-left after:scale-x-0 after:bg-accent-sky after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100",
-                  CAPS,
                 )}
               >
                 {link.label}
@@ -90,10 +88,7 @@ export function MainNav({ links }: MainNavProps) {
         href="/orcamento"
         variant="tertiary"
         aria-label={quoteLabel}
-        className={cn(
-          "site-quote-btn hm-btn shrink-0 rounded-sm border border-brand bg-brand px-md py-xs text-on-brand [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]",
-          CAPS,
-        )}
+        className="site-quote-btn hm-btn shrink-0 rounded-sm border border-brand bg-brand px-md py-xs text-sm font-semibold text-on-brand [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]"
       >
         <span className="hidden sm:inline">Orçamento ({quoteCount})</span>
         <span className="sm:hidden">Orç. ({quoteCount})</span>
@@ -123,6 +118,14 @@ export function MainNav({ links }: MainNavProps) {
         </svg>
       </button>
 
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 top-[var(--header-h)] z-10 bg-brand-darker/40 lg:hidden"
+        />
+      )}
+
       <nav
         id={panelId}
         aria-label="Principal (celular)"
@@ -130,24 +133,17 @@ export function MainNav({ links }: MainNavProps) {
         className="absolute inset-x-0 top-full z-20 border-b border-sky bg-gradient-to-b from-sky-soft to-sky shadow-card-hover lg:hidden"
       >
         <ul className="mx-auto box-content max-w-site px-md py-sm md:px-xl">
-          {links.map((link, i) => (
+          {links.map((link) => (
             <li key={link.href} className="border-b border-brand/20 last:border-b-0">
               <Link
                 href={link.href}
                 onClick={onLinkClick(link.href)}
                 aria-current={isActive(pathname, link.href) ? "page" : undefined}
-                className="flex min-h-12 items-center justify-between gap-md py-sm text-brand-deep transition-colors hover:text-link aria-[current=page]:text-link"
+                className="flex min-h-12 items-center justify-between gap-md py-sm text-base font-semibold text-brand-deep transition-colors hover:text-link aria-[current=page]:text-link"
               >
-                <span className="flex items-center gap-md">
-                  <span className={cn("text-link tabular-nums", CAPS)}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-sans text-base font-bold tracking-[0.02em] text-brand-deep">
-                    {link.label}
-                  </span>
-                </span>
+                <span>{link.label}</span>
                 <span aria-hidden="true" className="text-secondary">
-                  →
+                  ›
                 </span>
               </Link>
             </li>

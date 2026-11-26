@@ -1,5 +1,4 @@
-import { contarPartes, SplitText } from "@/components/home/SplitText";
-import { tituloCompleto, type TituloEditorial } from "@/content/home";
+import type { TituloEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 /** Produto resumido para as vitrines da Home (dados vêm de src/content/products.ts). */
@@ -12,14 +11,12 @@ export type VitrineItem = {
   alt: string;
 };
 
-/** Classe dos rótulos pequenos em maiúsculas (eyebrows, botões, legendas). */
-export const CAPS = "text-[0.6875rem] font-semibold uppercase tracking-[0.22em]";
+/** Classe dos rótulos pequenos em maiúsculas (eyebrows, códigos, legendas). */
+export const CAPS = "text-xs font-semibold uppercase tracking-[0.06em]";
 
 /**
  * Título de seção em três partes (antes + trecho em destaque + depois), em type-display (frase normal),
- * com o destaque sobre marcador amarelo (.brand-mark) e as palavras
- * subindo em cascata quando o título entra na tela. O texto inteiro fica em um
- * <span className="sr-only"> para leitores de tela.
+ * com o destaque sobre marcador amarelo (.brand-mark).
  */
 export function EditorialTitle({
   as: Tag = "h2",
@@ -37,23 +34,18 @@ export function EditorialTitle({
   /** Sobre fundo azul escuro: texto branco; o destaque amarelo vira texto marinho. */
   onBrand?: boolean;
 }) {
-  const n1 = contarPartes(titulo.antes);
-  const n2 = contarPartes(titulo.italico);
   return (
-    <Tag id={id} data-reveal="split" className={cn("type-display", onBrand ? "text-on-brand" : "text-brand-deep", className)}>
-      <span className="sr-only">{tituloCompleto(titulo)}</span>
-      <SplitText texto={titulo.antes} />{" "}
-      <SplitText
-        texto={titulo.italico}
-        inicio={n1}
-        className={cn("brand-mark", onBrand && "text-brand-deep", italicClassName)}
-      />{" "}
-      <SplitText texto={titulo.depois} inicio={n1 + n2} />
+    <Tag id={id} className={cn("type-display", onBrand ? "text-on-brand" : "text-brand-deep", className)}>
+      {titulo.antes ? `${titulo.antes} ` : null}
+      <span className={cn("brand-mark", onBrand && "text-brand-deep", italicClassName)}>
+        {titulo.italico}
+      </span>
+      {titulo.depois ? ` ${titulo.depois}` : null}
     </Tag>
   );
 }
 
-/** Rótulo de cena: "03 — Diferenciais técnicos" + traço azul que se desenha. */
+/** Rótulo de cena: "03 — Diferenciais técnicos". */
 export function Eyebrow({
   numero,
   children,
@@ -67,7 +59,6 @@ export function Eyebrow({
 }) {
   return (
     <p
-      data-reveal="fade"
       className={cn(
         "flex items-center gap-md",
         CAPS,
@@ -77,7 +68,6 @@ export function Eyebrow({
     >
       {numero && <span className="tabular-nums">{numero}</span>}
       <span
-        data-reveal="line"
         aria-hidden="true"
         className="block h-1 w-8 bg-accent"
       />
@@ -88,7 +78,7 @@ export function Eyebrow({
 
 /** Link de texto com traço que se estende no hover. */
 export const LINK_TRACO =
-  "group inline-flex min-h-11 items-center gap-sm " + CAPS + " transition-colors";
+  "group inline-flex min-h-11 items-center gap-sm text-sm font-semibold transition-colors";
 
 export function Traco({ className }: { className?: string }) {
   return (

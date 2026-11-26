@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Eyebrow } from "@/components/home/EditorialTitle";
-import { SplitText } from "@/components/home/SplitText";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 
@@ -91,11 +90,9 @@ export function SectionHeading({
       {eyebrow && <Eyebrow numero={numero} onBrand={onBrand}>{eyebrow}</Eyebrow>}
       <h2
         id={id}
-        data-reveal="split"
         className={cn("type-display", onBrand ? "text-on-brand" : "text-brand-deep")}
       >
-        <span className="sr-only">{title}</span>
-        <SplitText texto={title} />
+        {title}
       </h2>
     </div>
   );

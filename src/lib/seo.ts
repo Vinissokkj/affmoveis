@@ -50,6 +50,11 @@ export function organizationJsonLd() {
     description: `Indústria de mobiliário escolar e institucional, fabricante desde ${empresa.fundacao}.`,
     foundingDate: "1986",
     ...(isPendente(contato.telefone) ? {} : { telephone: contato.telefone }),
+    contactPoint: contato.telefones.map((telefone) => ({
+      "@type": "ContactPoint",
+      telephone: `+55${telefone.replace(/\D/g, "")}`,
+      contactType: "sales",
+    })),
     ...(isPendente(contato.email) ? {} : { email: contato.email }),
     ...(isPendente(empresa.cnpj) ? {} : { taxID: empresa.cnpj }),
   };

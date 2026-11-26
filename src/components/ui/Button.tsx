@@ -64,6 +64,8 @@ export function Button({ variant, fullWidth, className, children, ...rest }: But
     const { href, ...anchorProps } = rest as Omit<ButtonAsLink, keyof CommonProps>;
     if (isExternal(href)) {
       const external = href.startsWith("http");
+      const opensNewTab =
+        anchorProps.target === "_blank" || (external && anchorProps.target === undefined);
       return (
         <a
           href={href}
@@ -72,12 +74,15 @@ export function Button({ variant, fullWidth, className, children, ...rest }: But
           {...anchorProps}
         >
           {children}
+          {opensNewTab && <span className="sr-only"> (abre em nova aba)</span>}
         </a>
       );
     }
+    const opensNewTab = anchorProps.target === "_blank";
     return (
       <Link href={href} className={classes} {...anchorProps}>
         {children}
+        {opensNewTab && <span className="sr-only"> (abre em nova aba)</span>}
       </Link>
     );
   }

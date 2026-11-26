@@ -33,12 +33,15 @@ export function InputField({
   const hintId = hint ? `${inputId}-hint` : undefined;
   const errorId = error ? `${inputId}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const isRequired = Boolean(
+    required || rest["aria-required"] === true || rest["aria-required"] === "true",
+  );
 
   return (
     <div className={cn("flex flex-col gap-2xs", containerClassName)}>
       <label htmlFor={inputId} className="type-body-sm text-primary">
         {label}
-        {required && (
+        {isRequired && (
           <span aria-hidden="true" className="text-error">
             {" "}
             *

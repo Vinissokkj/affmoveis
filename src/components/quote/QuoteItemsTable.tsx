@@ -87,7 +87,7 @@ export function QuoteItemsTable({
           return (
             <div
               key={item.id}
-              className="group flex flex-col gap-sm rounded-lg border border-transparent p-xs transition-colors hover:border-sky hover:bg-page sm:flex-row sm:items-center sm:justify-between"
+              className="group flex min-w-0 flex-col gap-sm rounded-lg border border-sky/60 bg-page/70 p-sm transition-colors hover:border-sky hover:bg-page sm:border-transparent sm:bg-transparent sm:p-xs"
             >
               <div className="flex min-w-0 items-center gap-md">
                 {/* Miniatura com badge numérico circular no canto superior direito */}
@@ -114,10 +114,10 @@ export function QuoteItemsTable({
                 </div>
 
                 {/* Descrição do item */}
-                <div className="flex min-w-0 flex-col gap-0.5">
+                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <Link
                     href={`/produtos/${item.slug}`}
-                    className="truncate type-body-strong text-primary transition-colors hover:text-link hover:underline"
+                    className="line-clamp-2 type-body-strong text-primary transition-colors hover:text-link hover:underline sm:truncate"
                   >
                     {item.nome}
                   </Link>
@@ -128,8 +128,8 @@ export function QuoteItemsTable({
                 </div>
               </div>
 
-              {/* Controles de quantidade e remoção à direita */}
-              <div className="flex shrink-0 items-center justify-between gap-sm pl-[4.75rem] sm:justify-end sm:pl-0">
+              {/* Controles de quantidade e remoção */}
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-sm border-t border-sky/60 pt-sm sm:justify-end sm:border-t-0 sm:pt-0">
                 <QuantityStepper
                   compact
                   value={item.quantidade}
@@ -139,7 +139,7 @@ export function QuoteItemsTable({
                 <button
                   type="button"
                   onClick={() => orcamento.remover(item.id)}
-                  className="inline-flex min-h-9 items-center rounded-md px-xs type-caption font-medium text-secondary transition-colors hover:bg-page hover:text-error"
+                  className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-md px-sm text-sm font-medium text-secondary transition-colors hover:bg-sky-soft hover:text-error"
                   aria-label={`Remover ${item.nome} do orçamento`}
                 >
                   Remover
@@ -156,7 +156,7 @@ export function QuoteItemsTable({
           <button
             type="button"
             onClick={rolarMais}
-            className="pointer-events-auto inline-flex items-center gap-xs rounded-full bg-brand/90 px-md py-1.5 type-caption font-medium text-on-brand shadow-card-hover backdrop-blur-xs transition-transform hover:scale-105"
+            className="pointer-events-auto inline-flex min-h-11 cursor-pointer items-center gap-xs rounded-full bg-brand/95 px-md py-xs text-sm font-medium text-on-brand shadow-card-hover backdrop-blur-xs transition-transform hover:scale-105"
           >
             <span>Rolar para ver mais itens</span>
             <span aria-hidden="true">↓</span>

@@ -42,8 +42,8 @@ export function QuantityStepper({
   };
 
   const celula = cn(
-    "flex size-12 shrink-0 items-center justify-center type-body-strong text-primary hover:bg-sky focus-visible:bg-sky disabled:cursor-not-allowed disabled:opacity-40",
-    compact && "md:h-10 md:w-9",
+    "flex size-12 min-h-11 min-w-11 shrink-0 items-center justify-center type-body-strong text-primary hover:bg-sky focus-visible:bg-sky disabled:cursor-not-allowed disabled:opacity-40",
+    compact && "md:size-11",
   );
 
   return (
@@ -74,7 +74,7 @@ export function QuantityStepper({
         }}
         className={cn(
           "h-12 w-18 bg-transparent text-center type-body-strong text-primary",
-          compact && "md:h-10 md:w-14",
+          compact && "md:h-11 md:w-14",
         )}
       />
       <button

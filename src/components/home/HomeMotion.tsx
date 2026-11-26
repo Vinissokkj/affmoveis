@@ -128,64 +128,17 @@ export function HomeMotion() {
       };
     }
 
-    // ---------- 2. Revelação (leituras em lote antes das escritas no DOM) ----------
-    const alvosPorObservado = new Map<Element, HTMLElement[]>();
-    const registrados = new WeakSet<HTMLElement>();
-
-    const observadorReveal = new IntersectionObserver(
-      (entradas) => {
-        for (const entrada of entradas) {
-          if (!entrada.isIntersecting) continue;
-          for (const alvoEl of alvosPorObservado.get(entrada.target) ?? []) {
-            alvoEl.setAttribute("data-in", "");
-          }
-          alvosPorObservado.delete(entrada.target);
-          observadorReveal.unobserve(entrada.target);
-        }
-      },
-      { threshold: 0.01, rootMargin: "0px 0px -1% 0px" },
-    );
-
-    const registrarLoteReveal = (elementos: Iterable<HTMLElement>) => {
-      const pendentes: HTMLElement[] = [];
-      for (const el of elementos) {
-        if (registrados.has(el) || el.hasAttribute("data-in")) continue;
-        registrados.add(el);
-        pendentes.push(el);
-      }
-      if (pendentes.length === 0) return;
-
-      // 1) Fase de leitura única (evita layout thrashing quando muitos nós entram via filtro)
-      const limiteVisivel = window.innerHeight * 0.98;
-      const visiveisAgora: HTMLElement[] = [];
-      const observarDepois: HTMLElement[] = [];
-      for (const el of pendentes) {
-        const r = el.getBoundingClientRect();
-        if (r.top < limiteVisivel && r.bottom > 0) {
-          visiveisAgora.push(el);
-        } else {
-          observarDepois.push(el);
-        }
-      }
-
-      // 2) Fase de escrita
-      for (const el of visiveisAgora) {
-        el.setAttribute("data-in", "");
-      }
-      for (const el of observarDepois) {
-        const comMascara = el.dataset.reveal?.startsWith("mask");
-        const observado = comMascara && el.parentElement ? el.parentElement : el;
-        const lista = alvosPorObservado.get(observado);
-        if (lista) lista.push(el);
-        else {
-          alvosPorObservado.set(observado, [el]);
-          observadorReveal.observe(observado);
-        }
-      }
+    // ---------- 2. Inicialização (sem esconder [data-reveal] na rolagem) ----------
+    // Toda escrita inicial em nós da página (data-offscreen, --hero-p, --scroll-p,
+    // transform do parallax) e o "on" ficam atrás de iniciar() para evitar hydration mismatch.
+    let iniciado = false;
+    const iniciar = () => {
+      if (iniciado) return;
+      iniciado = true;
+      html.dataset.homeMotion = "on";
+      if (hero) observadorOffscreen.observe(hero);
+      pedirQuadro();
     };
-
-    registrarLoteReveal(raiz.querySelectorAll<HTMLElement>("[data-reveal]"));
-    html.dataset.homeMotion = "on";
 
     // Pausa animações contínuas (traço do hero) quando fora da tela
     const observadorOffscreen = new IntersectionObserver((entradas) => {
@@ -193,7 +146,6 @@ export function HomeMotion() {
         (entrada.target as HTMLElement).toggleAttribute("data-offscreen", !entrada.isIntersecting);
       }
     });
-    if (hero) observadorOffscreen.observe(hero);
 
     // ---------- 3. Parallax ----------
     let quadro = 0;
@@ -233,25 +185,19 @@ export function HomeMotion() {
       registrarParallax(el);
     }
 
-    // Observa mudanças no DOM (filtros do catálogo, hidratação de orçamento, etc.)
+    // Observa novos elementos [data-parallax] no DOM (filtros do catálogo, etc.)
     const observadorMutacao = new MutationObserver((mutacoes) => {
-      const novosReveal: HTMLElement[] = [];
       const novosParallax: HTMLElement[] = [];
       for (const m of mutacoes) {
         for (const no of m.addedNodes) {
           if (no.nodeType !== 1 || !(no instanceof HTMLElement)) continue;
-          if (no.hasAttribute("data-reveal")) novosReveal.push(no);
           if (no.hasAttribute("data-parallax")) novosParallax.push(no);
           if (no.children.length === 0) continue;
-          for (const desc of no.querySelectorAll<HTMLElement>("[data-reveal]")) {
-            novosReveal.push(desc);
-          }
           for (const descP of no.querySelectorAll<HTMLElement>("[data-parallax]")) {
             novosParallax.push(descP);
           }
         }
       }
-      if (novosReveal.length > 0) registrarLoteReveal(novosReveal);
       for (const elP of novosParallax) registrarParallax(elP);
     });
     observadorMutacao.observe(raiz, { childList: true, subtree: true });
@@ -279,6 +225,7 @@ export function HomeMotion() {
 
     function desenhar() {
       quadro = 0;
+      if (!iniciado) return;
       const y = window.scrollY;
       atualizarHeader(y);
 
@@ -327,15 +274,28 @@ export function HomeMotion() {
     window.addEventListener("scroll", aoRolar, { passive: true });
     window.addEventListener("resize", aoRedimensionar, { passive: true });
     document.addEventListener("click", aoClicar);
-    atualizarHeader();
-    pedirQuadro();
+
+    let idleId = 0;
+    let timeoutId = 0;
+    const agendar = () => {
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(iniciar, { timeout: 1000 });
+      } else {
+        timeoutId = window.setTimeout(iniciar, 200);
+      }
+    };
+    const completo = document.readyState === "complete";
+    if (completo) agendar();
+    else window.addEventListener("load", agendar, { once: true });
 
     return () => {
+      window.removeEventListener("load", agendar);
+      if (idleId && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+      window.clearTimeout(timeoutId);
       window.removeEventListener("scroll", aoRolar);
       window.removeEventListener("resize", aoRedimensionar);
       document.removeEventListener("click", aoClicar);
       if (quadro) window.cancelAnimationFrame(quadro);
-      observadorReveal.disconnect();
       observadorOffscreen.disconnect();
       observadorParallax.disconnect();
       observadorMutacao.disconnect();

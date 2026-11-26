@@ -56,21 +56,23 @@ export function HomeRail({ rotulo }: { rotulo: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none fixed top-1/2 left-lg z-30 hidden -translate-y-1/2 flex-col items-center gap-md transition-[color,opacity] duration-700 xl:flex",
+        "pointer-events-none fixed top-1/2 left-sm z-30 hidden -translate-y-1/2 flex-col items-center gap-md rounded-full border px-2 py-md backdrop-blur-md shadow-floor transition-[color,background-color,border-color,opacity] duration-500 xl:flex",
         oculta && "opacity-0",
-        escuro ? "text-on-brand" : "text-primary",
+        escuro
+          ? "border-on-brand/15 bg-brand-deep/85 text-on-brand"
+          : "border-default bg-page/90 text-primary",
       )}
     >
-      <span className="type-caption font-semibold tracking-[0.2em] tabular-nums">
+      <span className="text-xs font-semibold tracking-[0.14em] tabular-nums">
         {numero(cena + 1)}
       </span>
-      <span className="relative block h-24 w-px bg-current/25">
+      <span className="relative block h-20 w-px bg-current/25">
         <span className="hm-rail-fill absolute inset-0 bg-current" />
       </span>
-      <span className="type-caption tracking-[0.2em] tabular-nums opacity-60">
+      <span className="text-xs tracking-[0.14em] tabular-nums opacity-80">
         {total > 0 ? numero(total) : ""}
       </span>
-      <span className="mt-xs rotate-180 type-caption tracking-[0.28em] uppercase opacity-80 [writing-mode:vertical-rl]">
+      <span className="mt-2xs rotate-180 text-xs font-semibold tracking-[0.16em] uppercase opacity-90 [writing-mode:vertical-rl]">
         {rotulo}
       </span>
     </div>

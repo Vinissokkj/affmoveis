@@ -34,13 +34,13 @@ export function Footer() {
           {/* Topo editorial do rodapé */}
           <div className="relative z-10 flex flex-col justify-between gap-lg border-b border-on-brand/20 py-xl sm:flex-row sm:items-end">
             <div className="flex flex-col gap-sm">
-              <span className="self-start rounded-md bg-page px-sm py-xs">
+              <span className="self-start rounded-lg border border-on-brand/15 bg-sky-soft px-md py-sm shadow-xs">
                 <Image
                   src="/images/logo-aff.webp"
                   alt="AFF Móveis Escolares"
                   width={132}
                   height={67}
-                  className="h-11 w-auto"
+                  className="h-10 w-auto mix-blend-multiply"
                 />
               </span>
               <div className="flex items-center gap-xs" aria-hidden="true">
@@ -52,7 +52,7 @@ export function Footer() {
           </div>
 
           {/* Colunas de navegação */}
-          <div className="grid gap-xl py-2xl sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/20">
+          <div className="grid gap-xl py-2xl sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-on-brand/20">
             {rodape.map((coluna, idx) => (
               <div
                 key={coluna.titulo}
@@ -62,18 +62,18 @@ export function Footer() {
                 )}
               >
                 <h2 className={cn("text-accent", CAPS)}>{coluna.titulo}</h2>
-                <ul className="flex flex-col gap-xs type-body-sm text-on-brand/85">
+                <ul className="flex flex-col gap-0 type-body-sm text-on-brand/85">
                   {coluna.itens.map((item) => (
                     <li key={item.label}>
                       {item.href ? (
                         <Link
                           href={item.href}
-                          className={cn("inline-flex items-center gap-xs text-on-brand", LINK)}
+                          className={cn("inline-flex min-h-11 items-center gap-xs text-on-brand", LINK)}
                         >
                           {item.label}
                         </Link>
                       ) : (
-                        <span>{item.label}</span>
+                        <span className="inline-flex min-h-9 items-center">{item.label}</span>
                       )}
                     </li>
                   ))}
@@ -83,18 +83,18 @@ export function Footer() {
           </div>
 
           {/* Linha legal */}
-          <div className="flex flex-col justify-between gap-sm border-t border-on-brand/20 py-lg type-caption text-on-brand/85 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-sm border-t border-on-brand/20 py-md type-caption text-on-brand/85 sm:flex-row sm:items-center">
             <p>
               © {empresa.nome} · {empresa.razaoSocial} · CNPJ {exibir(empresa.cnpj)}
             </p>
-            <div className="flex flex-wrap items-center gap-md">
-              <Link href="/privacidade" className={cn("text-on-brand", LINK)}>
+            <div className="flex flex-wrap items-center gap-x-md gap-y-0">
+              <Link href="/privacidade" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className={cn("text-on-brand", LINK)}>
+              <Link href="/orgaos-publicos" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
                 Órgãos públicos
               </Link>
-              <Link href="/qualidade" className={cn("text-on-brand", LINK)}>
+              <Link href="/qualidade" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
                 Padrão de qualidade
               </Link>
             </div>

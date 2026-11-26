@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { CAPS } from "@/components/home/EditorialTitle";
 import { cn } from "@/lib/cn";
 
 /**
@@ -80,8 +79,7 @@ export function ProductTabs({ tabs }: { tabs: TabItem[] }) {
             tabIndex={ativa === i ? 0 : -1}
             onClick={() => setAtiva(i)}
             className={cn(
-              "-mb-px min-h-11 shrink-0 border-b-[3px] whitespace-nowrap px-2xs py-sm transition-colors duration-300 xl:mb-0 xl:border-b-0",
-              CAPS,
+              "-mb-px min-h-11 shrink-0 cursor-pointer border-b-[3px] whitespace-nowrap px-sm py-sm text-sm font-semibold transition-colors duration-300 xl:mb-0 xl:border-b-0",
               ativa === i
                 ? "border-accent bg-sky-soft text-brand"
                 : "border-transparent text-secondary hover:bg-sky-soft hover:text-primary",

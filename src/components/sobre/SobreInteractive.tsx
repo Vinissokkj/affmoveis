@@ -134,7 +134,6 @@ const AMBIENTES: AmbienteItem[] = [
 
 type PerfilAba = {
   id: string;
-  numero: string;
   rotulo: string;
   citacao: string;
   subtitulo: string;
@@ -144,7 +143,6 @@ type PerfilAba = {
 const ABAS_PERFIL: PerfilAba[] = [
   {
     id: "parque",
-    numero: "01",
     rotulo: "Parque Fabril",
     citacao:
       "“Do corte da chapa e da dobra do tubo até a pintura epóxi-pó e a marcenaria: controlar cada etapa dentro da fábrica garante que o móvel entregue suporte anos de uso escolar.”",
@@ -157,7 +155,6 @@ const ABAS_PERFIL: PerfilAba[] = [
   },
   {
     id: "publico",
-    numero: "02",
     rotulo: "Setor Público",
     citacao:
       "“Conhecemos o rito das compras públicas: entregamos fichas técnicas claras, documentação de regularidade e mobiliário rigorosamente fiel ao termo de referência.”",
@@ -170,7 +167,6 @@ const ABAS_PERFIL: PerfilAba[] = [
   },
   {
     id: "ambiental",
-    numero: "03",
     rotulo: "Conformidade & Meio Ambiente",
     citacao:
       "“[texto institucional]”",
@@ -289,7 +285,7 @@ export function InspetorFabril() {
         </div>
       </div>
 
-      {/* Coluna Direita: Grade 2x3 de Capacidades Interativas (estilo QED) */}
+      {/* Coluna Direita: Grade 2x3 de Capacidades Interativas */}
       <div className="grid grid-cols-1 border-t border-sky sm:grid-cols-2 lg:col-span-7 lg:border-t-0">
         {CAPACIDADES.map((cap, idx) => {
           const emFoco = cap.id === ativo;
@@ -301,26 +297,21 @@ export function InspetorFabril() {
               onClick={() => setAtivo(cap.id)}
               onMouseEnter={() => setAtivo(cap.id)}
               className={cn(
-                "group flex flex-col items-start gap-sm border-b border-sky p-lg text-left transition-all duration-200 sm:odd:border-r lg:p-xl",
+                "group flex min-h-11 flex-col items-start gap-sm border-b border-sky p-lg text-left transition-all duration-200 sm:odd:border-r lg:p-xl",
                 idx >= 4 && "sm:border-b-0",
                 emFoco ? "bg-info/55" : "bg-page hover:bg-sky-soft",
               )}
             >
-              <div className="flex w-full items-center justify-between">
-                <span
-                  className={cn(
-                    "inline-flex size-10 items-center justify-center rounded-md border transition-colors",
-                    emFoco
-                      ? "border-brand bg-brand text-on-brand"
-                      : "border-sky bg-sky-soft text-brand group-hover:border-brand",
-                  )}
-                >
-                  <IconeCapacidade tipo={cap.icone} />
-                </span>
-                <span className={cn("tabular-nums", CAPS, emFoco ? "text-brand" : "text-secondary")}>
-                  0{idx + 1}
-                </span>
-              </div>
+              <span
+                className={cn(
+                  "inline-flex size-10 items-center justify-center rounded-md border transition-colors",
+                  emFoco
+                    ? "border-brand bg-brand text-on-brand"
+                    : "border-sky bg-sky-soft text-brand group-hover:border-brand",
+                )}
+              >
+                <IconeCapacidade tipo={cap.icone} />
+              </span>
 
               <h3 className="mt-xs font-sans text-lg font-bold text-brand-deep">{cap.titulo}</h3>
               <p className="type-body-sm text-secondary">{cap.descricao}</p>
@@ -333,7 +324,7 @@ export function InspetorFabril() {
 }
 
 /**
- * Seletor Interativo de Ambientes Atendidos (inspirado em "Where being wrong is expensive" do vídeo QED).
+ * Seletor Interativo de Ambientes Atendidos.
  */
 export function SeletorAmbientes() {
   const [aberto, setAberto] = useState<string>(AMBIENTES[0].id);
@@ -352,7 +343,7 @@ export function SeletorAmbientes() {
               aria-controls={painelId}
               onClick={() => setAberto(ativo ? "" : amb.id)}
               className={cn(
-                "flex w-full flex-col gap-xs py-lg text-left transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-xl lg:px-md",
+                "flex min-h-14 w-full flex-col gap-xs py-lg text-left transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-xl lg:px-md",
                 ativo ? "bg-info/40" : "hover:bg-sky-soft",
               )}
             >
@@ -363,13 +354,15 @@ export function SeletorAmbientes() {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex size-9 shrink-0 items-center justify-center rounded-full border text-sm transition-transform duration-300",
+                  "inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-transform duration-300",
                   ativo
-                    ? "rotate-90 border-brand bg-brand text-on-brand"
+                    ? "rotate-180 border-brand bg-brand text-on-brand"
                     : "border-sky bg-page text-primary",
                 )}
               >
-                →
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 9l6 6 6-6" />
+                </svg>
               </span>
             </button>
 
@@ -382,10 +375,9 @@ export function SeletorAmbientes() {
                   </div>
                   <Link
                     href={amb.href}
-                    className="inline-flex min-h-10 shrink-0 items-center gap-xs rounded-md bg-brand px-md py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-deep"
+                    className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-brand px-lg py-xs type-body-sm font-semibold text-on-brand transition-colors hover:bg-brand-deep"
                   >
-                    <span>{amb.ctaLabel}</span>
-                    <span aria-hidden="true">→</span>
+                    {amb.ctaLabel}
                   </Link>
                 </div>
               </div>
@@ -398,7 +390,7 @@ export function SeletorAmbientes() {
 }
 
 /**
- * Painel de Credenciais e Métricas com Abas Laterais (inspirado no bloco "01 / 02 / 03 + 3.2M / 100%" do vídeo QED).
+ * Painel de Credenciais e Métricas com Abas Laterais.
  */
 export function PainelCredenciais() {
   const [abaIdx, setAbaIdx] = useState(0);
@@ -424,7 +416,7 @@ export function PainelCredenciais() {
 
   return (
     <div className="grid gap-xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky">
-      {/* Navegação lateral 01 / 02 / 03 */}
+      {/* Navegação lateral */}
       <div className="flex flex-col justify-between gap-lg lg:col-span-3 lg:pr-xl">
         <div className="flex flex-col gap-xs">
           <span className={cn("text-link", CAPS)}>Em operação contínua</span>
@@ -456,19 +448,13 @@ export function PainelCredenciais() {
                 tabIndex={selecionada ? 0 : -1}
                 onClick={() => setAbaIdx(i)}
                 className={cn(
-                  "flex items-center justify-between border-b border-sky px-sm py-md text-left transition-colors",
+                  "flex min-h-11 items-center border-b border-sky border-l-2 px-sm py-sm text-left type-body-sm transition-colors",
                   selecionada
-                    ? "bg-info/60 font-semibold text-primary"
-                    : "text-secondary hover:bg-sky-soft hover:text-primary",
+                    ? "border-l-brand bg-info/60 font-semibold text-primary"
+                    : "border-l-transparent text-secondary hover:bg-sky-soft hover:text-primary",
                 )}
               >
-                <span className="flex items-center gap-sm">
-                  <span className="font-mono text-xs text-link">{aba.numero}</span>
-                  <span className="type-body-sm">{aba.rotulo}</span>
-                </span>
-                <span aria-hidden="true" className={selecionada ? "text-brand" : "opacity-0"}>
-                  →
-                </span>
+                {aba.rotulo}
               </button>
             );
           })}
@@ -512,24 +498,24 @@ export function PainelCredenciais() {
 const GALERIA_SOBRE = [
   {
     id: "sala",
-    rotulo: "01 · Sala de aula",
+    rotulo: "Sala de aula",
+    subtitulo: "Mesas hexagonais e cadeiras",
     src: "/images/home/hero-ambiente.webp",
     alt: "Sala de aula equipada com mesas hexagonais brancas e cadeiras azuis da AFFMOVEIS",
-    legenda: "Mesas hexagonais e cadeiras AFFMOVEIS instaladas em sala de aula.",
   },
   {
     id: "infantil",
-    rotulo: "02 · Linha infantil",
+    rotulo: "Linha infantil",
+    subtitulo: "Conjuntos escolares coloridos",
     src: "/images/home/collage-sala.webp",
     alt: "Conjuntos AFFMOVEIS coloridos em sala de aula de educação infantil",
-    legenda: "Conjuntos coloridos AFFMOVEIS em sala de educação infantil.",
   },
   {
     id: "detalhe",
-    rotulo: "03 · Detalhe e acabamento",
+    rotulo: "Detalhe e acabamento",
+    subtitulo: "Conjunto Cirandinha (AFF 08)",
     src: "/images/home/detail-macro.webp",
     alt: "Detalhe do Conjunto Cirandinha (AFF 08) da AFFMOVEIS",
-    legenda: "Detalhe do Conjunto Cirandinha (AFF 08).",
   },
 ];
 
@@ -581,7 +567,7 @@ export function ShowcaseFabril() {
                 tabIndex={selecionado ? 0 : -1}
                 onClick={() => setAtivo(i)}
                 className={cn(
-                  "inline-flex min-h-9 items-center rounded-md px-sm py-1 text-xs font-semibold uppercase tracking-[0.12em] transition-colors",
+                  "inline-flex min-h-11 items-center rounded-md px-md py-xs text-sm font-semibold transition-colors",
                   selecionado
                     ? "bg-brand text-on-brand"
                     : "bg-page text-secondary hover:bg-info hover:text-primary",
@@ -611,58 +597,41 @@ export function ShowcaseFabril() {
           sizes="(max-width: 1060px) 100vw, 1060px"
           className="hm-swap object-cover"
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-page/95 via-page/60 to-transparent px-md py-sm">
-          <p className="type-body-sm font-medium text-primary">{item.legenda}</p>
-        </div>
       </div>
 
-      {/* Miniaturas estáticas do parque e salas */}
+      {/* Miniaturas interativas para alternar a foto em destaque */}
       <div className="grid grid-cols-1 divide-y divide-sky border-t border-sky bg-page sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-        <div className="flex items-center gap-sm p-sm">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-sky bg-sky-soft">
-            <Image
-              src="/images/home/detail-macro.webp"
-              alt="Detalhe do Conjunto Cirandinha (AFF 08)"
-              fill
-              sizes="48px"
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Conjunto Cirandinha</p>
-            <p className="truncate text-xs text-secondary">AFF 08 · Linha infantil</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-sm p-sm">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-sky bg-sky-soft">
-            <Image
-              src="/images/home/collage-sala.webp"
-              alt="Conjuntos escolares coloridos AFFMOVEIS em sala de aula"
-              fill
-              sizes="48px"
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Conjuntos escolares</p>
-            <p className="truncate text-xs text-secondary">Instalados em sala de aula</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-sm p-sm">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-sky bg-sky-soft">
-            <Image
-              src="/images/home/welcome-ambiente.webp"
-              alt="Mesa hexagonal e cadeiras AFFMOVEIS em ambiente escolar"
-              fill
-              sizes="48px"
-              className="object-cover"
-            />
-          </div>
-          <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-primary">Mesas hexagonais</p>
-            <p className="truncate text-xs text-secondary">Ambiente escolar</p>
-          </div>
-        </div>
+        {GALERIA_SOBRE.map((v, i) => {
+          const selecionado = i === ativo;
+          return (
+            <button
+              key={v.id}
+              type="button"
+              aria-pressed={selecionado}
+              onClick={() => setAtivo(i)}
+              className={cn(
+                "flex min-h-11 items-center gap-sm p-sm text-left transition-colors",
+                selecionado
+                  ? "bg-info/55 text-primary"
+                  : "bg-page text-secondary hover:bg-sky-soft hover:text-primary",
+              )}
+            >
+              <span className="relative size-12 shrink-0 overflow-hidden rounded-sm border border-sky bg-sky-soft">
+                <Image
+                  src={v.src}
+                  alt=""
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-primary">{v.rotulo}</span>
+                <span className="block truncate text-xs text-secondary">{v.subtitulo}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );

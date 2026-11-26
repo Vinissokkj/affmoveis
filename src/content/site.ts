@@ -41,6 +41,8 @@ export const empresa = {
 export const contato = {
   /** Telefone do cadastro na Receita Federal. */
   telefone: "(21) 2617-1709" as Dado,
+  /** Todos os telefones; os dois celulares foram informados pelo cliente em 26/11/2026. */
+  telefones: ["(21) 2617-1709", "(21) 99807-3194", "(21) 97130-1751"],
   /**
    * E-mail: a variável de ambiente tem prioridade. Sem ela, usa o e-mail comercial
    * informado pelo cliente.
@@ -52,6 +54,9 @@ export const contato = {
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP?.trim() || "5521998073193") as Dado,
   site: "affmoveis.center",
 } as const;
+
+/** Link tel: internacional, só dígitos (ex.: tel:+5521998073194). */
+export const telHref = (telefone: string) => `tel:+55${telefone.replace(/\D/g, "")}`;
 
 export type NavLink = { label: string; href: string };
 
@@ -94,7 +99,8 @@ export const rodape: FooterColumn[] = [
   {
     titulo: "Contato",
     itens: [
-      { label: `${exibir(contato.telefone)} · ${exibir(contato.email)}` },
+      { label: contato.telefones.join(" · ") },
+      { label: exibir(contato.email) },
       { label: empresa.instagram },
     ],
   },

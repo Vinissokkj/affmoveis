@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { DataList } from "@/components/DataList";
 import { FinalCta } from "@/components/FinalCta";
 import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
-import { SplitText } from "@/components/home/SplitText";
 import {
   InspetorFabril,
   PainelCredenciais,
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
 
 const TRES_ETAPAS = [
   {
-    numero: "01",
+    etapa: "Etapa 1",
     titulo: "Conformar",
     subtitulo: "Metalurgia & Aço SAE 1006",
     texto:
@@ -36,7 +35,7 @@ const TRES_ETAPAS = [
     alt: "Conjuntos escolares AFFMOVEIS com estrutura em tubo de aço instalados em sala de aula",
   },
   {
-    numero: "02",
+    etapa: "Etapa 2",
     titulo: "Proteger",
     subtitulo: "Tratamento & Epóxi-Pó",
     texto:
@@ -45,7 +44,7 @@ const TRES_ETAPAS = [
     alt: "Detalhe do acabamento superficial e pintura eletrostática epóxi-pó do mobiliário",
   },
   {
-    numero: "03",
+    etapa: "Etapa 3",
     titulo: "Equipar",
     subtitulo: "Marcenaria & Montagem Final",
     texto:
@@ -61,7 +60,7 @@ const TRES_ETAPAS = [
 export default function SobrePage() {
   return (
     <div className="brand-page text-primary">
-      {/* ==================== 01. HERO ARQUITETÔNICO COM VITRINE INTERATIVA ==================== */}
+      {/* Hero arquitetônico com vitrine interativa */}
       <section
         data-tone="light"
         aria-labelledby="sobre-hero-titulo"
@@ -71,33 +70,29 @@ export default function SobrePage() {
           <div className="flex flex-wrap items-center justify-between gap-md border-b border-sky pb-md">
             <Breadcrumb onColor items={[{ label: "Início", href: "/" }, { label: "Sobre a AFFMOVEIS" }]} />
             <span className={cn("text-link tabular-nums", CAPS)}>
-              FUNDADA EM {empresa.fundacao} · CNPJ {exibir(empresa.cnpj)}
+              Fundada em {empresa.fundacao} · CNPJ {exibir(empresa.cnpj)}
             </span>
           </div>
 
           <div className="mx-auto flex max-w-[920px] flex-col items-center gap-lg text-center">
-            <Eyebrow numero="01">Indústria Metalúrgica e de Marcenaria</Eyebrow>
+            <Eyebrow>Indústria Metalúrgica e de Marcenaria</Eyebrow>
             <h1
               id="sobre-hero-titulo"
-              data-reveal="split"
               className="type-display text-[clamp(2.25rem,4.6vw,4.25rem)] text-brand-deep"
             >
-              <span className="sr-only">
-                Mobiliário escolar fabricado do zero com precisão industrial.
-              </span>
-              <SplitText texto="Mobiliário escolar fabricado do zero com precisão industrial." />
+              Mobiliário escolar fabricado do zero com precisão industrial.
             </h1>
-            <p data-reveal="up" className="max-w-[700px] type-body-lg text-brand-deep/85">
+            <p className="max-w-[700px] type-body-lg text-brand-deep/85">
               {sobre.descricao} Unimos metalurgia pesada, tratamento químico de superfície e marcenaria própria em uma única planta industrial para atender redes públicas de ensino, escolas e universidades.
             </p>
           </div>
 
           {/* Vitrine industrial e escolar interativa */}
-          <div data-reveal="up">
+          <div>
             <ShowcaseFabril />
           </div>
 
-          {/* Rodapé do Hero estilo QED (texto descritivo à esquerda + CTAs à direita) */}
+          {/* Rodapé do Hero */}
           <div className="flex flex-col justify-between gap-lg border-t border-sky pt-lg md:flex-row md:items-center">
             <p className="max-w-[460px] type-body-sm text-secondary">
               A {empresa.razaoSocial} ({empresa.nomeFantasiaCadastro}) controla internamente cada etapa do processo fabril, sem terceirizar a estrutura nem o acabamento.
@@ -111,17 +106,16 @@ export default function SobrePage() {
               </Link>
               <Link
                 href="#dados-cadastrais"
-                className="inline-flex min-h-11 items-center gap-xs rounded-md border border-sky bg-page px-lg py-xs type-body-sm font-semibold text-brand-deep transition-colors hover:border-brand hover:bg-sky-soft"
+                className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-lg py-xs type-body-sm font-semibold text-brand-deep transition-colors hover:border-brand hover:bg-sky-soft"
               >
-                <span>Dados cadastrais</span>
-                <span aria-hidden="true">→</span>
+                Dados cadastrais
               </Link>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* ==================== 02. MANIFESTO EM DUAS COLUNAS (ESTILO QED) ==================== */}
+      {/* Manifesto em duas colunas */}
       <section
         data-tone="light"
         aria-labelledby="manifesto-titulo"
@@ -129,7 +123,7 @@ export default function SobrePage() {
       >
         <Container className="grid gap-xl py-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky lg:py-3xl">
           <div className="flex flex-col justify-center gap-md lg:col-span-7 lg:pr-2xl">
-            <span className={cn("text-link", CAPS)}>02 · Engenharia para Uso Intensivo</span>
+            <Eyebrow>Engenharia para uso intensivo</Eyebrow>
             <h2
               id="manifesto-titulo"
               className="type-display text-3xl text-brand-deep sm:text-4xl lg:text-[2.75rem]"
@@ -147,7 +141,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 03. TRÊS ETAPAS COM IMAGENS E GRADE TRACEJADA ==================== */}
+      {/* Três etapas do processo fabril */}
       <section
         id="processo-fabril"
         data-tone="light"
@@ -156,10 +150,9 @@ export default function SobrePage() {
       >
         <Container className="py-2xl lg:py-3xl">
           <div className="grid gap-xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky">
-            {/* Coluna de chamada à esquerda */}
             <div className="flex flex-col justify-between gap-lg lg:col-span-3 lg:pr-xl">
               <div className="flex flex-col gap-sm">
-                <span className={cn("text-link", CAPS)}>03 · Como fabricamos</span>
+                <Eyebrow>Como fabricamos</Eyebrow>
                 <h2
                   id="tres-etapas-titulo"
                   className="type-display text-3xl text-brand-deep"
@@ -172,10 +165,9 @@ export default function SobrePage() {
               </p>
             </div>
 
-            {/* Três colunas de etapas separadas por linhas tracejadas */}
             <ol className="grid gap-xl sm:grid-cols-3 lg:col-span-9 lg:gap-0 lg:divide-x lg:divide-sky">
               {TRES_ETAPAS.map((etapa) => (
-                <li key={etapa.numero} className="flex flex-col justify-between gap-lg lg:px-xl">
+                <li key={etapa.etapa} className="flex flex-col justify-between gap-lg lg:px-xl">
                   <div className="overflow-hidden rounded-lg border border-sky bg-info">
                     <div className="relative aspect-[4/3] w-full overflow-hidden">
                       <Image
@@ -189,7 +181,7 @@ export default function SobrePage() {
                   </div>
 
                   <div className="flex flex-col gap-xs">
-                    <span className="font-mono text-xs font-semibold text-link">{etapa.numero}</span>
+                    <span className="font-sans text-xs font-semibold text-link">{etapa.etapa}</span>
                     <h3 className="font-sans text-xl font-bold text-brand-deep">
                       {etapa.titulo}{" "}
                       <span className="block type-body-sm font-medium text-link">{etapa.subtitulo}</span>
@@ -203,7 +195,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 04. INSPETOR INTERATIVO DE ENGENHARIA (ESTILO QED) ==================== */}
+      {/* Inspetor interativo de engenharia */}
       <section
         id="inspetor-fabril"
         data-tone="light"
@@ -215,7 +207,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 05. SELETOR DE AMBIENTES E SETORES ATENDIDOS ==================== */}
+      {/* Seletor de ambientes e setores atendidos */}
       <section
         id="setores-atendidos"
         data-tone="light"
@@ -225,7 +217,7 @@ export default function SobrePage() {
         <Container className="flex flex-col gap-xl py-2xl lg:py-3xl">
           <div className="grid items-end gap-lg lg:grid-cols-12">
             <div className="flex flex-col gap-xs lg:col-span-7">
-              <span className={cn("text-link", CAPS)}>05 · Aplicações & Ambientes</span>
+              <Eyebrow>Aplicações & Ambientes</Eyebrow>
               <h2
                 id="setores-titulo"
                 className="type-display text-3xl text-brand-deep sm:text-4xl"
@@ -242,7 +234,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 06. PAINEL INTERATIVO DE CREDENCIAIS E MÉTRICAS ==================== */}
+      {/* Painel interativo de credenciais e métricas */}
       <section
         data-tone="light"
         aria-label="Credenciais e indicadores da indústria"
@@ -253,7 +245,7 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* ==================== 07. DADOS CADASTRAIS E ATIVIDADES REGISTRADAS ==================== */}
+      {/* Dados cadastrais e atividades registradas */}
       <section
         id="dados-cadastrais"
         data-tone="light"
@@ -264,7 +256,7 @@ export default function SobrePage() {
           {/* Quadro oficial de identificação */}
           <div className="flex flex-col justify-between gap-lg lg:col-span-6 lg:pr-2xl">
             <div className="flex flex-col gap-sm">
-              <Eyebrow numero="07">Transparência Cadastral</Eyebrow>
+              <Eyebrow>Transparência Cadastral</Eyebrow>
               <h2
                 id="cadastro-oficial-titulo"
                 className="type-display text-3xl text-brand-deep"
@@ -286,7 +278,6 @@ export default function SobrePage() {
                 ]}
               />
             </div>
-
           </div>
 
           {/* Atividades registradas (CNAEs) */}
@@ -302,14 +293,11 @@ export default function SobrePage() {
             </div>
 
             <ul className="grid gap-md sm:grid-cols-2">
-              {sobre.oQueFazemos.itens.map((item, i) => (
+              {sobre.oQueFazemos.itens.map((item) => (
                 <li
                   key={item.titulo}
                   className="brand-surface brand-card-bar flex flex-col gap-xs p-lg"
                 >
-                  <span className="font-mono text-xs font-semibold text-link">
-                    ATIVIDADE 0{i + 1}
-                  </span>
                   <h4 className="font-sans text-lg font-bold text-brand-deep">{item.titulo}</h4>
                   <p className="type-body-sm text-secondary">{item.texto}</p>
                 </li>
@@ -319,10 +307,9 @@ export default function SobrePage() {
             <div className="flex flex-wrap items-center justify-between gap-md border-t border-sky pt-md">
               <Link
                 href="/qualidade"
-                className="inline-flex min-h-11 items-center gap-xs type-body-sm font-semibold text-link hover:text-brand-deep hover:underline"
+                className="inline-flex min-h-11 items-center type-body-sm font-semibold text-link hover:text-brand-deep hover:underline"
               >
-                <span>Ver ensaios e normas técnicas</span>
-                <span aria-hidden="true">→</span>
+                Ver especificações e normas técnicas
               </Link>
             </div>
           </div>

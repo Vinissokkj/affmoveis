@@ -128,7 +128,7 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
                           <button
                             type="button"
                             onClick={() => adicionarSugestao(p)}
-                            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-xs self-start rounded-md sm:self-auto border border-sky bg-page px-md py-xs type-body-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky"
+                            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-xs self-start rounded-md border border-sky bg-page px-md py-xs type-body-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky sm:self-auto"
                           >
                             <span>+ Incluir 20 un.</span>
                           </button>
@@ -153,13 +153,13 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
 
             {/* Links institucionais discretos na base da coluna esquerda (como na imagem Pattern) */}
             <div className="flex flex-wrap items-center gap-x-lg gap-y-xs border-t border-sky pt-md type-body-sm print:hidden">
-              <Link href="/privacidade" className="text-link transition-colors hover:text-primary hover:underline">
+              <Link href="/privacidade" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className="text-link transition-colors hover:text-primary hover:underline">
+              <Link href="/orgaos-publicos" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
                 Compras públicas
               </Link>
-              <Link href="/qualidade" className="text-link transition-colors hover:text-primary hover:underline">
+              <Link href="/qualidade" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
                 Normas e garantia
               </Link>
             </div>
@@ -177,11 +177,11 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
             </div>
 
             <div className="flex flex-col gap-md">
-              <div className="flex items-center justify-between border-b border-sky pb-sm print:hidden">
+              <div className="flex flex-wrap items-center justify-between gap-xs border-b border-sky pb-sm print:hidden">
                 <h2 className="type-body-strong text-primary">Itens da cotação</h2>
                 <Link
                   href="/produtos"
-                  className="type-body-sm font-medium text-link transition-colors hover:text-primary hover:underline"
+                  className="inline-flex min-h-11 shrink-0 items-center type-body-sm font-medium text-link transition-colors hover:text-primary hover:underline"
                 >
                   + Adicionar mais itens
                 </Link>

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCta } from "@/components/FinalCta";
-import { CAPS } from "@/components/home/EditorialTitle";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
 import { faq } from "@/content/institucional";
-import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -33,7 +31,7 @@ function faqJsonLd() {
 }
 
 /**
- * Perguntas frequentes — grupos numerados sobre fundos de marca (sky), sem diagonais,
+ * Perguntas frequentes — grupos sobre fundos de marca (sky), sem diagonais,
  * com respostas em <details> nativo (funciona sem JavaScript e com teclado).
  */
 export default function FaqPage() {
@@ -70,14 +68,13 @@ export default function FaqPage() {
           id={grupo.id}
           tone={gi % 2 === 0 ? "page" : "subtle"}
           spacing="md"
-          numero={String(gi + 1).padStart(2, "0")}
           eyebrow={grupo.eyebrow}
           title={grupo.titulo}
           className="scroll-mt-24"
         >
           <ul className="flex max-w-[880px] flex-col gap-sm">
             {grupo.perguntas.map((p, pi) => (
-              <li key={p.pergunta} data-reveal="up">
+              <li key={p.pergunta}>
                 <details
                   // As duas perguntas mais procuradas (entrega e valor) já vêm abertas.
                   open={gi === 0 && pi < 2}
@@ -109,10 +106,7 @@ export default function FaqPage() {
       ))}
 
       <Section id="outra-duvida" tone="page" spacing="md" className="scroll-mt-24">
-        <div
-          data-reveal="up"
-          className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl"
-        >
+        <div className="brand-surface-tint flex flex-col gap-lg p-lg md:flex-row md:items-center md:justify-between md:p-xl">
           <div className="flex flex-col gap-xs">
             <h2 className="type-display text-2xl text-brand-deep">Não encontrou sua dúvida?</h2>
             <p className="type-body text-secondary">
@@ -121,12 +115,9 @@ export default function FaqPage() {
           </div>
           <Link
             href="/contato"
-            className={cn(
-              "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-md border border-brand bg-brand px-xl py-sm text-on-brand md:self-auto",
-              CAPS,
-            )}
+            className="hm-btn inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-md border border-brand bg-brand px-xl py-sm text-sm font-semibold text-on-brand md:self-auto"
           >
-            Falar com a AFFMOVEIS →
+            Falar com a AFFMOVEIS
           </Link>
         </div>
       </Section>
