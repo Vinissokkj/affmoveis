@@ -106,7 +106,7 @@ export function ProductSpotlight({
                 </div>
                 <div
                   aria-hidden="true"
-                  className="mx-auto -mt-sm h-4 w-3/5 rounded-full bg-[radial-gradient(closest-side,rgb(11_42_74/0.16),transparent)]"
+                  className="mx-auto -mt-sm h-2 w-3/5 rounded-full shadow-floor"
                 />
               </div>
             </div>
@@ -154,7 +154,7 @@ export function ProductSpotlight({
                           CAPS,
                           selecionado
                             ? "border-brand bg-brand text-on-brand"
-                            : "border-default bg-page text-secondary hover:border-brand hover:text-primary",
+                            : "border-default bg-page text-secondary hover:border-brand hover:bg-sky-soft hover:text-primary",
                         )}
                       >
                         {String(i + 1).padStart(2, "0")}
@@ -163,7 +163,7 @@ export function ProductSpotlight({
                             key={ativo}
                             aria-hidden="true"
                             style={{ "--dur": `${DURACAO}ms` } as React.CSSProperties}
-                            className="hm-progress absolute inset-x-0 bottom-0 h-0.5 bg-info"
+                            className="hm-progress absolute inset-x-0 bottom-0 h-0.5 bg-accent"
                           />
                         )}
                       </button>
@@ -193,7 +193,7 @@ export function ProductSpotlight({
                     aria-pressed={pausado}
                     onClick={() => setPausado((v) => !v)}
                     className={cn(
-                      "inline-flex min-h-10 items-center justify-center rounded-md border border-default bg-page px-sm text-primary transition-colors hover:border-brand",
+                      "inline-flex min-h-10 items-center justify-center rounded-md border border-default bg-page px-sm text-primary transition-colors hover:border-brand hover:bg-sky-soft",
                       CAPS,
                     )}
                   >
@@ -206,13 +206,13 @@ export function ProductSpotlight({
           </div>
 
           {/* Painel direito em branco-gelo e azul institucional */}
-          <div className="relative flex flex-col justify-between gap-xl overflow-hidden border-t border-dashed border-cream bg-page py-2xl text-primary lg:border-t-0 lg:py-3xl lg:pl-2xl">
+          <div className="relative flex flex-col justify-between gap-xl overflow-hidden border-t border-dashed border-cream bg-linear-to-b from-sky to-page to-65% py-2xl text-primary lg:border-t-0 lg:py-3xl lg:pl-2xl">
             <div
               data-reveal="fade"
               className={cn("relative z-10 flex items-center justify-between gap-md text-secondary", CAPS)}
             >
               <span className="flex items-center gap-sm">
-                <span aria-hidden="true" className="h-[2px] w-6 bg-error" />
+                <span aria-hidden="true" className="h-[3px] w-6 bg-accent" />
                 <span className="text-brand">{painel.rotulo}</span>
               </span>
               <span data-reveal="line" aria-hidden="true" className="block h-px w-12 bg-link" />
@@ -222,7 +222,7 @@ export function ProductSpotlight({
               <div className="lg:relative lg:h-[400px] lg:w-[6rem] lg:shrink-0">
                 <h2
                   data-reveal="split"
-                  className="font-editorial text-[clamp(2.25rem,8vw,3rem)] leading-none font-normal tracking-[0.06em] whitespace-nowrap text-brand sm:text-[4rem] lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:-rotate-90 lg:text-[5rem]"
+                  className="font-[family-name:var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] leading-none font-extrabold tracking-tight whitespace-nowrap text-brand sm:text-[4rem] lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:-rotate-90 lg:text-[5rem]"
                 >
                   <span className="sr-only">{painel.titulo}</span>
                   <SplitText texto={painel.titulo} />
@@ -231,8 +231,8 @@ export function ProductSpotlight({
 
               <div className="flex w-full max-w-[400px] flex-col gap-lg">
                 <div
-                  data-reveal="mask"
-                  className="hm-zoom-host relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover"
+                  data-reveal="diag"
+                  className="hm-zoom-host relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-sky bg-subtle shadow-floor"
                 >
                   <Image
                     src={painel.imagem.src}
@@ -246,7 +246,7 @@ export function ProductSpotlight({
                 <p
                   data-reveal="up"
                   style={{ "--d": "180ms" } as React.CSSProperties}
-                  className="border-l-2 border-brand pl-lg type-body text-secondary"
+                  className="border-l-4 border-accent pl-lg type-body text-secondary"
                 >
                   {painel.texto}
                 </p>
@@ -261,7 +261,7 @@ export function ProductSpotlight({
               <Link
                 href={painel.ctaCatalogo.href}
                 className={cn(
-                  "hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-default bg-page px-md py-sm text-center text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-page px-md py-sm text-center text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
                   CAPS,
                 )}
               >
@@ -270,7 +270,7 @@ export function ProductSpotlight({
               <Link
                 href={painel.ctaOrcamento.href}
                 className={cn(
-                  "hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-brand px-md py-sm text-center text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-action bg-action px-md py-sm text-center text-on-brand [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-brand)]",
                   CAPS,
                 )}
               >

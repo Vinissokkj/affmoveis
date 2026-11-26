@@ -89,7 +89,7 @@ export function LinesShowcase({
           <h2
             id="linhas-titulo"
             data-reveal="split"
-            className="max-w-[900px] font-editorial text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.18] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
+            className="type-display max-w-[900px] text-primary"
           >
             <span className="sr-only">{textos.titulo}</span>
             <SplitText texto={textos.titulo} />
@@ -111,7 +111,7 @@ export function LinesShowcase({
                 aria-pressed={i === abaAtiva}
                 onClick={() => trocarAba(i)}
                 className={cn(
-                  "min-h-11 shrink-0 border-b-2 pb-sm whitespace-nowrap transition-colors duration-300 lg:border-b-0",
+                  "min-h-11 shrink-0 border-b-2 px-xs pb-sm whitespace-nowrap transition-colors duration-300 hover:bg-sky-soft lg:border-b-0",
                   CAPS,
                   i === abaAtiva
                     ? "border-brand text-brand"
@@ -124,7 +124,7 @@ export function LinesShowcase({
             <span
               ref={tintaRef}
               aria-hidden="true"
-              className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-0.5 w-0 bg-brand lg:block"
+              className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-[3px] w-0 bg-accent lg:block"
             />
           </div>
         </div>
@@ -148,9 +148,9 @@ export function LinesShowcase({
                   key={selo.id}
                   data-reveal="up"
                   style={{ "--d": `${i * 80}ms` } as React.CSSProperties}
-                  className="flex items-center gap-sm rounded-md border border-default bg-page p-sm"
+                  className="flex items-center gap-sm rounded-md border border-sky bg-sky-soft p-sm"
                 >
-                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-info text-brand">
+                  <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-brand text-on-brand">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -195,7 +195,7 @@ export function LinesShowcase({
                         "hm-swap-text flex min-h-11 items-center justify-between gap-md rounded-md border px-md py-sm text-left transition-colors duration-300",
                         selecionado
                           ? "border-brand bg-brand text-on-brand"
-                          : "border-default bg-page text-primary hover:border-brand hover:bg-subtle",
+                          : "border-default bg-page text-primary hover:border-brand hover:bg-sky-soft",
                       )}
                     >
                       <span className="type-body-sm font-semibold">{p.nome}</span>
@@ -203,7 +203,7 @@ export function LinesShowcase({
                         className={cn(
                           "shrink-0",
                           CAPS,
-                          selecionado ? "text-on-brand/90" : "text-link",
+                          selecionado ? "text-accent" : "text-link",
                         )}
                       >
                         {p.codigo}
@@ -217,9 +217,9 @@ export function LinesShowcase({
 
           {/* Palco integrado claro */}
           <div className="flex flex-col gap-lg lg:col-span-7 lg:pl-2xl">
-            <div className="overflow-hidden rounded-lg border border-default bg-page shadow-card-hover">
-              <div className="product-stage relative flex flex-col p-lg sm:p-xl">
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
+            <div data-reveal="diag" className="overflow-hidden rounded-lg border border-sky bg-linear-to-br from-sky to-sky-strong p-xs shadow-floor sm:p-sm">
+              <div className="relative flex flex-col rounded-md bg-page p-lg sm:p-xl">
+                <div className="product-stage relative aspect-[4/3] w-full overflow-hidden rounded-md">
                   <div key={produto.slug} className="hm-swap absolute inset-0 mix-blend-multiply">
                     <Image
                       src={produto.src}
@@ -232,7 +232,7 @@ export function LinesShowcase({
                 </div>
                 <div
                   aria-live="polite"
-                  className="mt-lg flex flex-col gap-sm rounded-md border border-default bg-page p-md sm:flex-row sm:items-center sm:justify-between"
+                  className="mt-lg flex flex-col gap-sm rounded-md border border-sky bg-page p-md sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div key={produto.slug} className="hm-swap-text">
                     <p className={cn("text-link", CAPS)}>COD. {produto.codigo}</p>
@@ -243,7 +243,7 @@ export function LinesShowcase({
                   <Link
                     href={`/produtos/${produto.slug}`}
                     className={cn(
-                      "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-brand bg-brand px-lg py-sm text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                      "hm-btn inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-action bg-action px-lg py-sm text-on-brand [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-brand)]",
                       CAPS,
                     )}
                   >

@@ -195,6 +195,12 @@
   --container-site: 1312px;
 }
 
+/* Sombras de marca azuladas: static para existirem em :root mesmo usadas via var(). */
+@theme static {
+  --shadow-floor: 0 24px 40px -22px rgb(11 42 74 / 0.35);
+  --shadow-card-blue: 0 18px 36px -14px rgb(21 82 194 / 0.28), 0 4px 10px -4px rgb(11 42 74 / 0.12);
+}
+
 /* Fontes: as variáveis --font-inter e --font-cormorant são criadas pelo next/font no <html>. */
 @theme inline {
   --font-display: var(--font-inter), "Arial", sans-serif;

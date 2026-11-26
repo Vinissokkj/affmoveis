@@ -84,8 +84,8 @@ export function QualitySplit({
               <EditorialTitle
                 id="qualidade-titulo"
                 titulo={textos.titulo}
-                className="text-[clamp(1.6rem,4.5vw,2.75rem)] leading-[1.15] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
-                italicClassName="text-link"
+                className="text-primary"
+                italicClassName="text-primary"
               />
               <p data-reveal="up" className="type-body-lg text-secondary">
                 {textos.texto}
@@ -105,8 +105,8 @@ export function QualitySplit({
                       className={cn(
                         "rounded-lg border transition-all duration-300",
                         aberto
-                          ? "border-brand bg-info/45 shadow-card-hover"
-                          : "border-default bg-page hover:border-brand hover:bg-subtle",
+                          ? "border-brand bg-sky-soft shadow-card-blue"
+                          : "border-default bg-page hover:border-brand hover:bg-sky-soft",
                       )}
                     >
                       <button
@@ -121,7 +121,7 @@ export function QualitySplit({
                             "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-300",
                             aberto
                               ? "border-brand bg-brand text-on-brand"
-                              : "border-default bg-subtle text-brand",
+                              : "border-sky bg-sky-soft text-brand",
                           )}
                         >
                           <IconePilar id={pilar.id} />
@@ -132,7 +132,7 @@ export function QualitySplit({
                               Pilar {String(i + 1).padStart(2, "0")}
                             </span>
                             {aberto && (
-                              <span aria-hidden="true" className="h-[2px] w-6 bg-error" />
+                              <span aria-hidden="true" className="h-[3px] w-6 bg-accent" />
                             )}
                           </span>
                           <span className="type-body-strong text-primary">{pilar.titulo}</span>
@@ -170,7 +170,7 @@ export function QualitySplit({
 
           {/* Lado direito: foto de detalhe emoldurada + vitrine integrada */}
           <div className="flex flex-col justify-between gap-xl border-t border-dashed border-cream bg-page py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
-            <div className="overflow-hidden rounded-lg border border-default bg-page shadow-card-hover">
+            <div data-reveal="diag" className="overflow-hidden rounded-lg border border-sky bg-page shadow-floor">
               <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
                 <Image
                   src={textos.macro.imagem.src}
@@ -187,12 +187,12 @@ export function QualitySplit({
                     {textos.macro.titulo}
                   </p>
                 </div>
-                <span aria-hidden="true" className="hidden h-[2px] w-8 shrink-0 bg-error sm:block" />
+                <span aria-hidden="true" className="hidden h-[3px] w-8 shrink-0 bg-accent sm:block" />
               </div>
             </div>
 
             {produto && (
-              <div className="rounded-lg border border-default bg-page p-lg shadow-card-hover sm:p-xl">
+              <div className="rounded-lg border border-sky bg-linear-to-b from-sky-soft to-page p-lg shadow-floor sm:p-xl">
                 <div className="flex flex-wrap items-center justify-between gap-sm border-b border-default pb-md">
                   <div key={produto.slug} aria-live="polite" className="hm-swap-text">
                     <p className={cn("text-secondary", CAPS)}>{textos.vitrine.rotulo}</p>
@@ -221,7 +221,7 @@ export function QualitySplit({
                               CAPS,
                               selecionado
                                 ? "border-brand bg-brand text-on-brand"
-                                : "border-default bg-page text-primary hover:border-brand",
+                                : "border-default bg-page text-primary hover:border-brand hover:bg-sky-soft",
                             )}
                           >
                             {p.codigo}
@@ -236,7 +236,7 @@ export function QualitySplit({
                   <div className="product-stage relative flex h-56 items-center justify-center rounded-md sm:h-60">
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-3 h-5 w-36 rounded-full bg-[radial-gradient(closest-side,rgb(11_42_74/0.16),transparent)]"
+                      className="pointer-events-none absolute bottom-3 h-2 w-36 rounded-full shadow-floor"
                     />
                     <div key={produto.slug} className="hm-swap relative size-full mix-blend-multiply">
                       <Image
@@ -255,7 +255,7 @@ export function QualitySplit({
                       <Link
                         href={`/produtos/${produto.slug}`}
                         className={cn(
-                          "hm-btn inline-flex min-h-11 items-center gap-xs rounded-md border border-brand bg-brand px-md py-xs text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                          "hm-btn inline-flex min-h-11 items-center gap-xs rounded-md border border-action bg-action px-md py-xs text-on-brand [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-brand)]",
                           CAPS,
                         )}
                       >

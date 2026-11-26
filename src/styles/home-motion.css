@@ -174,7 +174,6 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Painéis do hero entram em lâmina, em sequência. "backwards" devolve o transform ao parallax. */
   .brand-hero-panel--a,
-  .brand-hero-panel--b,
   .brand-hero-stripe {
     animation: hm-panel-in 0.9s var(--hm-ease) backwards;
     animation-delay: var(--d, 0ms);
@@ -275,6 +274,17 @@
   }
   html[data-home-motion="on"] [data-reveal^="mask"]:not([data-in]) .hm-unzoom {
     transform: scale(1.22);
+  }
+  /* Revelação diagonal: a borda direita inclinada varre a mídia da esquerda para a direita. */
+  html[data-home-motion="on"] [data-reveal="diag"] {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transition:
+      clip-path 1s var(--hm-ease-io),
+      opacity 0.6s var(--hm-ease);
+    transition-delay: var(--d, 0ms);
+  }
+  html[data-home-motion="on"] [data-reveal="diag"]:not([data-in]) {
+    clip-path: polygon(0 0, 6% 0, 0 100%, 0 100%);
   }
   html[data-home-motion="on"] [data-reveal="split"] {
     transition: none;

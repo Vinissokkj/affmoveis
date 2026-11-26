@@ -16,7 +16,8 @@ export type VitrineItem = {
 export const CAPS = "text-[0.6875rem] font-semibold uppercase tracking-[0.22em]";
 
 /**
- * Título editorial em três partes (antes + palavra em itálico + depois), com as palavras
+ * Título de seção em três partes (antes + trecho em destaque + depois), em type-display (frase normal),
+ * com o destaque sobre marcador amarelo (.brand-mark) e as palavras
  * subindo em cascata quando o título entra na tela. O texto inteiro fica em um
  * <span className="sr-only"> para leitores de tela.
  */
@@ -26,23 +27,26 @@ export function EditorialTitle({
   titulo,
   className,
   italicClassName,
+  onBrand = false,
 }: {
   as?: "h2" | "h3" | "p";
   id?: string;
   titulo: TituloEditorial;
   className?: string;
   italicClassName?: string;
+  /** Sobre fundo azul escuro: texto branco; o destaque amarelo vira texto marinho. */
+  onBrand?: boolean;
 }) {
   const n1 = contarPartes(titulo.antes);
   const n2 = contarPartes(titulo.italico);
   return (
-    <Tag id={id} data-reveal="split" className={cn("font-editorial font-normal uppercase", className)}>
+    <Tag id={id} data-reveal="split" className={cn("type-display", onBrand ? "text-on-brand" : "text-brand-deep", className)}>
       <span className="sr-only">{tituloCompleto(titulo)}</span>
       <SplitText texto={titulo.antes} />{" "}
       <SplitText
         texto={titulo.italico}
         inicio={n1}
-        className={cn("type-editorial-italic", italicClassName)}
+        className={cn("brand-mark", onBrand && "text-brand-deep", italicClassName)}
       />{" "}
       <SplitText texto={titulo.depois} inicio={n1 + n2} />
     </Tag>
@@ -67,7 +71,7 @@ export function Eyebrow({
       className={cn(
         "flex items-center gap-md",
         CAPS,
-        onBrand ? "text-on-brand/75" : "text-secondary",
+        onBrand ? "text-on-brand/90" : "text-brand-deep",
         className,
       )}
     >
@@ -75,7 +79,7 @@ export function Eyebrow({
       <span
         data-reveal="line"
         aria-hidden="true"
-        className={cn("block h-px w-12", onBrand ? "bg-page/60" : "bg-link")}
+        className="block h-1 w-8 bg-accent"
       />
       <span>{children}</span>
     </p>

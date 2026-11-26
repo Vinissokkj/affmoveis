@@ -53,6 +53,16 @@ const BOTAO = cn(
   CAPS,
 );
 
+/** Botão de conversão em superfície clara: vermelho. */
+const BOTAO_ACAO =
+  "border-action bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]";
+/** Botão primário em superfície escura: branco com texto marinho, hover vermelho. */
+const BOTAO_ESCURO =
+  "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]";
+/** Botão secundário em superfície escura: contorno branco, hover branco com texto marinho. */
+const BOTAO_ESCURO_CONTORNO =
+  "border-on-brand bg-transparent text-on-brand [--btn-fill:var(--color-bg-page)] [--btn-fill-text:var(--color-bg-brand-deep)]";
+
 export default function HomePage() {
   const { hero, apresentacao, industria, linhas, historia, qualidade, encerramento } = homeEditorial;
 
@@ -79,7 +89,6 @@ export default function HomePage() {
           {/* Blocos de cor decorativos */}
           <div data-parallax="0.04" aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div style={atraso(0)} className="brand-hero-panel--a" />
-            <div style={atraso(90)} className="brand-hero-panel--b" />
             <div style={atraso(180)} className="brand-hero-stripe" />
           </div>
 
@@ -182,33 +191,28 @@ export default function HomePage() {
         id="industria"
         data-tone="light"
         aria-labelledby="industria-titulo"
-        className="relative z-10 border-b border-dashed border-cream bg-page text-primary"
+        className="brand-section-sky relative z-10 text-primary"
       >
-        <Container className="py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-          <div className="grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
+        <Container className="py-3xl lg:border-x lg:border-dashed lg:border-sky lg:py-4xl">
+          <div className="grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-sky-strong">
             <div className="flex flex-col gap-lg lg:col-span-6 lg:pr-2xl">
               <Eyebrow numero="03">{industria.eyebrow}</Eyebrow>
-              <EditorialTitle
-                id="industria-titulo"
-                titulo={industria.titulo}
-                className="text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.14] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
-                italicClassName="text-link"
-              />
+              <EditorialTitle id="industria-titulo" titulo={industria.titulo} />
               <div className="flex items-baseline gap-md">
-                <span data-reveal="up" className="type-editorial-italic text-3xl text-secondary">
+                <span data-reveal="up" className="type-body-lg font-semibold text-brand-deep">
                   {industria.desde.rotulo}
                 </span>
                 <span
                   data-reveal="split"
                   style={{ "--stagger": "80ms" } as CSSProperties}
-                  className="font-editorial text-6xl tracking-[0.06em] text-brand sm:text-7xl"
+                  className="type-display text-6xl text-brand sm:text-7xl"
                 >
                   <span className="sr-only">{industria.desde.ano}</span>
                   <SplitText texto={industria.desde.ano} />
                 </span>
               </div>
               <span data-reveal="line" aria-hidden="true" className="block h-px w-full max-w-[460px] bg-brand/25" />
-              <p data-reveal="up" className="max-w-[480px] type-body-lg text-secondary">
+              <p data-reveal="up" className="max-w-[480px] type-body-lg text-brand-deep">
                 {industria.texto}
               </p>
             </div>
@@ -216,7 +220,7 @@ export default function HomePage() {
             <div className="relative z-20 lg:col-span-6 lg:pl-2xl">
               <div
                 data-reveal="up"
-                className="flex flex-col gap-lg rounded-lg border border-default bg-page p-lg shadow-card-hover sm:p-xl"
+                className="brand-card-bar group flex flex-col gap-lg overflow-hidden rounded-lg border border-sky bg-page p-lg pt-xl shadow-floor sm:p-xl sm:pt-2xl"
               >
                 <div className="flex items-center justify-between gap-md border-b border-dashed border-cream pb-md">
                   <span className={cn("text-brand", CAPS)}>{industria.cartao.rotulo}</span>
@@ -230,7 +234,10 @@ export default function HomePage() {
                 </p>
 
                 <div className="grid items-center gap-md sm:grid-cols-[200px_1fr]">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle">
+                  <div
+                    data-reveal="diag"
+                    className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle"
+                  >
                     <Image
                       src={industria.cartao.imagem.src}
                       alt={industria.cartao.imagem.alt}
@@ -295,12 +302,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pr-2xl">
               <div className="flex max-w-[560px] flex-col gap-lg">
                 <Eyebrow numero="05">{historia.eyebrow}</Eyebrow>
-                <EditorialTitle
-                  id="historia-titulo"
-                  titulo={historia.titulo}
-                  className="text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.15] tracking-[0.06em] text-primary sm:tracking-[0.12em]"
-                  italicClassName="text-link"
-                />
+                <EditorialTitle id="historia-titulo" titulo={historia.titulo} />
                 {historia.paragrafos.map((paragrafo, i) => (
                   <p
                     key={paragrafo}
@@ -325,7 +327,7 @@ export default function HomePage() {
                   <li key={item.slug} data-reveal="up" style={atraso(i * 120)}>
                     <Link
                       href={`/produtos/${item.slug}`}
-                      className="group flex h-full flex-col rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover"
+                      className="brand-card-bar group flex h-full flex-col overflow-hidden rounded-lg border border-default bg-page p-lg pt-xl"
                     >
                       <span className="flex items-center justify-between gap-xs border-b border-default pb-sm">
                         <span className={cn("text-secondary tabular-nums", CAPS)}>COD. {item.codigo}</span>
@@ -355,7 +357,10 @@ export default function HomePage() {
             <div className="flex flex-col gap-2xl lg:col-span-6 lg:pl-2xl">
               <div className="grid grid-cols-12 items-end gap-md">
                 <div className="col-span-7">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-card-hover">
+                  <div
+                    data-reveal="diag"
+                    className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor"
+                  >
                     <Image
                       src={historia.colagem[0].src}
                       alt={historia.colagem[0].alt}
@@ -369,7 +374,11 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="col-span-5 flex flex-col gap-md">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-default bg-subtle">
+                  <div
+                    data-reveal="diag"
+                    style={atraso(120)}
+                    className="relative aspect-[4/3] overflow-hidden rounded-lg border border-default bg-subtle"
+                  >
                     <Image
                       src={historia.colagem[1].src}
                       alt={historia.colagem[1].alt}
@@ -378,7 +387,11 @@ export default function HomePage() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-default bg-subtle">
+                  <div
+                    data-reveal="diag"
+                    style={atraso(240)}
+                    className="relative aspect-[3/4] overflow-hidden rounded-lg border border-default bg-subtle"
+                  >
                     <Image
                       src={historia.colagem[2].src}
                       alt={historia.colagem[2].alt}
@@ -392,25 +405,19 @@ export default function HomePage() {
 
               <div
                 data-reveal="up"
-                className="rounded-lg border border-dashed border-cream bg-subtle p-lg sm:p-xl"
+                className="rounded-lg border border-sky bg-sky-soft p-lg sm:p-xl"
               >
                 <div className="flex flex-col gap-md">
-                  <p className={cn("flex items-center gap-md text-link", CAPS)}>
-                    <span data-reveal="line" aria-hidden="true" className="block h-px w-10 bg-link" />
+                  <p className={cn("flex items-center gap-md text-brand-deep", CAPS)}>
+                    <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
                     {orgaosPublicos.eyebrow}
                   </p>
-                  <h3 className="font-sans text-2xl font-semibold text-primary sm:text-3xl">
+                  <h3 className="font-sans text-2xl font-extrabold text-brand-deep sm:text-3xl">
                     {orgaosPublicos.titulo}
                   </h3>
                   <p className="type-body text-secondary">{orgaosPublicos.texto}</p>
                   <div>
-                    <Link
-                      href={orgaosPublicos.cta.href}
-                      className={cn(
-                        BOTAO,
-                        "border-brand bg-brand text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
-                      )}
-                    >
+                    <Link href={orgaosPublicos.cta.href} className={cn(BOTAO, BOTAO_ACAO)}>
                       <span>{orgaosPublicos.cta.label}</span>
                       <span aria-hidden="true">→</span>
                     </Link>
@@ -425,27 +432,25 @@ export default function HomePage() {
       {/* Cena 06 — Qualidade */}
       <QualitySplit produtos={qualidade.vitrine.produtos.map(vitrine)} textos={qualidade} />
 
-      {/* Cena 07 — Orçamento em três passos */}
+      {/* Cena 07 — Orçamento em três passos (banda em degradê escuro, borda inferior diagonal) */}
       <section
         id="como-funciona"
-        data-tone="light"
+        data-tone="dark"
         aria-labelledby="como-funciona-titulo"
-        className="relative border-b border-dashed border-cream bg-page text-primary"
+        className="brand-band clip-diag-b relative pb-[var(--diag-h)]"
       >
-        <Container className="flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
+        <Container className="flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
           <div className="flex flex-col gap-sm">
-            <Eyebrow numero="07">{comoFunciona.eyebrow}</Eyebrow>
-            <h2
-              id="como-funciona-titulo"
-              data-reveal="split"
-              className="font-editorial text-[clamp(1.6rem,4.5vw,3.25rem)] leading-[1.15] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
-            >
+            <Eyebrow numero="07" onBrand>
+              {comoFunciona.eyebrow}
+            </Eyebrow>
+            <h2 id="como-funciona-titulo" data-reveal="split" className="type-display text-on-brand">
               <span className="sr-only">{comoFunciona.titulo}</span>
               <SplitText texto={comoFunciona.titulo} />
             </h2>
           </div>
 
-          <ol className="grid gap-xl border-t border-dashed border-cream pt-xl md:grid-cols-3 md:gap-0 md:divide-x md:divide-dashed md:divide-cream">
+          <ol className="grid gap-xl border-t border-dashed border-on-brand/25 pt-xl md:grid-cols-3 md:gap-0 md:divide-x md:divide-dashed md:divide-on-brand/25">
             {comoFunciona.passos.map((passo, i) => (
               <li
                 key={passo.titulo}
@@ -458,13 +463,13 @@ export default function HomePage() {
                   data-reveal="up"
                   style={atraso(i * 140)}
                   aria-hidden="true"
-                  className="font-mono text-sm font-semibold text-link"
+                  className="type-display text-[clamp(4rem,9vw,7rem)] leading-none tabular-nums text-accent"
                 >
-                  PASSO {String(i + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <div data-reveal="up" style={atraso(i * 140 + 100)} className="flex flex-col gap-xs">
-                  <h3 className="font-sans text-2xl font-semibold text-primary">{passo.titulo}</h3>
-                  <p className="type-body text-secondary">{passo.texto}</p>
+                  <h3 className="font-sans text-2xl font-bold text-on-brand">{passo.titulo}</h3>
+                  <p className="type-body text-on-brand/90">{passo.texto}</p>
                 </div>
               </li>
             ))}
@@ -472,54 +477,38 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Cena 08 — Encerramento e conversão */}
+      {/* Cena 08 — Encerramento e conversão (degradê com topo diagonal; faixa clara de respiro acima) */}
       <section
         id="orcamento-cta"
-        data-tone="light"
+        data-tone="dark"
         aria-labelledby="orcamento-cta-titulo"
-        className="relative overflow-hidden bg-page text-primary"
+        className="brand-band clip-diag-t relative -mt-[calc(var(--diag-h)-10px)] overflow-hidden pt-[var(--diag-h)]"
       >
-        <Container className="py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-          <div className="mx-auto flex max-w-[960px] flex-col items-center gap-xl rounded-lg border border-dashed border-cream bg-subtle/70 px-lg py-2xl text-center sm:px-2xl">
-            <p data-reveal="fade" className={cn("flex items-center justify-center gap-md text-link", CAPS)}>
-              <span data-reveal="line" aria-hidden="true" className="block h-px w-10 bg-link" />
+        <Container className="py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
+          <div className="mx-auto flex max-w-[960px] flex-col items-center gap-xl text-center">
+            <p data-reveal="fade" className={cn("flex items-center justify-center gap-md text-on-brand/90", CAPS)}>
+              <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
               <span>
                 <span className="tabular-nums">08</span> · {encerramento.eyebrow}
               </span>
-              <span data-reveal="line" aria-hidden="true" className="block h-px w-10 bg-link" />
+              <span data-reveal="line" aria-hidden="true" className="block h-1 w-8 bg-accent" />
             </p>
 
-            <h2
-              id="orcamento-cta-titulo"
-              data-reveal="split"
-              className="font-editorial text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.2] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
-            >
+            <h2 id="orcamento-cta-titulo" data-reveal="split" className="type-display text-on-brand">
               <span className="sr-only">{encerramento.titulo}</span>
               <SplitText texto={encerramento.titulo} />
             </h2>
 
-            <p data-reveal="up" style={atraso(160)} className="max-w-[660px] type-body-lg text-secondary">
+            <p data-reveal="up" style={atraso(160)} className="max-w-[660px] type-body-lg text-on-brand/90">
               {encerramento.texto}
             </p>
 
             <div data-reveal="up" style={atraso(260)} className="flex flex-wrap items-center justify-center gap-md">
-              <Link
-                href={ctaFinal.ctaPrimario.href}
-                className={cn(
-                  BOTAO,
-                  "border-brand bg-brand text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
-                )}
-              >
+              <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO)}>
                 <span>{ctaFinal.ctaPrimario.label}</span>
                 <span aria-hidden="true">→</span>
               </Link>
-              <Link
-                href={encerramento.ctaCatalogo.href}
-                className={cn(
-                  BOTAO,
-                  "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
-                )}
-              >
+              <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO)}>
                 {encerramento.ctaCatalogo.label}
               </Link>
               {whatsappHref && (
@@ -527,10 +516,7 @@ export default function HomePage() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cn(
-                    BOTAO,
-                    "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
-                  )}
+                  className={cn(BOTAO, BOTAO_ESCURO_CONTORNO)}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -567,7 +553,7 @@ export default function HomePage() {
             <Eyebrow>Mais informações</Eyebrow>
             <h2
               id="saiba-mais-titulo"
-              className="font-editorial text-[clamp(1.4rem,3vw,2.25rem)] leading-[1.2] font-normal uppercase tracking-[0.06em] text-primary"
+              className="type-display text-brand-deep"
             >
               Conheça mais sobre a AFFMOVEIS
             </h2>
@@ -599,7 +585,7 @@ export default function HomePage() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group flex h-full flex-col gap-sm rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
+                  className="brand-card-bar group flex h-full flex-col gap-sm overflow-hidden rounded-lg border border-default bg-page p-lg pt-xl"
                 >
                   <span className="font-sans text-lg font-semibold text-primary group-hover:text-brand">
                     {item.titulo}

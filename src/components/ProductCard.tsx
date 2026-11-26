@@ -36,13 +36,13 @@ export function ProductCard({
       data-reveal="up"
       style={delayStyle}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-md border border-default bg-page transition-[transform,border-color,box-shadow] duration-500 motion-safe:hover:-translate-y-1 hover:border-brand hover:shadow-card-hover",
+        "brand-card-bar group flex flex-col overflow-hidden rounded-md border border-default bg-page transition-[border-color,box-shadow] duration-500 hover:border-brand hover:shadow-[var(--shadow-card-blue)]",
         className,
       )}
     >
-      <div className="flex items-center justify-between gap-sm border-b border-default bg-page px-md py-xs">
-        <p className={cn("text-secondary tabular-nums", CAPS)}>COD. {produto.codigo}</p>
-        <span aria-hidden="true" className="h-[2px] w-5 bg-link transition-all duration-500 group-hover:w-8 group-hover:bg-error" />
+      <div className="flex items-center justify-between gap-sm border-b border-default bg-page px-md py-xs pt-sm">
+        <p className={cn("text-brand tabular-nums", CAPS)}>{produto.codigo}</p>
+        <span aria-hidden="true" className="h-[2px] w-5 bg-accent transition-all duration-500 group-hover:w-8" />
       </div>
 
       <ImagePlaceholder

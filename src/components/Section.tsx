@@ -15,8 +15,8 @@ const toneClasses: Record<SectionTone, string> = {
   subtle: "bg-subtle text-primary border-b border-dashed border-cream",
   cream: "bg-page text-primary border-b border-dashed border-cream",
   info: "bg-info/45 text-primary border-b border-dashed border-cream",
-  brand: "bg-page text-primary border-b border-dashed border-cream",
-  "brand-deep": "bg-subtle text-primary border-b border-dashed border-cream",
+  brand: "bg-sky-soft text-primary border-b border-dashed border-sky",
+  "brand-deep": "brand-band text-on-brand",
 };
 
 export type SectionProps = {
@@ -48,21 +48,23 @@ export function Section({
   children,
 }: SectionProps) {
   const headingId = id && title ? `${id}-titulo` : undefined;
+  const dark = tone === "brand-deep";
 
   return (
     <section
       id={id}
-      data-tone="light"
+      data-tone={dark ? "dark" : "light"}
       aria-labelledby={headingId}
       className={cn(toneClasses[tone], className)}
     >
       <Container
         className={cn(
-          "flex flex-col gap-xl lg:border-x lg:border-dashed lg:border-cream lg:gap-2xl",
+          "flex flex-col gap-xl lg:border-x lg:border-dashed lg:gap-2xl",
+          dark ? "lg:border-on-brand/20" : "lg:border-cream",
           spacingClasses[spacing],
         )}
       >
-        {title && <SectionHeading id={headingId} numero={numero} eyebrow={eyebrow} title={title} />}
+        {title && <SectionHeading id={headingId} numero={numero} eyebrow={eyebrow} title={title} onBrand={dark} />}
         {children}
       </Container>
     </section>
@@ -76,6 +78,7 @@ export function SectionHeading({
   title,
   align = "left",
   className,
+  onBrand = false,
 }: {
   id?: string;
   numero?: string;
@@ -83,14 +86,15 @@ export function SectionHeading({
   title: string;
   align?: "left" | "center";
   className?: string;
+  onBrand?: boolean;
 }) {
   return (
     <div className={cn("flex flex-col gap-sm", align === "center" && "items-center text-center", className)}>
-      {eyebrow && <Eyebrow numero={numero}>{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow numero={numero} onBrand={onBrand}>{eyebrow}</Eyebrow>}
       <h2
         id={id}
         data-reveal="split"
-        className="font-editorial text-[clamp(1.5rem,4.5vw,3rem)] leading-[1.15] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.12em]"
+        className={cn("type-display", onBrand ? "text-on-brand" : "text-brand-deep")}
       >
         <span className="sr-only">{title}</span>
         <SplitText texto={title} />

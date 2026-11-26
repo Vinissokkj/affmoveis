@@ -17,106 +17,128 @@ const BOTAO = cn(
  */
 export function FinalCta() {
   const { encerramento } = homeEditorial;
-  const whatsapp = whatsappUrl("Olá! Gostaria de solicitar uma cotação de mobiliário escolar.");
+  const whatsapp = whatsappUrl(
+    "Olá! Gostaria de solicitar uma cotação de mobiliário escolar.",
+  );
 
   return (
     <section
-      data-tone="light"
+      data-tone="dark"
       aria-labelledby="cta-final-titulo"
-      className="relative overflow-hidden border-t border-dashed border-cream bg-page text-primary print:hidden"
+      className="relative overflow-hidden bg-page print:hidden"
     >
-      <Container className="py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-        <div className="mx-auto flex max-w-[920px] flex-col items-center gap-lg rounded-lg border border-dashed border-cream bg-subtle/70 px-lg py-2xl text-center sm:px-2xl">
-          <p data-reveal="fade" className={cn("flex items-center justify-center gap-md text-link", CAPS)}>
-            <span data-reveal="line" aria-hidden="true" className="block h-px w-10 bg-link" />
-            <span>{encerramento.eyebrow}</span>
-            <span data-reveal="line" aria-hidden="true" className="block h-px w-10 bg-link" />
-          </p>
-
-          <h2
-            id="cta-final-titulo"
-            data-reveal="split"
-            className="font-editorial text-[clamp(1.5rem,4.2vw,3rem)] leading-[1.18] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.1em]"
-          >
-            <span className="sr-only">{ctaFinal.titulo}</span>
-            <SplitText texto={ctaFinal.titulo} />
-          </h2>
-
-          <p
-            data-reveal="up"
-            style={{ "--d": "160ms" } as CSSProperties}
-            className="max-w-[640px] type-body-lg text-secondary"
-          >
-            {encerramento.texto}
-          </p>
-
-          <div
-            data-reveal="up"
-            style={{ "--d": "240ms" } as CSSProperties}
-            className="flex flex-wrap items-center justify-center gap-md pt-xs"
-          >
-            <Link
-              href={ctaFinal.ctaPrimario.href}
+      <div
+        aria-hidden="true"
+        className="clip-diag-b absolute inset-x-0 top-0 bottom-0 bg-accent"
+      />
+      <div className="brand-band clip-diag-b relative mb-[4px]">
+        <Container className="py-3xl pb-[calc(var(--diag-h)+var(--spacing-3xl))] lg:py-4xl lg:pb-[calc(var(--diag-h)+var(--spacing-4xl))]">
+          <div className="mx-auto flex max-w-[920px] flex-col items-center gap-lg px-lg text-center sm:px-2xl">
+            <p
+              data-reveal="fade"
               className={cn(
-                BOTAO,
-                "border-brand bg-brand text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                "flex items-center justify-center gap-md text-white",
+                CAPS,
               )}
             >
-              <span>{ctaFinal.ctaPrimario.label}</span>
-              <span aria-hidden="true">→</span>
-            </Link>
+              <span
+                data-reveal="line"
+                aria-hidden="true"
+                className="block h-px w-10 bg-accent"
+              />
+              <span>{encerramento.eyebrow}</span>
+              <span
+                data-reveal="line"
+                aria-hidden="true"
+                className="block h-px w-10 bg-accent"
+              />
+            </p>
 
-            <Link
-              href={encerramento.ctaCatalogo.href}
-              className={cn(
-                BOTAO,
-                "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
-              )}
+            <h2
+              id="cta-final-titulo"
+              data-reveal="split"
+              className="type-display text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.12] text-white"
             >
-              {encerramento.ctaCatalogo.label}
-            </Link>
+              <span className="sr-only">{ctaFinal.titulo}</span>
+              <SplitText texto={ctaFinal.titulo} />
+            </h2>
 
-            {whatsapp ? (
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  BOTAO,
-                  "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
-                )}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  aria-hidden="true"
-                  className="size-4"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 20l1.4-3.8A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-12.7 7.4L3 20z"
-                  />
-                </svg>
-                <span>{ctaFinal.ctaWhatsapp.label}</span>
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-            ) : (
+            <p
+              data-reveal="up"
+              style={{ "--d": "160ms" } as CSSProperties}
+              className="max-w-[640px] type-body-lg text-white/90"
+            >
+              {encerramento.texto}
+            </p>
+
+            <div
+              data-reveal="up"
+              style={{ "--d": "240ms" } as CSSProperties}
+              className="flex flex-wrap items-center justify-center gap-md pt-xs"
+            >
               <Link
-                href="/contato"
+                href={ctaFinal.ctaPrimario.href}
                 className={cn(
                   BOTAO,
-                  "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  "border-white bg-white text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)] hover:border-action",
                 )}
               >
-                {ctaFinal.ctaWhatsapp.label}
+                <span>{ctaFinal.ctaPrimario.label}</span>
+                <span aria-hidden="true">→</span>
               </Link>
-            )}
+
+              <Link
+                href={encerramento.ctaCatalogo.href}
+                className={cn(
+                  BOTAO,
+                  "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                )}
+              >
+                {encerramento.ctaCatalogo.label}
+              </Link>
+
+              {whatsapp ? (
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(
+                    BOTAO,
+                    "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  )}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                    className="size-4"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M3 20l1.4-3.8A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-12.7 7.4L3 20z"
+                    />
+                  </svg>
+                  <span>{ctaFinal.ctaWhatsapp.label}</span>
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              ) : (
+                <Link
+                  href="/contato"
+                  className={cn(
+                    BOTAO,
+                    "border-white bg-transparent text-white hover:border-action [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)]",
+                  )}
+                >
+                  {ctaFinal.ctaWhatsapp.label}
+                </Link>
+              )}
+            </div>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   );
 }
