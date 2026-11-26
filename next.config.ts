@@ -57,12 +57,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/produtos/aff-101-cadeira-em-resina-com-prancheta-em-formica",
-        destination: "/produtos/aff-19-cadeira-em-resina-com-prancheta-em-formica",
+        destination: "/produtos?categoria=cadeira-frontal",
         permanent: true,
       },
       {
         source: "/produtos/aff-25-conjunto-refeitorio-com-encosto",
-        destination: "/produtos/aff-25e-conjunto-refeitorio-com-encosto",
+        destination: "/produtos?categoria=refeitorio",
         permanent: true,
       },
       {

@@ -105,7 +105,7 @@ export const homeEditorial = {
     verFicha: "Ver ficha técnica",
     produtos: [
       "aff-18-cadeira-universitaria-com-prancheta-em-resina",
-      "aff-26-cadeira-estofada-universitaria-com-prancheta",
+      "aff-03-cadeira-com-prancheta-regulavel-em-resina",
       "aff-05-conjunto-retangular-em-resina-empilhavel",
       "aff-08-conjunto-cirandinha",
     ],
@@ -177,7 +177,7 @@ export const homeEditorial = {
         href: "/produtos?categoria=conjunto-escolar",
         produtos: [
           "aff-05-conjunto-retangular-em-resina-empilhavel",
-          "aff-11-conjunto-retangular",
+          "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
           "aff-13-conjunto-retangular-em-formica",
         ],
       },
@@ -188,7 +188,7 @@ export const homeEditorial = {
         href: "/produtos?categoria=cadeira-universitaria",
         produtos: [
           "aff-18-cadeira-universitaria-com-prancheta-em-resina",
-          "aff-26-cadeira-estofada-universitaria-com-prancheta",
+          "aff-15-longarina-em-resina",
           "aff-03-cadeira-com-prancheta-regulavel-em-resina",
         ],
       },
@@ -198,7 +198,7 @@ export const homeEditorial = {
         frase: "Escritório, sala dos professores e áreas coletivas",
         href: "/produtos?categoria=escritorio",
         produtos: [
-          "aff-51-conjunto-escritorio",
+          "aff-37-mesa-estacao-de-trabalho",
           "aff-33-conjunto-refeitorio",
           "aff-06-conjunto-professor-retangular",
         ],
@@ -276,7 +276,7 @@ export const homeEditorial = {
       verItem: "Ver especificações",
       verCatalogo: "Catálogo completo",
       produtos: [
-        "aff-51-conjunto-escritorio",
+        "aff-37-mesa-estacao-de-trabalho",
         "aff-33-conjunto-refeitorio",
         "aff-62-armario-com-duas-portas",
         "aff-106-estante-versatil",

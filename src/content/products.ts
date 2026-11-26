@@ -288,120 +288,51 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
   };
 }
 
-/** Fotos reais enviadas pelo cliente: substituem a principal (quando isolada) e alimentam a galeria. */
+/** Fotos reais enviadas pelo cliente (apenas em fundo branco): substituem a principal e alimentam a galeria. */
 const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGaleria[] }> = {
   "AFF 08": {
     imagem: { src: "/images/produtos/aff-08-conjunto-cirandinha-foto.webp", alt: "Conjunto Cirandinha (AFF 08) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Conjunto Cirandinha (AFF 08), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-08-conjunto-cirandinha-1.webp", alt: "Conjunto Cirandinha (AFF 08), em ambiente de uso" },
-      { rotulo: "Ambientada 2", legenda: "Conjunto Cirandinha (AFF 08), dois conjuntos lado a lado", tom: "info", src: "/images/produtos/galeria/aff-08-conjunto-cirandinha-2.webp", alt: "Conjunto Cirandinha (AFF 08), dois conjuntos lado a lado" },
-      { rotulo: "Ambientada 3", legenda: "Conjunto Cirandinha (AFF 08), conjuntos montados em grupos, em sala", tom: "info", src: "/images/produtos/galeria/aff-08-conjunto-cirandinha-3.webp", alt: "Conjunto Cirandinha (AFF 08), conjuntos montados em grupos, em sala" },
-    ],
-  },
-  "AFF 22": {
-    // Principal continua a foto em fundo branco; a foto de sala (antiga principal do AFF 10) vai para a galeria.
-    galeria: [
-      { rotulo: "Em sala de aula", legenda: "Conjuntos hexagonais em fórmica (AFF 22) em sala de aula", tom: "info", src: "/images/produtos/aff-22-conjunto-hexagonal-em-formica-foto.webp", alt: "Conjuntos hexagonais em fórmica (AFF 22) em sala de aula" },
-      { rotulo: "Ambientada", legenda: "Conjunto hexagonal em fórmica (AFF 22), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-22-conjunto-hexagonal-em-formica-1.webp", alt: "Conjunto hexagonal em fórmica (AFF 22), em ambiente de uso" },
-      { rotulo: "Ambientada 2", legenda: "Conjunto hexagonal em fórmica (AFF 22), em biblioteca", tom: "info", src: "/images/produtos/galeria/aff-22-conjunto-hexagonal-em-formica-2.webp", alt: "Conjunto hexagonal em fórmica (AFF 22), em biblioteca" },
-      { rotulo: "Ambientada 3", legenda: "Conjunto hexagonal em fórmica (AFF 22), em sala", tom: "info", src: "/images/produtos/galeria/aff-22-conjunto-hexagonal-em-formica-3.webp", alt: "Conjunto hexagonal em fórmica (AFF 22), em sala" },
-    ],
-  },
-  "AFF 11": {
-    imagem: { src: "/images/produtos/aff-11-conjunto-retangular-foto.webp", alt: "Conjunto retangular (AFF 11) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Outro ângulo", legenda: "Conjunto retangular (AFF 11), vista em perspectiva", src: "/images/produtos/galeria/aff-11-conjunto-retangular-1.webp", alt: "Conjunto retangular (AFF 11), vista em perspectiva" },
-      { rotulo: "Ambientada", legenda: "Conjunto retangular (AFF 11), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-11-conjunto-retangular-2.webp", alt: "Conjunto retangular (AFF 11), em ambiente de uso" },
-    ],
-  },
-  "AFF 04": {
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-04-conjunto-tetra-trapezio-1.webp", alt: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso" },
-      { rotulo: "Ambientada 2", legenda: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-04-conjunto-tetra-trapezio-2.webp", alt: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso" },
-      { rotulo: "Ambientada 3", legenda: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-04-conjunto-tetra-trapezio-3.webp", alt: "Conjunto tetra-trapézio (AFF 04), em ambiente de uso" },
-    ],
+    galeria: [],
   },
   "AFF 12": {
     imagem: { src: "/images/produtos/aff-12-conjunto-quadrado-foto.webp", alt: "Conjunto quadrado (AFF 12) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Conjunto quadrado (AFF 12), vista geral", tom: "info", src: "/images/produtos/galeria/aff-12-conjunto-quadrado-1.webp", alt: "Conjunto quadrado (AFF 12), vista geral" },
-    ],
+    galeria: [],
   },
   "AFF 12 R": {
     galeria: [
       { rotulo: "Frontal", legenda: "Conjunto redondo (AFF 12 R), vista frontal", src: "/images/produtos/aff-12r-conjunto-redondo-foto.webp", alt: "Conjunto redondo (AFF 12 R), vista frontal" },
       { rotulo: "Outro ângulo", legenda: "Conjunto redondo (AFF 12 R), vista de cima", src: "/images/produtos/galeria/aff-12r-conjunto-redondo-1.webp", alt: "Conjunto redondo (AFF 12 R), vista de cima" },
-      { rotulo: "Ambientada", legenda: "Conjunto redondo (AFF 12 R), em sala de educação infantil", tom: "info", src: "/images/produtos/galeria/aff-12r-conjunto-redondo-2.webp", alt: "Conjunto redondo (AFF 12 R), em sala de educação infantil" },
+    ],
+  },
+  "AFF 03": {
+    imagem: { src: "/images/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03) — AFFMOVEIS" },
+    galeria: [
+      { rotulo: "Outro ângulo", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral", src: "/images/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral" },
     ],
   },
   "AFF 18": {
+    imagem: { src: "/images/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina-foto.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18) — AFFMOVEIS" },
     galeria: [
-      { rotulo: "Ambientada", legenda: "Cadeira universitária com prancheta em resina (AFF 18), em sala de aula", tom: "info", src: "/images/produtos/galeria/aff-18-cadeira-universitaria-com-prancheta-em-resina-1.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), em sala de aula" },
-      { rotulo: "Ambientada 2", legenda: "Cadeira universitária com prancheta em resina (AFF 18), em área externa", tom: "info", src: "/images/produtos/galeria/aff-18-cadeira-universitaria-com-prancheta-em-resina-2.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), em área externa" },
-      { rotulo: "Frontal", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista frontal, em área externa", tom: "info", src: "/images/produtos/galeria/aff-18-cadeira-universitaria-com-prancheta-em-resina-3.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista frontal, em área externa" },
+      { rotulo: "Frontal", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-1.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
+      { rotulo: "Lateral", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-2.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto" },
+      { rotulo: "Outro ângulo", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-3.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
+      { rotulo: "Outro ângulo 2", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-4.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira em perspectiva" },
     ],
   },
   "AFF 45": {
     imagem: { src: "/images/produtos/aff-45-cadeira-em-resina-com-prancheta-frontal-em-formica-foto.webp", alt: "Cadeira em resina com prancheta frontal em fórmica (AFF 45) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), em área externa", tom: "info", src: "/images/produtos/galeria/aff-45-cadeira-em-resina-com-prancheta-frontal-em-formica-1.webp", alt: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), em área externa" },
-      { rotulo: "Lateral", legenda: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), vista lateral, em sala de aula", tom: "info", src: "/images/produtos/galeria/aff-45-cadeira-em-resina-com-prancheta-frontal-em-formica-2.webp", alt: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), vista lateral, em sala de aula" },
-      { rotulo: "Detalhe", legenda: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), vista por trás, em sala de aula", tom: "info", src: "/images/produtos/galeria/aff-45-cadeira-em-resina-com-prancheta-frontal-em-formica-3.webp", alt: "Cadeira em resina com prancheta frontal em fórmica (AFF 45), vista por trás, em sala de aula" },
-    ],
-  },
-  "AFF 47": {
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), em área externa coberta", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-1.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), em área externa coberta" },
-      { rotulo: "Frontal", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista frontal", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-2.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista frontal" },
-      { rotulo: "Lateral", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista lateral", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-3.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista lateral" },
-      { rotulo: "Frontal 2", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista frontal", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-4.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista frontal" },
-      { rotulo: "Lateral 2", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista lateral", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-5.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), vista lateral" },
-      { rotulo: "Ambientada 2", legenda: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), em área externa coberta", tom: "info", src: "/images/produtos/galeria/aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina-6.webp", alt: "Conjunto retangular em fórmica com cadeira em resina (AFF 47), em área externa coberta" },
-    ],
-  },
-  "AFF 03": {
-    imagem: { src: "/images/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina-foto.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Frontal", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-1.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva" },
-      { rotulo: "Lateral", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-2.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva, lado oposto" },
-      { rotulo: "Outro ângulo", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-3.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista em perspectiva" },
-      { rotulo: "Outro ângulo 2", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista traseira em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-4.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista traseira em perspectiva" },
-    ],
+    galeria: [],
   },
   "AFF 05": {
     galeria: [
       { rotulo: "Outro ângulo", legenda: "Três conjuntos retangulares em resina empilháveis (AFF 05), lado a lado", src: "/images/produtos/aff-05-conjunto-retangular-em-resina-empilhavel-foto.webp", alt: "Três conjuntos retangulares em resina empilháveis (AFF 05), lado a lado" },
     ],
   },
-  "AFF 26": {
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Cadeira estofada universitária com prancheta (AFF 26), em ambiente de uso", tom: "info", src: "/images/produtos/galeria/aff-26-cadeira-estofada-universitaria-com-prancheta-1.webp", alt: "Cadeira estofada universitária com prancheta (AFF 26), em ambiente de uso" },
-    ],
-  },
-  "AFF 15": {
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Longarina em resina (AFF 15), três lugares, em galpão", tom: "info", src: "/images/produtos/galeria/aff-15-longarina-em-resina-1.webp", alt: "Longarina em resina (AFF 15), três lugares, em galpão" },
-      { rotulo: "Frontal", legenda: "Longarina em resina (AFF 15), vista frontal, três lugares", tom: "info", src: "/images/produtos/galeria/aff-15-longarina-em-resina-2.webp", alt: "Longarina em resina (AFF 15), vista frontal, três lugares" },
-      { rotulo: "Frontal 2", legenda: "Longarina em resina (AFF 15), vista frontal, três lugares", tom: "info", src: "/images/produtos/galeria/aff-15-longarina-em-resina-3.webp", alt: "Longarina em resina (AFF 15), vista frontal, três lugares" },
-      { rotulo: "Frontal 3", legenda: "Longarina em resina (AFF 15), vista frontal, três lugares", tom: "info", src: "/images/produtos/galeria/aff-15-longarina-em-resina-4.webp", alt: "Longarina em resina (AFF 15), vista frontal, três lugares" },
-      { rotulo: "Lateral", legenda: "Longarina em resina (AFF 15), vista lateral", tom: "info", src: "/images/produtos/galeria/aff-15-longarina-em-resina-5.webp", alt: "Longarina em resina (AFF 15), vista lateral" },
-    ],
-  },
   "AFF 33": {
     imagem: { src: "/images/produtos/aff-33-conjunto-refeitorio-foto.webp", alt: "Conjunto refeitório (AFF 33) — AFFMOVEIS" },
-    galeria: [
-    ],
+    galeria: [],
   },
-  "AFF 25e": {
-    imagem: { src: "/images/produtos/aff-25e-conjunto-refeitorio-com-encosto-foto.webp", alt: "Conjunto refeitório com encosto (AFF 25e) — AFFMOVEIS" },
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Conjunto refeitório com encosto (AFF 25e), em galpão", tom: "info", src: "/images/produtos/galeria/aff-25e-conjunto-refeitorio-com-encosto-2.webp", alt: "Conjunto refeitório com encosto (AFF 25e), em galpão" },
-      { rotulo: "Frontal 2", legenda: "Conjunto refeitório com encosto (AFF 25e), vista frontal, em galpão", tom: "info", src: "/images/produtos/galeria/aff-25e-conjunto-refeitorio-com-encosto-3.webp", alt: "Conjunto refeitório com encosto (AFF 25e), vista frontal, em galpão" },
-      { rotulo: "Lateral", legenda: "Conjunto refeitório com encosto (AFF 25e), vista lateral, em galpão", tom: "info", src: "/images/produtos/galeria/aff-25e-conjunto-refeitorio-com-encosto-4.webp", alt: "Conjunto refeitório com encosto (AFF 25e), vista lateral, em galpão" },
-      { rotulo: "Detalhe", legenda: "Conjunto refeitório com encosto (AFF 25e), vista de cima, em galpão", tom: "info", src: "/images/produtos/galeria/aff-25e-conjunto-refeitorio-com-encosto-5.webp", alt: "Conjunto refeitório com encosto (AFF 25e), vista de cima, em galpão" },
-    ],
-  },
-  // Códigos 200–203: provisórios, aguardando confirmação do cliente.
+  // Códigos 200 e 203: provisórios, aguardando confirmação do cliente.
   "AFF 200": {
     imagem: { src: "/images/produtos/aff-200-cadeira-estofada-fixa-foto.webp", alt: "Cadeira estofada fixa (AFF 200) — AFFMOVEIS" },
     galeria: [
@@ -409,24 +340,9 @@ const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGa
       { rotulo: "Outro ângulo 2", legenda: "Cadeira estofada fixa (AFF 200), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-200-cadeira-estofada-fixa-2.webp", alt: "Cadeira estofada fixa (AFF 200), vista em perspectiva, lado oposto" },
     ],
   },
-  "AFF 201": {
-    imagem: { src: "/images/produtos/aff-201-cadeira-em-resina-foto.webp", alt: "Cadeira em resina (AFF 201) — AFFMOVEIS" },
-    galeria: [],
-  },
-  "AFF 202": {
-    imagem: { src: "/images/produtos/aff-202-bancada-em-l-sob-medida-foto.webp", alt: "Bancada em L sob medida (AFF 202), em sala temática", ambientada: true },
-    galeria: [],
-  },
   "AFF 203": {
     imagem: { src: "/images/produtos/aff-203-cadeira-giratoria-em-resina-foto.webp", alt: "Cadeira giratória em resina (AFF 203) — AFFMOVEIS" },
     galeria: [],
-  },
-  "AFF 21": {
-    galeria: [
-      { rotulo: "Ambientada", legenda: "Cadeira com prancheta frontal em fórmica (AFF 21), em área externa", tom: "info", src: "/images/produtos/galeria/aff-21-cadeira-com-prancheta-frontal-em-formica-1.webp", alt: "Cadeira com prancheta frontal em fórmica (AFF 21), em área externa" },
-      { rotulo: "Ambientada 2", legenda: "Cadeira com prancheta frontal em fórmica (AFF 21), em área externa", tom: "info", src: "/images/produtos/galeria/aff-21-cadeira-com-prancheta-frontal-em-formica-2.webp", alt: "Cadeira com prancheta frontal em fórmica (AFF 21), em área externa" },
-      { rotulo: "Frontal", legenda: "Cadeira com prancheta frontal em fórmica (AFF 21), vista frontal, em área externa", tom: "info", src: "/images/produtos/galeria/aff-21-cadeira-com-prancheta-frontal-em-formica-3.webp", alt: "Cadeira com prancheta frontal em fórmica (AFF 21), vista frontal, em área externa" },
-    ],
   },
 };
 
@@ -436,14 +352,12 @@ const lista: Produto[] = [
     materiais: ["resina"],
     imagem: foto("aff-08-conjunto-cirandinha", "AFF 08", "Conjunto Cirandinha"),
   }),
-  modelo("AFF 11", "Conjunto retangular", "infantil", { materiais: ["resina"] }),
   modelo("AFF 12", "Conjunto quadrado", "infantil", {
     materiais: ["resina"],
     imagem: foto("aff-12-conjunto-quadrado", "AFF 12", "Conjunto quadrado"),
   }),
   modelo("AFF 12 R", "Conjunto redondo", "infantil", { materiais: ["resina"] }),
   // Linha infantil em fórmica
-  modelo("AFF 24", "Conjunto quadrado em fórmica", "infantil"),
   modelo("AFF 13", "Conjunto retangular em fórmica", "infantil", {
     imagem: foto("aff-13-conjunto-retangular-em-formica", "AFF 13", "Conjunto retangular em fórmica"),
   }),
@@ -464,29 +378,15 @@ const lista: Produto[] = [
     imagem: foto("aff-03-cadeira-com-prancheta-regulavel-em-resina", "AFF 03", "Cadeira com prancheta regulável em resina"),
   }),
   modelo("AFF 28", "Cadeira estofada com prancheta em fórmica", "cadeira-frontal"),
-  modelo("AFF 19", "Cadeira em resina com prancheta em fórmica", "cadeira-frontal"),
-  modelo("AFF 20", "Cadeira com prancheta em fórmica", "cadeira-frontal"),
-  modelo("AFF 21", "Cadeira com prancheta frontal em fórmica", "cadeira-frontal"),
-  modelo("AFF 112", "Cadeira estofada com prancheta regulável em resina", "cadeira-frontal"),
   // Cadeira universitária — "Ensino fundamental ao universitário"
   modelo("AFF 18", "Cadeira universitária com prancheta em resina", "cadeira-universitaria", {
     imagem: foto("aff-18-cadeira-universitaria-com-prancheta-em-resina", "AFF 18", "Cadeira universitária com prancheta em resina"),
-  }),
-  modelo("AFF 17", "Cadeira universitária em resina com prancheta em fórmica", "cadeira-universitaria"),
-  modelo("AFF 26e", "Cadeira estofada universitária com prancheta escamoteável", "cadeira-universitaria"),
-  modelo("AFF 49", "Cadeira universitária com prancheta em fórmica", "cadeira-universitaria"),
-  modelo("AFF 26", "Cadeira estofada universitária com prancheta", "cadeira-universitaria", {
-    imagem: foto("aff-26-cadeira-estofada-universitaria-com-prancheta", "AFF 26", "Cadeira estofada universitária com prancheta"),
   }),
   // Conjunto professor e armário
   modelo("AFF 06", "Conjunto professor retangular", "professor-e-armario", {
     faixas: ["adulto-professor"],
     ambientes: ["sala-de-aula"],
     imagem: foto("aff-06-conjunto-professor-retangular", "AFF 06", "Conjunto professor retangular"),
-  }),
-  modelo("AFF 65", "Conjunto professor trapézio", "professor-e-armario", {
-    faixas: ["adulto-professor"],
-    ambientes: ["sala-de-aula"],
   }),
   modelo("AFF 60", "Escaninho de 16 vãos", "professor-e-armario"),
   modelo("AFF 61", "Estante", "professor-e-armario", { ambientes: ["sala-de-aula", "administracao", "biblioteca"] }),
@@ -501,54 +401,27 @@ const lista: Produto[] = [
     ambientes: ["sala-de-aula", "creche", "biblioteca"],
     imagem: foto("aff-64-estante-colorida", "AFF 64", "Estante colorida"),
   }),
-  modelo("AFF 67", "Balcão sob medida", "professor-e-armario", {
-    imagem: foto("aff-67-balcao-sob-medida", "AFF 67", "Balcão sob medida"),
-  }),
   modelo("AFF 31", "Quadro sob medida", "professor-e-armario", { ambientes: ["sala-de-aula"] }),
-  // Bancada de madeira sob medida: sem paleta de estrutura metálica.
-  modelo("AFF 202", "Bancada em L sob medida", "professor-e-armario", { coresEstrutura: [] }),
   // Conjunto refeitório
   modelo("AFF 33", "Conjunto refeitório", "refeitorio", {
     imagem: foto("aff-33-conjunto-refeitorio", "AFF 33", "Conjunto refeitório"),
   }),
-  modelo("AFF 25e", "Conjunto refeitório com encosto", "refeitorio"),
-  modelo("AFF 100", "Conjunto refeitório com cadeira em fórmica", "refeitorio"),
   modelo("AFF 46", "Conjunto refeitório com cadeira em resina", "refeitorio"),
   // Cadeiras e longarinas
   modelo("AFF 16", "Longarina estofada", "cadeira-universitaria", { faixas: [], ambientes: ["administracao"] }),
   modelo("AFF 15", "Longarina em resina", "cadeira-universitaria", { faixas: [], ambientes: ["administracao"] }),
   modelo("AFF 52", "Banco para laboratório", "cadeira-universitaria", { faixas: [], ambientes: ["laboratorio"] }),
   modelo("AFF 71", "Cadeira em fórmica", "cadeira-universitaria", { faixas: [], ambientes: [] }),
-  modelo("AFF 27", "Cadeira estofada", "cadeira-universitaria", {
-    faixas: [],
-    ambientes: [],
-  }),
   modelo("AFF 68", "Cadeira em resina infantil", "cadeira-universitaria", { faixas: ["educacao-infantil"], ambientes: [] }),
   modelo("AFF 81", "Cadeira em resina adulto", "cadeira-universitaria", { faixas: ["adulto-professor"], ambientes: [] }),
   modelo("AFF 200", "Cadeira estofada fixa", "cadeira-universitaria", { faixas: [] }),
-  modelo("AFF 201", "Cadeira em resina", "cadeira-universitaria", { faixas: [] }),
   modelo("AFF 203", "Cadeira giratória em resina", "cadeira-universitaria", { faixas: [] }),
   // Linha escritório
-  modelo("AFF 51", "Conjunto escritório", "escritorio", {
-    imagem: foto("aff-51-conjunto-escritorio", "AFF 51", "Conjunto escritório"),
-  }),
-  modelo("AFF 29e", "Cadeira presidente", "escritorio", {
-    imagem: foto("aff-29e-cadeira-presidente", "AFF 29e", "Cadeira presidente"),
-  }),
-  modelo("AFF 29", "Cadeira presidente cromado", "escritorio", {
-    imagem: foto("aff-29-cadeira-presidente-cromado", "AFF 29", "Cadeira presidente cromado"),
-  }),
   modelo("AFF 39", "Cadeira executiva", "escritorio", {
     imagem: foto("aff-39-cadeira-executiva", "AFF 39", "Cadeira executiva"),
   }),
   modelo("AFF 37", "Mesa estação de trabalho", "escritorio", {
     imagem: foto("aff-37-mesa-estacao-de-trabalho", "AFF 37", "Mesa estação de trabalho"),
-  }),
-  modelo("AFF 59", "Mesa administrativa", "escritorio", {
-    imagem: foto("aff-59-mesa-administrativa", "AFF 59", "Mesa administrativa"),
-  }),
-  modelo("AFF 38", "Mesa escritório", "escritorio", {
-    imagem: foto("aff-38-mesa-escritorio", "AFF 38", "Mesa escritório"),
   }),
 ];
 

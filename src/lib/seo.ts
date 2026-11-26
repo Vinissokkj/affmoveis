@@ -16,7 +16,19 @@ export const siteUrl = (
  * Campos fixos do Open Graph. O Next substitui (não mescla) `openGraph` de uma página,
  * então páginas que definem o seu próprio devem espalhar esta base.
  */
-export const openGraphBase = { type: "website" as const, locale: "pt_BR", siteName: "AFFMOVEIS" };
+export const openGraphBase = {
+  type: "website" as const,
+  locale: "pt_BR",
+  siteName: "AFFMOVEIS",
+  images: [
+    {
+      url: "/images/og-affmoveis.jpg",
+      width: 1200,
+      height: 630,
+      alt: "AFFMOVEIS — Mobiliário escolar e institucional",
+    },
+  ],
+};
 
 /** Remove placeholders "[confirmar…]" de textos usados em meta tags e dados estruturados. */
 export const semPlaceholders = (texto: string) =>

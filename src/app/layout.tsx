@@ -42,9 +42,16 @@ export const metadata: Metadata = {
   description: descricao,
   openGraph: {
     ...openGraphBase,
+    url: "/",
     title: "AFFMOVEIS — Mobiliário escolar e institucional",
     description: descricao,
   },
+  twitter: {
+    card: "summary_large_image",
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   formatDetection: { telephone: false },
 };
 

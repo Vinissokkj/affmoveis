@@ -62,7 +62,7 @@ export default function ContatoPage() {
                 key={c.titulo}
                 data-reveal="up"
                 style={{ "--d": `${i * 80}ms` } as CSSProperties}
-                className="group flex flex-col gap-sm rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover"
+                className="group flex min-w-0 flex-col gap-sm rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-card-hover"
               >
                 <div className="flex items-center justify-between gap-sm border-b border-default pb-xs">
                   <h2 className={cn("text-brand", CAPS)}>
@@ -70,7 +70,16 @@ export default function ContatoPage() {
                   </h2>
                   <span aria-hidden="true" className="h-[2px] w-6 bg-error transition-all duration-300 group-hover:w-10" />
                 </div>
-                <p className="break-words font-sans text-xl font-semibold text-primary">{c.valor}</p>
+                <p
+                  className={cn(
+                    "font-sans font-semibold text-primary",
+                    c.titulo === "E-mail"
+                      ? "break-words text-base xl:text-[1.0625rem]"
+                      : "break-words text-xl",
+                  )}
+                >
+                  {c.valor}
+                </p>
                 {c.acao && (
                   <a
                     href={c.acao.href}
