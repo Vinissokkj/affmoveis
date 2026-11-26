@@ -50,18 +50,14 @@ export const contato = {
   /** Só dígitos, com DDI (ex.: 5521999999999). */
   // Sem a variável de ambiente, usa o WhatsApp do Linktree oficial (linktr.ee/affmoveis): (21) 99807-3193.
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP?.trim() || "5521998073193") as Dado,
-  site: "www.aff-moveis.com.br",
+  site: "affmoveis.center",
 } as const;
 
 export type NavLink = { label: string; href: string };
 
-/** Menu principal (Header, nó 3:23). */
+/** Menu principal (Header): enxuto, focado em catálogo e contato. */
 export const navPrincipal: NavLink[] = [
   { label: "Produtos", href: "/produtos" },
-  { label: "Órgãos Públicos", href: "/orgaos-publicos" },
-  { label: "Qualidade", href: "/qualidade" },
-  { label: "Sobre", href: "/sobre" },
-  { label: "FAQ", href: "/faq" },
   { label: "Contato", href: "/contato" },
 ];
 
@@ -87,10 +83,12 @@ export const rodape: FooterColumn[] = [
     ],
   },
   {
-    titulo: "Órgãos públicos",
+    titulo: "Institucional",
     itens: [
-      { label: "Como comprar de nós", href: "/orgaos-publicos#como-comprar" },
-      { label: "Perguntas frequentes", href: "/faq" },
+      { label: "Órgãos públicos", href: "/orgaos-publicos" },
+      { label: "Qualidade", href: "/qualidade" },
+      { label: "Sobre a AFFMOVEIS", href: "/sobre" },
+      { label: "Perguntas frequentes (FAQ)", href: "/faq" },
     ],
   },
   {

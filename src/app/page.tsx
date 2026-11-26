@@ -67,34 +67,51 @@ export default function HomePage() {
     <div className="relative overflow-x-clip bg-page text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cena 01 — Abertura arquitetônica em Branco Puro & Azul com imagem de ambiente escolar */}
+      {/* Cena 01 — Abertura: foto grande em diagonal, cartão claro sobreposto e blocos de cor da marca */}
       <section
         id="hero"
         data-hero=""
-        data-tone="light"
+        data-tone="dark"
         aria-labelledby="hero-titulo"
-        className="hm-hero relative flex flex-col justify-between overflow-hidden border-b border-dashed border-cream bg-page text-primary"
+        className="hm-hero brand-hero relative flex flex-col justify-between overflow-hidden text-on-brand"
       >
-        <div className="relative z-10 flex flex-1 items-center">
-          <div className="w-full">
-            <Container className="flex flex-col items-center gap-lg py-2xl text-center lg:border-x lg:border-dashed lg:border-cream">
-              <p
-                className={cn(
-                  "hm-load-up inline-flex flex-wrap items-center justify-center gap-x-md gap-y-xs rounded-full border border-default bg-subtle px-md py-1.5 text-secondary",
-                  CAPS,
-                )}
-              >
-                <span className="text-brand">{hero.eyebrow}</span>
+        <div className="relative z-10 flex flex-1 flex-col lg:justify-center">
+          {/* Blocos de cor decorativos */}
+          <div data-parallax="0.04" aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <div style={atraso(0)} className="brand-hero-panel--a" />
+            <div style={atraso(90)} className="brand-hero-panel--b" />
+            <div style={atraso(180)} className="brand-hero-stripe" />
+          </div>
+
+          {/* Foto: em cima no celular, à esquerda (62vw) no desktop */}
+          <div className="brand-hero-photo relative aspect-[4/3] w-full overflow-hidden bg-brand-deep lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[62vw]">
+            <div className="hm-hero-media absolute inset-0">
+              <Image
+                src={hero.imagem.src}
+                alt={hero.imagem.alt}
+                fill
+                preload
+                sizes="(min-width: 1024px) 62vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          <Container className="relative grid w-full lg:grid-cols-12 lg:py-3xl">
+            <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 lg:p-2xl">
+              <p className={cn("hm-load-up inline-flex items-center gap-sm text-link", CAPS)}>
+                <span aria-hidden="true" className="block h-1 w-8 bg-accent" />
+                {hero.eyebrow}
               </p>
 
               <h1
                 id="hero-titulo"
-                className="hm-load max-w-[1060px] font-editorial text-[clamp(1.75rem,4.8vw,4.4rem)] leading-[1.1] font-normal uppercase tracking-[0.06em] text-primary sm:tracking-[0.16em]"
+                className="hm-load type-display text-primary"
               >
                 <span className="sr-only">{tituloCompleto(hero.titulo)}</span>
                 <SplitText className="block" texto={hero.titulo.antes} />
                 <SplitText
-                  className="block py-2xs type-editorial-italic text-[0.54em] text-link"
+                  className="brand-mark block w-fit"
                   texto={hero.titulo.italico}
                   inicio={palavrasAntes}
                 />
@@ -105,25 +122,16 @@ export default function HomePage() {
                 />
               </h1>
 
-              <span
-                aria-hidden="true"
-                style={atraso(150)}
-                className="hm-load-line block h-px w-32 bg-brand/30"
-              />
-
-              <p style={atraso(220)} className="hm-load-up max-w-[680px] type-body-lg text-secondary">
+              <p style={atraso(220)} className="hm-load-up max-w-[560px] type-body-lg text-secondary">
                 {hero.texto}
               </p>
 
-              <div
-                style={atraso(300)}
-                className="hm-load-up flex flex-wrap items-center justify-center gap-md"
-              >
+              <div style={atraso(300)} className="hm-load-up flex flex-wrap items-center gap-md">
                 <Link
                   href={hero.ctaPrimario.href}
                   className={cn(
                     BOTAO,
-                    "border-brand bg-brand text-on-brand [--btn-fill:var(--color-text-link)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "border-action bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]",
                   )}
                 >
                   <span>{hero.ctaPrimario.label}</span>
@@ -133,78 +141,32 @@ export default function HomePage() {
                   href={hero.ctaSecundario.href}
                   className={cn(
                     BOTAO,
-                    "border-default bg-page text-primary hover:border-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
+                    "border-brand bg-page text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]",
                   )}
                 >
                   {hero.ctaSecundario.label}
                 </Link>
               </div>
-
-              {/* Janela panorâmica emoldurada com imagem em alta definição do ambiente escolar */}
-              <div
-                className="mt-sm w-full max-w-[1060px] overflow-hidden rounded-lg border border-default bg-page shadow-card-hover"
-              >
-                <div className="flex items-center justify-between border-b border-default bg-subtle px-md py-2xs text-xs text-secondary">
-                  <span className={cn("text-brand", CAPS)}>AFF Móveis Escolares · Padrão Industrial</span>
-                  <span className="font-mono text-[0.7rem] text-link">SAE/ABNT 1006 · Epóxi-pó</span>
-                </div>
-                <div className="relative aspect-[21/9] min-h-[220px] w-full overflow-hidden bg-subtle">
-                  <div className="hm-hero-media absolute inset-0">
-                    <Image
-                      src={hero.imagem.src}
-                      alt={hero.imagem.alt}
-                      fill
-                      preload
-                      sizes="(max-width: 1060px) 100vw, 1060px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-page/90 via-page/35 to-transparent"
-                  />
-                  <span
-                    className={cn(
-                      "absolute bottom-sm left-md hidden rounded-md border border-default bg-page/95 px-sm py-2xs text-primary shadow-xs sm:inline-block",
-                      CAPS,
-                    )}
-                  >
-                    Fabricação própria desde 1986 · Estrutura SAE/ABNT 1006
-                  </span>
-                  <Link
-                    href="/sobre"
-                    className={cn(
-                      "absolute right-md bottom-sm hidden items-center gap-xs rounded-md border border-brand bg-brand px-sm py-2xs text-on-brand shadow-xs transition-colors hover:bg-action-hover sm:inline-flex",
-                      CAPS,
-                    )}
-                  >
-                    <span>Conhecer a fábrica</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </div>
-            </Container>
-          </div>
+            </div>
+          </Container>
         </div>
 
         {/* Rodapé do hero: notas laterais e convite à rolagem */}
         <div className="relative z-10">
-          <Container className="pb-xl lg:border-x lg:border-dashed lg:border-cream">
+          <Container className="pt-lg pb-lg">
             <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
-              <p className={cn("hidden flex-1 text-secondary md:block", CAPS)}>
-                {hero.notaEsquerda}
-              </p>
+              <p className={cn("hidden flex-1 text-on-brand/90 md:block", CAPS)}>{hero.notaEsquerda}</p>
               <a
                 href="#apresentacao"
                 className={cn(
-                  "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-link transition-colors hover:text-primary md:mx-0",
+                  "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-on-brand transition-colors hover:text-accent md:mx-0",
                   CAPS,
                 )}
               >
                 <span>{hero.rolar}</span>
                 <span className="hm-cue-line" aria-hidden="true" />
               </a>
-              <p className={cn("hidden flex-1 text-right text-secondary md:block", CAPS)}>
+              <p className={cn("hidden flex-1 text-right text-on-brand/90 md:block", CAPS)}>
                 {hero.notaDireita}
               </p>
             </div>
@@ -590,6 +552,68 @@ export default function HomePage() {
               )}
             </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Saiba mais — atalhos institucionais no final da página principal */}
+      <section
+        id="saiba-mais"
+        data-tone="light"
+        aria-labelledby="saiba-mais-titulo"
+        className="relative border-t border-dashed border-cream bg-page text-primary"
+      >
+        <Container className="flex flex-col gap-xl py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
+          <div className="flex flex-col gap-xs">
+            <Eyebrow>Mais informações</Eyebrow>
+            <h2
+              id="saiba-mais-titulo"
+              className="font-editorial text-[clamp(1.4rem,3vw,2.25rem)] leading-[1.2] font-normal uppercase tracking-[0.06em] text-primary"
+            >
+              Conheça mais sobre a AFFMOVEIS
+            </h2>
+          </div>
+
+          <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                titulo: "Órgãos Públicos",
+                descricao: "Como comprar por licitação, documentação e proposta formal.",
+                href: "/orgaos-publicos",
+              },
+              {
+                titulo: "Qualidade",
+                descricao: "Estrutura tubular SAE/ABNT 1006, pintura epóxi-pó e tabela de alturas.",
+                href: "/qualidade",
+              },
+              {
+                titulo: "Sobre",
+                descricao: "Fabricação própria desde 1986, do corte à pintura industrial.",
+                href: "/sobre",
+              },
+              {
+                titulo: "FAQ",
+                descricao: "Perguntas frequentes sobre entregas, medidas e orçamentos.",
+                href: "/faq",
+              },
+            ].map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full flex-col gap-sm rounded-lg border border-default bg-page p-lg transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
+                >
+                  <span className="font-sans text-lg font-semibold text-primary group-hover:text-brand">
+                    {item.titulo}
+                  </span>
+                  <span className="type-body-sm text-secondary">{item.descricao}</span>
+                  <span className={cn(LINK_TRACO, "mt-auto pt-xs text-link group-hover:text-primary")}>
+                    <span>Acessar</span>
+                    <Traco />
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
     </div>
