@@ -6,22 +6,18 @@ import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/Breadcrumb";
 import { classeCondensada, classeSerifItalica, TituloContraste } from "@/components/catalog/TituloContraste";
-import { AdicionarOrcamento } from "@/components/product/AdicionarOrcamento";
 import { Container } from "@/components/ui/Container";
 import { getProduto, linhas, produtoHref, produtos } from "@/content/products";
 import { empresa } from "@/content/site";
 import { cn } from "@/lib/cn";
 
-/* Recortes com transparência da Home: cada slug do catálogo aponta para o seu recorte. */
-const CARD = {
-  slug: "aff-05-conjunto-retangular-em-resina-empilhavel",
-  recorte: "/images/home/destaque-aff05.webp",
-};
+/* Recortes com transparência (versões limpas, sem halo): cada slug do catálogo aponta para o seu recorte. */
 const MINI_A = {
   slug: "aff-18-cadeira-universitaria-com-prancheta-em-resina",
-  recorte: "/images/home/hero-aff18-frente.webp",
+  recorte: "/images/home/hero-cat-aff18.webp",
+  proporcao: "522 / 640",
 };
-const MINI_B = { slug: "aff-08-conjunto-cirandinha", recorte: "/images/home/destaque-aff08.webp" };
+const MINI_B = { slug: "aff-08-conjunto-cirandinha", recorte: "/images/home/hero-cat-aff08.webp", proporcao: "640 / 550" };
 
 const MICRO = "text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-deep/80";
 
@@ -46,19 +42,21 @@ function BotaoPdf({ className }: { className?: string }) {
   );
 }
 
-/** Miniatura flutuante de outro produto (leva à ficha). */
+/** Peça flutuante de outro produto (recorte direto sobre o degradê, leva à ficha). */
 function Mini({
   item,
   className,
   y,
   delay,
   parar,
+  sizes,
 }: {
-  item: { slug: string; recorte: string };
+  item: { slug: string; recorte: string; proporcao: string };
   className: string;
   y: MotionValue<number>;
   delay: number;
   parar: boolean;
+  sizes: string;
 }) {
   const p = getProduto(item.slug);
   if (!p) return null;
@@ -76,15 +74,22 @@ function Mini({
       >
         <Link
           href={produtoHref(p.slug)}
-          className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-brand/20 bg-gradient-to-br from-sky-soft to-sky-strong shadow-[var(--shadow-card-blue)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="group relative block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
         >
-          <Image
-            src={item.recorte}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 150px, 90px"
-            className="object-contain p-2xs transition-transform duration-500 group-hover:scale-110"
+          {/* Sombra de contato no chão */}
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-3 left-[10%] h-3 w-4/5 rounded-[50%] bg-brand-deep/30 blur-[7px]"
           />
+          <span className="relative block" style={{ aspectRatio: item.proporcao }}>
+            <Image
+              src={item.recorte}
+              alt=""
+              fill
+              sizes={sizes}
+              className="object-contain drop-shadow-[0_8px_8px_rgb(11_42_74/0.2)] transition-transform duration-500 group-hover:scale-105"
+            />
+          </span>
           <span className="sr-only">
             Ver {p.codigo} — {p.nome}
           </span>
@@ -100,13 +105,10 @@ export function CatalogoHero() {
   const reduzir = useReducedMotion() ?? false;
   const { scrollYProgress } = useScroll({ target: palco, offset: ["start end", "end start"] });
   const yCentro = useTransform(scrollYProgress, [0, 1], [30, -50]);
-  const yCard = useTransform(scrollYProgress, [0, 1], [70, -90]);
   const yMiniA = useTransform(scrollYProgress, [0, 1], [-30, 70]);
   const yMiniB = useTransform(scrollYProgress, [0, 1], [50, -60]);
   const yPalavra = useTransform(scrollYProgress, [0, 1], [-30, 40]);
   const zero = useTransform(scrollYProgress, () => 0);
-
-  const card = getProduto(CARD.slug);
 
   return (
     <header data-tone="light" className="brand-page-header cat-hero relative overflow-hidden print:hidden">
@@ -180,66 +182,33 @@ export function CatalogoHero() {
             y={reduzir ? zero : yMiniB}
             delay={0.5}
             parar={reduzir}
-            className="top-[40%] left-0 w-[84px] sm:top-[52%] sm:left-[3%] sm:w-[116px] lg:left-[12%] lg:w-[130px]"
+            sizes="(min-width: 1024px) 150px, 110px"
+            className="bottom-6 left-1 w-[104px] sm:bottom-auto sm:top-[56%] sm:left-[3%] sm:w-[124px] lg:left-[9%] lg:w-[130px] xl:left-[11%] xl:w-[140px]"
           />
           <Mini
             item={MINI_A}
             y={reduzir ? zero : yMiniA}
             delay={0.8}
             parar={reduzir}
-            className="top-[24%] right-0 w-[84px] sm:top-[11%] sm:right-[3%] sm:w-[116px] lg:top-[24%] lg:right-[1%] lg:w-[130px]"
+            sizes="(min-width: 1280px) 250px, (min-width: 1024px) 180px, (min-width: 640px) 170px, 100px"
+            className="right-1 bottom-6 w-[92px] sm:right-[2%] sm:bottom-auto sm:top-[12%] sm:w-[170px] lg:top-[16%] lg:right-[1%] lg:w-[180px] xl:right-[2%] xl:w-[250px]"
           />
-
-          {/* Card flutuante de produto */}
-          {card && (
-            <motion.div
-              style={{ y: reduzir ? zero : yCard }}
-              className="absolute right-0 bottom-0 left-0 z-30 sm:left-auto sm:right-[2%] sm:bottom-6 sm:w-[236px] lg:right-[16%] lg:bottom-4 lg:w-[250px]"
-            >
-              <motion.article
-                data-reveal=""
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                aria-label={`Produto em destaque: ${card.nome}`}
-                className="group relative flex flex-wrap gap-sm rounded-[22px] border-2 border-brand bg-page/95 p-sm shadow-[var(--shadow-card-blue)] backdrop-blur-sm sm:flex-col sm:flex-nowrap"
-              >
-                <div className="relative aspect-square w-[72px] shrink-0 overflow-hidden rounded-xl bg-sky-soft sm:w-full">
-                  <Image
-                    src={CARD.recorte}
-                    alt=""
-                    fill
-                    sizes="(min-width: 640px) 230px, 72px"
-                    className="object-contain p-2xs transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-2xs">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] text-brand uppercase tabular-nums">Cód. {card.codigo}</p>
-                  <h2 className="font-sans text-sm leading-snug font-extrabold text-brand-deep">
-                    <Link
-                      href={produtoHref(card.slug)}
-                      className="after:absolute after:inset-0 after:rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                    >
-                      {card.nome}
-                    </Link>
-                  </h2>
-                  <div className="relative z-10 mt-2xs hidden sm:block">
-                    <AdicionarOrcamento produto={card} compacto className="w-full" />
-                  </div>
-                </div>
-                <div className="relative z-10 basis-full sm:hidden">
-                  <AdicionarOrcamento produto={card} className="w-full" />
-                </div>
-              </motion.article>
-            </motion.div>
-          )}
 
           {/* Chamada no canto inferior direito (lg) */}
           <div className="absolute right-0 bottom-0 z-10 hidden flex-col items-end gap-sm text-right lg:flex">
             <p className={cn(classeSerifItalica, "max-w-[12rem] text-[1.6rem] leading-[1.1] text-brand-deep italic")}>
               Escolha o modelo, monte o seu orçamento.
             </p>
-            <BotaoPdf />
+            <div className="flex flex-wrap items-center justify-end gap-sm">
+              <a
+                href="#catalogo-grade"
+                className="inline-flex min-h-11 items-center gap-xs rounded-full bg-action px-lg text-sm font-semibold text-on-action transition-colors hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >
+                Ver todos os modelos
+                <span aria-hidden="true">↓</span>
+              </a>
+              <BotaoPdf />
+            </div>
           </div>
         </div>
 
