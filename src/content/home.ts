@@ -116,6 +116,11 @@ export const homeEditorial = {
     alt: "Sala de aula com conjuntos escolares coloridos AFFMOVEIS",
     largura: 1600,
     altura: 2000,
+    eyebrow: "Nossos produtos",
+    titulo: "Móveis para cada fase da escola",
+    texto: "Do maternal ao universitário: conjuntos, cadeiras, mesas e armários.",
+    cta: { label: "Ver todos os produtos", href: "/produtos" },
+    catalogo: { label: "Catálogo em PDF", href: empresa.catalogoPdf },
   },
 
   /** Faixa de notas (degradê escuro com topo diagonal). */

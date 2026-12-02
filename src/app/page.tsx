@@ -34,6 +34,9 @@ const LINK_ACAO =
 
 const META_LABEL = "text-xs font-semibold uppercase tracking-[0.06em]";
 
+/** Botão primário vermelho (conversão), hover com preenchimento vermelho escuro. */
+const BOTAO_ACAO =
+  "border-transparent bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]";
 /** Botão primário em superfície escura: branco com texto marinho, hover vermelho. */
 const BOTAO_ESCURO =
   "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]";
@@ -56,17 +59,63 @@ export default function HomePage() {
       <ProductSequence textos={sequencia} />
 
       {/* Cena 01b — Foto da sala de aula (parallax leve) */}
-      <section data-tone="light" aria-label="Ambiente escolar" className="relative brand-section-alt pt-xl pb-[calc(var(--diag-h)+1.5rem)] lg:pt-2xl lg:pb-[calc(var(--diag-h)+2rem)]">
+      <section data-tone="light" aria-labelledby="sala-titulo" className="relative brand-section-alt pt-xl pb-[calc(var(--diag-h)+1.5rem)] lg:pt-2xl lg:pb-[calc(var(--diag-h)+2rem)]">
         <Container>
-          <ScrollZoomMedia className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor sm:aspect-[4/3] lg:aspect-[16/9]">
-            <Image
-              src={sala.src}
-              alt={sala.alt}
-              fill
-              sizes="(min-width: 1312px) 1312px, 100vw"
-              className="object-cover object-[50%_45%]"
+          <div className="relative">
+            <ScrollZoomMedia className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor sm:aspect-[4/3] lg:aspect-[16/9]">
+              <Image
+                src={sala.src}
+                alt={sala.alt}
+                fill
+                sizes="(min-width: 1312px) 1312px, 100vw"
+                className="object-cover object-[50%_45%]"
+              />
+            </ScrollZoomMedia>
+
+            {/* Degradê de legibilidade na base da foto (só quando o texto fica sobre ela) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-3/4 rounded-b-lg bg-gradient-to-t from-brand-deep/90 via-brand-deep/55 to-transparent sm:block"
             />
-          </ScrollZoomMedia>
+
+            {/* Chamada: abaixo da foto no celular; sobre a base da foto a partir de sm */}
+            <Reveal
+              delay={0.2}
+              y={24}
+              className="mt-lg flex max-w-[560px] flex-col gap-sm sm:absolute sm:bottom-lg sm:left-lg sm:mt-0 sm:rounded-lg sm:border sm:border-on-brand/20 sm:bg-brand-deep/35 sm:p-lg sm:backdrop-blur-md lg:bottom-xl lg:left-xl lg:p-xl"
+            >
+              <p className={cn("flex items-center gap-md text-brand-deep sm:text-on-brand", META_LABEL)}>
+                <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
+                <span>{sala.eyebrow}</span>
+              </p>
+              <h2 id="sala-titulo" className="type-display text-brand-deep sm:text-4xl! lg:text-5xl! sm:text-on-brand">
+                {sala.titulo}
+              </h2>
+              <p className="type-body text-primary sm:text-on-brand">{sala.texto}</p>
+              <div className="flex flex-col items-stretch gap-sm pt-xs sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
+                <Magnetic className="w-full sm:w-auto">
+                  <Link
+                    href={sala.cta.href}
+                    className={cn(BOTAO, BOTAO_ACAO, "hm-shine w-full sm:w-auto")}
+                  >
+                    <span>{sala.cta.label}</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="size-4">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+                    </svg>
+                  </Link>
+                </Magnetic>
+                <a
+                  href={sala.catalogo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center text-sm font-semibold text-link underline underline-offset-4 transition-colors hover:text-brand-deep sm:text-on-brand sm:hover:text-accent"
+                >
+                  {sala.catalogo.label}
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
