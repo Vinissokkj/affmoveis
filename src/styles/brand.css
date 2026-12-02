@@ -95,52 +95,29 @@
   filter: blur(14px);
   pointer-events: none;
 }
-/* Etiqueta com o código da cadeira (leva à ficha) e indicadores do celular. */
+/* Etiqueta com o código da cadeira (leva à ficha), abaixo da peça. */
 .brand-hero-slide {
   --tag-bg: rgb(255 255 255 / 0.92);
 }
-.brand-hero-tag,
-.brand-hero-dot {
+.brand-hero-tag {
+  position: absolute;
+  bottom: -2.5rem;
+  left: 50%;
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 2.25rem;
+  translate: -50% 0;
   align-items: center;
   border: 1px solid var(--color-border-sky);
   border-radius: 999px;
   background: var(--tag-bg, rgb(255 255 255 / 0.92));
-  padding: 0 1rem;
+  padding: 0 0.875rem;
   color: var(--color-text-link);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
   box-shadow: 0 6px 16px -8px rgb(9 30 52 / 0.5);
-}
-.brand-hero-tag {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-}
-.brand-hero-dot[aria-pressed="true"] {
-  background: var(--color-bg-brand);
-  color: #fff;
-}
-@media (max-width: 1023.98px) {
-  .brand-hero-slide[data-ativo="false"] {
-    opacity: 0;
-    pointer-events: none;
-  }
-  .brand-hero-slide[data-ativo="false"] .brand-hero-tag {
-    visibility: hidden;
-  }
-}
-@media (min-width: 1024px) {
-  .brand-hero-tag {
-    right: auto;
-    bottom: -2.25rem;
-    left: 50%;
-    min-height: 2rem;
-    translate: -50% 0;
-  }
 }
 
 .brand-hero-card {

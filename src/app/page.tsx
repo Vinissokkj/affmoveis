@@ -94,12 +94,12 @@ export default function HomePage() {
             <div style={atraso(180)} className="brand-hero-stripe" />
           </div>
 
-          {/* Palco do produto: duas cadeiras (alternam no celular, lado a lado no desktop) à esquerda (50vw) */}
-          <div className="brand-hero-photo relative flex h-[clamp(260px,80vw,460px)] justify-center px-lg pb-xl pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[50vw] lg:pl-[8%] lg:pr-[3%] lg:pb-[calc(var(--diag-h)+3rem)] lg:pt-[4%]">
+          {/* Palco do produto: duas cadeiras lado a lado em todas as larguras; à esquerda (50vw) no desktop */}
+          <div className="brand-hero-photo relative flex justify-center px-md pb-[4.5rem] pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[49vw] lg:items-center lg:pl-[3%] lg:pr-0 lg:pb-[calc(var(--diag-h)+3.5rem)] lg:pt-8">
             <HeroChairs cadeiras={hero.cadeiras} rotulo={hero.cadeirasRotulo} ver={hero.cadeirasVer} />
           </div>
 
-          <Container className="relative grid lg:grid-cols-12 lg:py-3xl">
+          <Container className="relative grid lg:grid-cols-12 lg:py-[clamp(2rem,7vh,4rem)]">
             <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 xl:p-2xl">
               <p className={cn("hm-load-up inline-flex items-center gap-sm leading-snug text-link", META_LABEL)}>
                 <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
