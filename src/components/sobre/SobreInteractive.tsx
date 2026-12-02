@@ -6,69 +6,6 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CAPS } from "@/components/home/EditorialTitle";
 import { cn } from "@/lib/cn";
 
-export type CapacidadeFabril = {
-  id: string;
-  campoFicha: string;
-  valorFicha: string;
-  detalheFicha: string;
-  titulo: string;
-  descricao: string;
-  icone: "tubo" | "pintura" | "madeira" | "resina" | "atas";
-};
-
-const CAPACIDADES: CapacidadeFabril[] = [
-  {
-    id: "estrutura",
-    campoFicha: "Estrutura",
-    valorFicha: "Tubo metalon SAE/ABNT 1006, parede de 1,6 mm",
-    detalheFicha: "Tubos e chapas de aço carbono para uso escolar intensivo.",
-    titulo: "Tubo SAE/ABNT 1006 (1,6 mm)",
-    descricao:
-      "Estrutura tubular dimensionada para suportar a rotina diária de salas de aula, com parede de 1,6 mm de espessura.",
-    icone: "tubo",
-  },
-  {
-    id: "pintura",
-    campoFicha: "Pintura",
-    valorFicha: "Eletrostática epóxi-pó",
-    detalheFicha: "Alta resistência à corrosão e a impactos.",
-    titulo: "Alta resistência à corrosão",
-    descricao:
-      "Pintura eletrostática epóxi-pó de alta resistência à corrosão, a impactos e a raios UV.",
-    icone: "pintura",
-  },
-  {
-    id: "madeira",
-    campoFicha: "Madeira",
-    valorFicha: "Compensado de reflorestamento e fórmica",
-    detalheFicha: "Matéria-prima com [documentação ambiental].",
-    titulo: "Compensado & Fórmica de Alta Pressão",
-    descricao:
-      "Tampos e assentos revestidos em laminado melamínico colado sob alta pressão.",
-    icone: "madeira",
-  },
-  {
-    id: "resina",
-    campoFicha: "Resinas",
-    valorFicha: "Polipropileno reciclado e tampos em ABS",
-    detalheFicha: "Componentes injetados resistentes a impacto, tração e abrasão, em diversas cores.",
-    titulo: "Resina ABS e Polipropileno",
-    descricao:
-      "Assentos, encostos, ponteiras e pranchetas em termoplástico de alta resistência mecânica e fácil higienização.",
-    icone: "resina",
-  },
-  {
-    id: "atas",
-    campoFicha: "Setor público",
-    valorFicha: "Licitações",
-    detalheFicha: "Fornecimento para secretarias de educação, prefeituras e órgãos públicos desde 1986.",
-    titulo: "Atendimento a Licitações",
-    descricao:
-      "Fornecimento para compras públicas, por licitação.",
-    icone: "atas",
-  },
-];
-
 type AmbienteItem = {
   id: string;
   setor: string;
@@ -95,8 +32,8 @@ const AMBIENTES: AmbienteItem[] = [
     setor: "Escolas Técnicas, Cursos e Universidades",
     resumo: "Cadeiras universitárias com prancheta fixa ou regulável, em resina ou estofadas, para salas e auditórios.",
     detalhe:
-      "Projetadas para otimizar o espaço de circulação sem abrir mão da ergonomia em aulas de longa duração, com porta-livros integrado na estrutura metálica.",
-    normaOuDestaque: "Linha Universitária · Estrutura SAE/ABNT 1006",
+      "Projetadas para otimizar o espaço de circulação sem abrir mão da ergonomia em aulas de longa duração, com porta-livros integrado.",
+    normaOuDestaque: "Linha Universitária",
     href: "/produtos?categoria=cadeira-universitaria",
     ctaLabel: "Explorar linha universitária",
   },
@@ -106,14 +43,14 @@ const AMBIENTES: AmbienteItem[] = [
     resumo: "Conjuntos coletivos Cirandinha, mesas hexagonais, quadradas e estantes coloridas de fácil acesso.",
     detalhe:
       "Alturas dimensionadas para crianças de 0 a 5 anos (Maternal e Infantil), cantos arredondados e paleta de cores que estimula atividades pedagógicas em grupo.",
-    normaOuDestaque: "Alturas 46 cm / 59 cm · Polipropileno e fórmica colorida",
+    normaOuDestaque: "Alturas 46 cm / 59 cm · Cores variadas",
     href: "/produtos?faixa=educacao-infantil",
     ctaLabel: "Explorar linha infantil",
   },
   {
     id: "refeitorio-admin",
     setor: "Refeitórios, Bibliotecas e Administração Escolar",
-    resumo: "Mesas de refeitório com bancos acoplados, estações de trabalho, armários de aço e balcões sob medida.",
+    resumo: "Mesas de refeitório com bancos acoplados, estações de trabalho, armários e balcões sob medida.",
     detalhe:
       "Soluções completas para equipar diretoria, secretaria, sala dos professores e áreas de convivência com a mesma robustez do mobiliário de sala de aula.",
     normaOuDestaque: "Refeitório & Escritório · Peças sob medida",
@@ -135,12 +72,12 @@ const ABAS_PERFIL: PerfilAba[] = [
     id: "parque",
     rotulo: "Fabricante",
     citacao:
-      "“Fabricamos mobiliário escolar e institucional desde 1986, com estrutura em aço e pintura epóxi-pó pensadas para anos de uso escolar.”",
+      "“Fabricamos mobiliário escolar e institucional desde 1986, pensando em anos de uso escolar.”",
     subtitulo: "Fabricação própria desde 1986",
     metricas: [
       { valor: "1986", legenda: "ano de fundação" },
-      { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
-      { valor: "420 kg", legenda: "capacidade de carga da estrutura, conforme o catálogo" },
+      { valor: "Própria", legenda: "fabricação, do projeto à entrega" },
+      { valor: "1 ano", legenda: "de garantia" },
     ],
   },
   {
@@ -151,8 +88,8 @@ const ABAS_PERFIL: PerfilAba[] = [
     subtitulo: "Fornecimento por licitação e dispensa",
     metricas: [
       { valor: "4 faixas", legenda: "ergonômicas (Maternal, Infantil, Juvenil e Adulto)" },
-      { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
-      { valor: "420 kg", legenda: "capacidade de carga da estrutura, conforme o catálogo" },
+      { valor: "Brasil", legenda: "entrega para todo o país" },
+      { valor: "1 ano", legenda: "de garantia" },
     ],
   },
   {
@@ -164,153 +101,10 @@ const ABAS_PERFIL: PerfilAba[] = [
     metricas: [
       { valor: "[órgão]", legenda: "[documentação ambiental]" },
       { valor: "[órgão]", legenda: "[documentação ambiental]" },
-      { valor: "Reciclado", legenda: "polipropileno reciclado nos componentes" },
+      { valor: "Reciclado", legenda: "material reciclado nos componentes" },
     ],
   },
 ];
-
-function IconeCapacidade({ tipo }: { tipo: CapacidadeFabril["icone"] }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="size-5"
-    >
-      {tipo === "tubo" && <path d="M4 7h16M4 17h16M7 7v10M17 7v10" />}
-      {tipo === "pintura" && (
-        <>
-          <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-          <path d="M9.5 12.2l1.8 1.8 3.4-3.6" />
-        </>
-      )}
-      {tipo === "madeira" && <path d="M4 6h16v12H4zM4 10h16M4 14h16M9 6v12" />}
-      {tipo === "resina" && <path d="M12 2l9 5v10l-9 5-9-5V7l9-5zM12 22V12m0 0L3 7m9 5l9-5" />}
-      {tipo === "atas" && <path d="M7 3h8l4 4v14H7V3zM15 3v4h4M10 12h6M10 16h4" />}
-    </svg>
-  );
-}
-
-/**
- * Inspetor Interativo de Engenharia & Rastreabilidade (inspirado em "Built for systems that get audited" do vídeo QED).
- * Ao clicar ou passar o mouse em uma capacidade à direita, a linha correspondente na ficha técnica à esquerda acende.
- */
-export function InspetorFabril() {
-  const [ativo, setAtivo] = useState<string>(CAPACIDADES[0].id);
-  const indiceAtivo = Math.max(0, CAPACIDADES.findIndex((c) => c.id === ativo));
-  const selecionado = CAPACIDADES[indiceAtivo];
-
-  return (
-    <div className="grid items-start gap-xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky">
-      {/* Coluna Esquerda: ficha técnica interativa */}
-      <div className="flex flex-col gap-lg lg:col-span-5 lg:pr-2xl">
-        <div className="flex flex-col gap-xs">
-          <span className={cn("text-link", CAPS)}>Especificações Verificáveis</span>
-          <h2 className="type-display text-3xl text-brand-deep sm:text-4xl">
-            Construído para ambientes que exigem conformidade.
-          </h2>
-          <p className="type-body text-secondary">
-            Os móveis AFFMOVEIS seguem especificações verificáveis de aço, pintura, madeira e resina. Selecione um item ao lado para ver o detalhe na ficha técnica.
-          </p>
-        </div>
-
-        {/* Ficha técnica: a linha do item selecionado ao lado fica em destaque */}
-        <div className="overflow-hidden rounded-lg border border-sky bg-page shadow-card-blue">
-          <div className="flex items-center justify-between gap-md border-b border-sky px-lg py-md">
-            <span className={cn("text-brand", CAPS)}>Ficha técnica</span>
-            <span className={cn("tabular-nums text-secondary", CAPS)}>
-              {String(indiceAtivo + 1).padStart(2, "0")} / {String(CAPACIDADES.length).padStart(2, "0")}
-            </span>
-          </div>
-
-          <dl className="flex flex-col px-lg">
-            {CAPACIDADES.map((cap) => {
-              const emFoco = cap.id === ativo;
-              return (
-                <div
-                  key={cap.id}
-                  onMouseEnter={() => setAtivo(cap.id)}
-                  className="group relative flex flex-col gap-2xs border-b border-sky py-sm last:border-b-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute top-1/2 -left-lg h-6 w-[2px] -translate-y-1/2 bg-brand transition-opacity duration-200",
-                      emFoco ? "opacity-100" : "opacity-0",
-                    )}
-                  />
-                  <dt
-                    className={cn(
-                      "shrink-0 transition-colors",
-                      CAPS,
-                      emFoco ? "text-brand" : "text-secondary group-hover:text-primary",
-                    )}
-                  >
-                    {cap.campoFicha}
-                  </dt>
-                  <dd
-                    className={cn(
-                      "type-body-sm transition-colors",
-                      emFoco ? "font-semibold text-primary" : "text-secondary",
-                    )}
-                  >
-                    {cap.valorFicha}
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
-
-          <div className="flex items-start gap-sm border-t border-sky bg-sky-soft px-lg py-md">
-            <span aria-hidden="true" className="mt-[0.7em] block h-px w-6 shrink-0 bg-link" />
-            <p aria-live="polite" className="type-body-sm text-primary">
-              {selecionado.detalheFicha}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Coluna Direita: Grade 2x3 de Capacidades Interativas */}
-      <div className="grid grid-cols-1 border-t border-sky sm:grid-cols-2 lg:col-span-7 lg:border-t-0">
-        {CAPACIDADES.map((cap, idx) => {
-          const emFoco = cap.id === ativo;
-          return (
-            <button
-              key={cap.id}
-              type="button"
-              aria-pressed={emFoco}
-              onClick={() => setAtivo(cap.id)}
-              onMouseEnter={() => setAtivo(cap.id)}
-              className={cn(
-                "group flex min-h-11 flex-col items-start gap-sm border-b border-sky p-lg text-left transition-all duration-200 sm:odd:border-r sm:last:col-span-2 sm:last:border-r-0 lg:p-xl",
-                idx >= 4 && "sm:border-b-0",
-                emFoco ? "bg-info/55" : "bg-page hover:bg-sky-soft",
-              )}
-            >
-              <span
-                className={cn(
-                  "inline-flex size-10 items-center justify-center rounded-md border transition-colors",
-                  emFoco
-                    ? "border-brand bg-brand text-on-brand"
-                    : "border-sky bg-sky-soft text-brand group-hover:border-brand",
-                )}
-              >
-                <IconeCapacidade tipo={cap.icone} />
-              </span>
-
-              <h3 className="mt-xs font-sans text-lg font-bold text-brand-deep">{cap.titulo}</h3>
-              <p className="type-body-sm text-secondary">{cap.descricao}</p>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 /**
  * Seletor Interativo de Ambientes Atendidos.

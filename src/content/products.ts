@@ -41,7 +41,7 @@ export const ambientes = [
   { slug: "refeitorio", nome: "Refeitório" },
 ] as const satisfies readonly Opcao[];
 
-/** Materiais do catálogo real (resina, fórmica, estofado). Toda estrutura metálica é em tubo de aço. */
+/** Materiais do catálogo real (resina, fórmica, estofado). */
 export const materiais = [
   { slug: "resina", nome: "Resina" },
   { slug: "formica", nome: "Fórmica" },
@@ -179,8 +179,6 @@ export type Produto = {
   /** Duas colunas da aba "Medidas técnicas". */
   medidas: [Medida[], Medida[]];
   medidasNota: string;
-  materiaisAcabamento: string;
-  normas: string;
   garantia: string;
   downloads: Download[];
   relacionados: string[];
@@ -199,13 +197,7 @@ const MEDIDAS_POR_TAMANHO: [Medida[], Medida[]] = [
   TAMANHOS.map((t) => ({ rotulo: `Cadeira — ${t.nome}`, valor: t.assento })),
 ];
 
-const MATERIAIS_TEXTO =
-  "Estrutura em tubo metalon SAE/ABNT 1006 com parede de 1,6 mm e pintura eletrostática epóxi-pó, com capacidade de até 420 kg de peso bruto total. Tampos em compensado revestido em fórmica ou em ABS; assentos e encostos em polipropileno, conforme o modelo (catálogo da empresa).";
-
 const PENDENTES = {
-  materiaisAcabamento: MATERIAIS_TEXTO,
-  normas:
-    "Pintura eletrostática epóxi-pó.",
   garantia: "Garantia de 1 ano.",
   downloads: [{ rotulo: "Catálogo AFFMOVEIS (PDF)", href: empresa.catalogoPdf }],
 };

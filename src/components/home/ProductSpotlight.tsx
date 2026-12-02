@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Cena 02 — Tela dividida em grade arquitetônica tracejada (100% Tema Claro Branco & Azul):
- * à esquerda, o palco claro com a peça em foco; à direita, o painel institucional com foto e apresentação.
+ * à esquerda, o palco claro com a peça em foco; à direita, o bloco "Mobiliário escolar" com título, texto e chamadas.
  */
 export function ProductSpotlight({
   items,
@@ -163,46 +163,35 @@ export function ProductSpotlight({
             </div>
           </div>
 
-          {/* Painel direito em branco-gelo e azul institucional */}
-          <div className="relative flex flex-col justify-between gap-xl overflow-hidden border-t border-dashed border-cream bg-linear-to-b from-sky to-page to-65% py-2xl text-primary lg:border-t-0 lg:py-3xl lg:pl-2xl">
-            <div className="relative z-10 flex items-center justify-between gap-md text-xs font-semibold uppercase tracking-[0.06em] text-secondary">
-              <span className="flex items-center gap-sm">
-                <span aria-hidden="true" className="h-[3px] w-6 bg-accent" />
-                <span className="text-brand">{painel.rotulo}</span>
-              </span>
-              <span aria-hidden="true" className="block h-px w-12 bg-link" />
-            </div>
+          {/* Painel direito: apresentação (h1 da página) e chamadas para orçamento e catálogo */}
+          <div className="relative flex flex-col justify-center gap-lg overflow-hidden border-t border-dashed border-cream bg-linear-to-b from-sky to-page to-65% py-2xl text-primary lg:border-t-0 lg:py-3xl lg:pl-2xl">
+            <p className="relative z-10 flex items-center gap-sm text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-link">
+              <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
+              <span>{painel.eyebrow}</span>
+            </p>
 
-            <div className="relative z-10 flex flex-1 flex-col justify-center gap-lg">
-              <h2 className="type-display text-brand-deep">{painel.titulo}</h2>
+            <h1 className="relative z-10 type-display text-primary">
+              <span className="block">{painel.titulo.antes}</span>
+              <span className="brand-mark block w-fit">{painel.titulo.italico}</span>
+              <span className="block">{painel.titulo.depois}</span>
+            </h1>
 
-              <div className="hm-zoom-host relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-sky bg-subtle shadow-floor">
-                <Image
-                  src={painel.imagem.src}
-                  alt={painel.imagem.alt}
-                  fill
-                  sizes="(min-width: 1024px) 520px, 90vw"
-                  className="hm-zoom object-cover"
-                />
-              </div>
+            <p className="relative z-10 max-w-[560px] border-l-4 border-accent pl-lg type-body-lg text-secondary">
+              {painel.texto}
+            </p>
 
-              <p className="border-l-4 border-accent pl-lg type-body-lg text-secondary">
-                {painel.texto}
-              </p>
-            </div>
-
-            <div className="relative z-10 grid gap-sm border-t border-dashed border-cream pt-lg sm:grid-cols-2">
-              <Link
-                href={painel.ctaCatalogo.href}
-                className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-page px-md py-sm text-center text-sm font-semibold text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]"
-              >
-                {painel.ctaCatalogo.label}
-              </Link>
+            <div className="relative z-10 flex flex-col items-stretch gap-sm border-t border-dashed border-cream pt-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
               <Link
                 href={painel.ctaOrcamento.href}
-                className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-transparent bg-action px-md py-sm text-center text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
+                className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-center text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
               >
                 {painel.ctaOrcamento.label}
+              </Link>
+              <Link
+                href={painel.ctaCatalogo.href}
+                className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-page px-xl py-sm text-center text-sm font-semibold text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]"
+              >
+                {painel.ctaCatalogo.label}
               </Link>
             </div>
           </div>

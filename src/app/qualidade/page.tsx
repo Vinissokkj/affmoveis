@@ -23,34 +23,22 @@ const paletas = [
 ];
 
 /**
- * Qualidade — Especificações, sustentabilidade e cores sobre fundos de marca (sky) com cartões brancos.
+ * Qualidade — Tamanhos, sustentabilidade e cores sobre fundos de marca (sky) com cartões brancos.
  */
 export default function QualidadePage() {
   return (
     <div className="brand-page text-primary">
       <PageHeader
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Qualidade" }]}
-        eyebrow="Engenharia & Acabamento"
+        eyebrow="Padrão de qualidade"
         watermark="AFF"
         title={qualidade.titulo}
         description={qualidade.descricao}
       />
 
       <Section
-        id="materiais"
-        tone="subtle"
-        eyebrow={qualidade.especificacoes.eyebrow}
-        title={qualidade.especificacoes.titulo}
-        className="scroll-mt-24"
-      >
-        <FeatureGrid items={qualidade.especificacoes.itens} />
-
-        <p className="type-caption text-secondary">{qualidade.especificacoes.fonte}</p>
-      </Section>
-
-      <Section
         id="tamanhos"
-        tone="page"
+        tone="subtle"
         spacing="md"
         eyebrow="Ergonomia por faixa etária"
         title={qualidade.tamanhos.titulo}
@@ -102,25 +90,12 @@ export default function QualidadePage() {
 
       <Section
         id="sustentabilidade"
-        tone="subtle"
+        tone="page"
         eyebrow={qualidade.sustentabilidade.eyebrow}
         title={qualidade.sustentabilidade.titulo}
         className="scroll-mt-24"
       >
         <FeatureGrid items={qualidade.sustentabilidade.itens} columns={3} />
-      </Section>
-
-      <Section
-        id="acabamento"
-        tone="page"
-        spacing="md"
-        eyebrow={qualidade.acabamento.eyebrow}
-        title={qualidade.acabamento.titulo}
-        className="scroll-mt-24"
-      >
-        <p className="max-w-[820px] type-body-lg text-secondary">
-          {qualidade.acabamento.texto}
-        </p>
       </Section>
 
       <Section

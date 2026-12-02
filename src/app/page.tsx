@@ -13,9 +13,8 @@ import { HomeRail } from "@/components/home/HomeRail";
 import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
 import { QualitySplit } from "@/components/home/QualitySplit";
-import { contarPartes, SplitText } from "@/components/home/SplitText";
 import { Container } from "@/components/ui/Container";
-import { comoFunciona, ctaFinal, homeEditorial, orgaosPublicos, tituloCompleto } from "@/content/home";
+import { comoFunciona, ctaFinal, homeEditorial, orgaosPublicos } from "@/content/home";
 import { getProduto } from "@/content/products";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -72,88 +71,28 @@ export default function HomePage() {
   const destaquesHistoria = historia.produtos.map(vitrine);
   const whatsappHref = whatsappUrl("Olá! Gostaria de solicitar um orçamento de mobiliário escolar.");
 
-  const palavrasAntes = contarPartes(hero.titulo.antes);
-  const palavrasItalico = contarPartes(hero.titulo.italico);
-
   return (
     <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cena 01 — Abertura: cadeira em destaque, cartão claro sobreposto e blocos de cor da marca */}
+      {/* Cena 01 — Abertura: duas cadeiras em destaque e blocos de cor da marca */}
       <section
         id="hero"
         data-hero=""
         data-tone="dark"
-        aria-labelledby="hero-titulo"
         className="hm-hero brand-hero relative flex flex-col justify-between overflow-hidden text-primary"
       >
-        <div className="relative z-10 flex flex-1 flex-col lg:justify-center">
+        <div className="relative z-10 flex flex-1 flex-col justify-center">
           {/* Blocos de cor decorativos */}
           <div data-parallax="0.04" aria-hidden="true" className="pointer-events-none absolute inset-0">
             <div style={atraso(0)} className="brand-hero-panel--a" />
             <div style={atraso(180)} className="brand-hero-stripe" />
           </div>
 
-          {/* Palco do produto: duas cadeiras lado a lado em todas as larguras; à esquerda (50vw) no desktop */}
-          <div className="brand-hero-photo relative flex justify-center px-md pb-[4.5rem] pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[49vw] lg:items-center lg:pl-[3%] lg:pr-0 lg:pb-[calc(var(--diag-h)+3.5rem)] lg:pt-8">
+          {/* Palco do produto: duas cadeiras lado a lado, centralizadas, mesmo tamanho */}
+          <div className="relative flex justify-center px-md pb-[4.5rem] pt-xl lg:px-xl lg:pt-xl">
             <HeroChairs cadeiras={hero.cadeiras} rotulo={hero.cadeirasRotulo} ver={hero.cadeirasVer} />
           </div>
-
-          <Container className="relative grid lg:grid-cols-12 lg:py-[clamp(2rem,7vh,4rem)]">
-            <div className="brand-hero-card relative -mt-xl flex flex-col items-start gap-md p-lg sm:p-xl lg:col-span-6 lg:col-start-7 lg:mt-0 xl:p-2xl">
-              <p className={cn("hm-load-up inline-flex items-center gap-sm leading-snug text-link", META_LABEL)}>
-                <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
-                <span>{hero.eyebrow}</span>
-              </p>
-
-              <h1
-                id="hero-titulo"
-                className="hm-load type-display text-primary"
-              >
-                <span className="sr-only">{tituloCompleto(hero.titulo)}</span>
-                <SplitText className="block" texto={hero.titulo.antes} />
-                <SplitText
-                  className="brand-mark block w-fit"
-                  texto={hero.titulo.italico}
-                  inicio={palavrasAntes}
-                />
-                <SplitText
-                  className="block"
-                  texto={hero.titulo.depois}
-                  inicio={palavrasAntes + palavrasItalico}
-                />
-              </h1>
-
-              <p style={atraso(220)} className="hm-load-up max-w-[560px] type-body-lg text-secondary">
-                {hero.texto}
-              </p>
-
-              <div
-                style={atraso(300)}
-                className="hm-load-up flex w-full flex-col items-stretch gap-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-md"
-              >
-                <Link
-                  href={hero.ctaPrimario.href}
-                  className={cn(
-                    BOTAO,
-                    "w-full sm:w-auto",
-                    BOTAO_ACAO,
-                  )}
-                >
-                  {hero.ctaPrimario.label}
-                </Link>
-                <Link
-                  href={hero.ctaSecundario.href}
-                  className={cn(
-                    BOTAO,
-                    "w-full border-brand bg-page text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)] sm:w-auto",
-                  )}
-                >
-                  {hero.ctaSecundario.label}
-                </Link>
-              </div>
-            </div>
-          </Container>
         </div>
 
         {/* Rodapé do hero: notas laterais e convite à rolagem */}
@@ -179,7 +118,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Cena 02 — Peça em foco + painel de boas-vindas */}
+      {/* Cena 02 — Peça em foco + bloco "Mobiliário escolar" (h1) */}
       <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />
 
       {/* Cena 03 — Linhas de produto */}
@@ -433,7 +372,7 @@ export default function HomePage() {
               },
               {
                 titulo: "Qualidade",
-                descricao: "Estrutura tubular SAE/ABNT 1006, pintura epóxi-pó e tabela de alturas.",
+                descricao: "Tabela de alturas, cores disponíveis e garantia.",
                 href: "/qualidade",
               },
               {

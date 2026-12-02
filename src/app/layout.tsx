@@ -31,7 +31,7 @@ const cormorantItalic = Cormorant_Garamond({
 });
 
 const descricao =
-  "Indústria de mobiliário escolar e institucional, fabricante desde 1986. Conjuntos escolares, móveis de aço e madeira para escolas, secretarias de educação e órgãos públicos.";
+  "Indústria de mobiliário escolar e institucional, fabricante desde 1986. Conjuntos escolares e móveis para escolas, secretarias de educação e órgãos públicos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

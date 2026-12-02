@@ -13,40 +13,6 @@ import { Container } from "@/components/ui/Container";
 import type { homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
 
-function IconePilar({ id }: { id: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="size-5"
-    >
-      {id === "estrutura" && (
-        <>
-          <path d="M4 7h16M4 17h16M7 7v10M17 7v10" />
-          <rect x="9" y="10" width="6" height="4" rx="0.5" />
-        </>
-      )}
-      {id === "pintura" && (
-        <>
-          <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-          <path d="M9.5 12.2l1.8 1.8 3.4-3.6" />
-        </>
-      )}
-      {id === "tamanhos" && (
-        <>
-          <circle cx="12" cy="7" r="2.5" />
-          <path d="M7 20v-6a2 2 0 012-2h6a2 2 0 012 2v6M5 17h14" />
-        </>
-      )}
-    </svg>
-  );
-}
-
 /**
  * Cena 06 — Qualidade em tela dividida 100% clara (Branco Puro & Azul) com grade tracejada.
  */
@@ -57,14 +23,8 @@ export function QualitySplit({
   produtos: VitrineItem[];
   textos: typeof homeEditorial.qualidade;
 }) {
-  const [pilarAtivo, setPilarAtivo] = useState(0);
   const [produtoAtivo, setProdutoAtivo] = useState(0);
   const produto = produtos[produtoAtivo] ?? produtos[0];
-
-  const escolherPilar = (i: number) => {
-    setPilarAtivo(i);
-    if (produtos.length > 1) setProdutoAtivo(i % produtos.length);
-  };
 
   return (
     <section
@@ -75,7 +35,7 @@ export function QualitySplit({
     >
       <Container className="lg:border-x lg:border-dashed lg:border-cream">
         <div className="grid lg:grid-cols-2 lg:divide-x lg:divide-dashed lg:divide-cream">
-          {/* Painel esquerdo: manifesto e pilares */}
+          {/* Painel esquerdo: manifesto e foto de detalhe */}
           <div className="relative flex flex-col justify-between gap-2xl overflow-hidden py-3xl text-primary lg:py-4xl lg:pr-2xl">
             <div className="relative z-10 flex max-w-[560px] flex-col gap-lg">
               <Eyebrow>{textos.eyebrow}</Eyebrow>
@@ -90,65 +50,17 @@ export function QualitySplit({
               </p>
             </div>
 
-            <ul className="relative z-10 flex max-w-[560px] flex-col gap-sm">
-              {textos.pilares.map((pilar, i) => {
-                const aberto = i === pilarAtivo;
-                return (
-                  <li key={pilar.id}>
-                    <div
-                      className={cn(
-                        "rounded-lg border transition-all duration-300",
-                        aberto
-                          ? "border-brand bg-sky-soft shadow-card-blue"
-                          : "border-default bg-page hover:border-brand hover:bg-sky-soft",
-                      )}
-                    >
-                      <button
-                        type="button"
-                        aria-expanded={aberto}
-                        aria-controls={`pilar-${pilar.id}`}
-                        onClick={() => escolherPilar(i)}
-                        className="flex min-h-11 w-full cursor-pointer items-start gap-md rounded-lg p-md text-left sm:p-lg"
-                      >
-                        <span
-                          className={cn(
-                            "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border transition-colors duration-300",
-                            aberto
-                              ? "border-brand bg-brand text-on-brand"
-                              : "border-sky bg-sky-soft text-brand",
-                          )}
-                        >
-                          <IconePilar id={pilar.id} />
-                        </span>
-                        <span className="flex min-w-0 flex-1 flex-col gap-2xs">
-                          <span className="flex items-center justify-between gap-sm">
-                            <span className="type-body-strong text-primary">{pilar.titulo}</span>
-                            {aberto && (
-                              <span aria-hidden="true" className="h-[3px] w-6 shrink-0 bg-accent" />
-                            )}
-                          </span>
-                          <span className="type-body-sm text-secondary">{pilar.resumo}</span>
-                        </span>
-                      </button>
-                      <div
-                        id={`pilar-${pilar.id}`}
-                        data-open={aberto ? "" : undefined}
-                        inert={!aberto}
-                        className="hm-collapse"
-                      >
-                        <div>
-                          <div className="-mt-xs px-md pb-md sm:-mt-sm sm:px-lg sm:pb-lg">
-                            <p className="border-t border-default pt-xs type-body-sm text-primary sm:ml-14">
-                              {pilar.detalhe}
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="relative z-10 overflow-hidden rounded-lg border border-sky bg-subtle shadow-floor">
+              <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
+                <Image
+                  src={textos.macro.imagem.src}
+                  alt={textos.macro.imagem.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="hm-zoom object-cover"
+                />
+              </div>
+            </div>
 
             <div className="relative z-10">
               <Link
@@ -161,20 +73,8 @@ export function QualitySplit({
             </div>
           </div>
 
-          {/* Lado direito: foto de detalhe emoldurada + vitrine integrada */}
-          <div className="flex flex-col justify-between gap-xl border-t border-dashed border-cream py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
-            <div className="overflow-hidden rounded-lg border border-sky bg-subtle shadow-floor">
-              <div className="relative aspect-[16/9] overflow-hidden bg-subtle">
-                <Image
-                  src={textos.macro.imagem.src}
-                  alt={textos.macro.imagem.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="hm-zoom object-cover"
-                />
-              </div>
-            </div>
-
+          {/* Lado direito: vitrine */}
+          <div className="flex flex-col justify-center gap-xl border-t border-dashed border-cream py-3xl text-primary lg:border-t-0 lg:py-4xl lg:pl-2xl">
             {produto && (
               <div className="rounded-lg border border-sky bg-linear-to-b from-sky-soft to-page p-lg shadow-floor sm:p-xl">
                 <div className="flex flex-wrap items-center justify-between gap-sm border-b border-default pb-md">

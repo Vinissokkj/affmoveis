@@ -7,7 +7,7 @@ import { empresa } from "./site";
 
 export const hero = {
   eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
-  titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
+  titulo: "Mobiliário escolar fabricado para durar gerações de alunos.",
   texto: `Indústria própria. Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
   imagemLegenda: "Fotos: cadeira com prancheta regulável em resina AFF 03 e cadeira universitária com prancheta em resina AFF 18",
   ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
@@ -22,11 +22,6 @@ export const secaoProdutos = {
 export const diferenciais = {
   eyebrow: "Diferenciais técnicos",
   itens: [
-    {
-      titulo: "Estrutura tubular de aço",
-      // Catálogo da empresa (Instagram, 2023): tubo metalon SAE/ABNT 1006, parede de 1,6 mm.
-      texto: "Projetada para o uso intenso da rotina escolar, com tubo de aço SAE/ABNT 1006 de parede 1,6 mm.",
-    },
     {
       titulo: "Padronização normativa",
       texto: "Produtos desenvolvidos com padrão de fabricação definido para o mobiliário escolar.",
@@ -64,8 +59,7 @@ export const ctaFinal = {
 /**
  * Home editorial (redesenho inspirado no ritmo de couroazul.com, paleta branca e azul).
  * Todos os fatos vêm de fontes já registradas: cadastro da Receita (fundação) e
- * catálogo da empresa de 2023 (tubo SAE/ABNT 1006 de 1,6 mm, epóxi-pó com NBR 8094/8095,
- * tamanhos de mesa e cadeira). Nada de números, clientes, prazos ou selos novos.
+ * catálogo da empresa de 2023 (tamanhos de mesa e cadeira). Nada de números, clientes, prazos ou selos novos.
  *
  * Títulos em três partes: `antes` + palavra em itálico (`italico`) + `depois`.
  */
@@ -79,10 +73,7 @@ export const homeEditorial = {
   regua: `Conheça a ${empresa.nome}`,
 
   hero: {
-    eyebrow: hero.eyebrow,
-    titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
-    texto: hero.texto,
-    /** Duas cadeiras em destaque; a primeira (AFF 03) carrega com preload. Proporção = largura / altura do recorte. */
+    /** Duas cadeiras em destaque; a primeira (AFF 03) carrega com preload. */
     cadeiras: [
       {
         codigo: "AFF 03",
@@ -90,7 +81,6 @@ export const homeEditorial = {
         href: "/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina",
         src: "/images/home/hero-aff03-frontal.webp",
         alt: "Cadeira com prancheta regulável em resina AFF 03, prancheta frontal, AFFMOVEIS",
-        proporcao: 1500 / 1497,
       },
       {
         codigo: "AFF 18",
@@ -98,19 +88,16 @@ export const homeEditorial = {
         href: "/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina",
         src: "/images/home/hero-aff18.webp",
         alt: "Cadeira universitária com prancheta em resina AFF 18, prancheta lateral, AFFMOVEIS",
-        proporcao: 1500 / 1308,
       },
     ],
     cadeirasRotulo: "Cadeiras em destaque",
     cadeirasVer: "Ver ficha",
-    ctaPrimario: hero.ctaPrimario,
-    ctaSecundario: { label: "Ver catálogo", href: "/produtos" },
-    notaEsquerda: "Estrutura tubular · Pintura epóxi-pó",
+    notaEsquerda: `Fabricante desde ${empresa.fundacao}`,
     notaDireita: "Do infantil ao universitário",
     rolar: "Rolar",
   },
 
-  /** Cena 02 — peça em destaque + painel de boas-vindas. */
+  /** Cena 02 — peça em destaque + painel institucional. */
   apresentacao: {
     eyebrow: "Peça em foco",
     marcaDagua: "Feito para durar",
@@ -122,15 +109,11 @@ export const homeEditorial = {
       "aff-08-conjunto-cirandinha",
     ],
     painel: {
-      rotulo: "Fabricação própria",
-      titulo: "Bem-vindo",
-      texto: `Desde ${empresa.fundacao}, a ${empresa.nome} fabrica o mobiliário de escolas, secretarias de educação e órgãos públicos.`,
-      imagem: {
-        src: "/images/home/welcome-ambiente.webp",
-        alt: "Biblioteca escolar com mesas hexagonais e cadeiras coloridas da AFF Móveis",
-      },
-      ctaCatalogo: { label: "Explorar catálogo", href: "/produtos" },
+      eyebrow: hero.eyebrow,
+      titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
+      texto: hero.texto,
       ctaOrcamento: hero.ctaPrimario,
+      ctaCatalogo: { label: "Ver catálogo", href: "/produtos" },
     },
   },
 
@@ -142,8 +125,6 @@ export const homeEditorial = {
     verFicha: "Ver ficha técnica",
     verLinha: "Descobrir linha completa",
     selos: [
-      { id: "tubo", titulo: "Tubo SAE/ABNT 1006", detalhe: "Parede de 1,6 mm" },
-      { id: "pintura", titulo: "Pintura epóxi-pó", detalhe: "Alta resistência à corrosão" },
       { id: "industria", titulo: "Indústria própria", detalhe: `Desde ${empresa.fundacao}` },
       { id: "atas", titulo: "Órgãos públicos", detalhe: "Atendimento a licitações" },
     ],
@@ -223,34 +204,12 @@ export const homeEditorial = {
     ],
   },
 
-  /** Cena 06 — qualidade: três pilares + vitrine. */
+  /** Cena 06 — qualidade: manifesto + vitrine. */
   qualidade: {
-    eyebrow: "Engenharia e acabamento",
+    eyebrow: "Qualidade",
     titulo: { antes: "Compromisso", italico: "com a", depois: "qualidade" },
-    texto: "Estrutura, pintura e tamanhos pensados para o uso intenso da rotina escolar.",
+    texto: "Tamanhos, cores e garantia pensados para o uso intenso da rotina escolar.",
     marcaDagua: "AFF",
-    pilares: [
-      {
-        id: "estrutura",
-        titulo: "Estrutura tubular SAE/ABNT 1006",
-        resumo: "Tubo de aço com parede de 1,6 mm.",
-        detalhe: diferenciais.itens[0].texto,
-      },
-      {
-        id: "pintura",
-        titulo: "Pintura eletrostática epóxi-pó",
-        resumo: "Revestimento de alta resistência.",
-        detalhe:
-          "Alta resistência à corrosão, a impactos e a raios UV, conforme o catálogo da empresa.",
-      },
-      {
-        id: "tamanhos",
-        titulo: "Do maternal ao adulto",
-        resumo: "Quatro tamanhos de mesa e de cadeira nas linhas infantil e de conjuntos escolares.",
-        detalhe:
-          "Mesas de 46 a 76 cm e cadeiras de 26 a 46 cm de altura, conforme o catálogo da empresa.",
-      },
-    ],
     link: { label: "Conhecer padrões técnicos", href: "/qualidade" },
     macro: {
       rotulo: "Acabamento e durabilidade",

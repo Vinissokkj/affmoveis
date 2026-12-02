@@ -49,9 +49,11 @@
 }
 
 /* ---------- Hero ---------- */
-.hm-hero {
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
+@media (min-width: 1024px) {
+  .hm-hero {
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+  }
 }
 .hm-hero-media {
   top: -8%;
@@ -197,10 +199,6 @@
   [data-offscreen] .brand-hero-chair {
     animation-play-state: paused;
   }
-  .brand-hero-card {
-    animation: hm-card-in 0.8s var(--hm-ease) both;
-    animation-delay: 200ms;
-  }
   .hm-load .hm-c {
     animation: hm-rise 0.55s var(--hm-ease) both;
     animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms) + var(--i, 0) * 35ms);
@@ -314,15 +312,5 @@
   }
   50% {
     transform: translateY(-10px);
-  }
-}
-@keyframes hm-card-in {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
   }
 }

@@ -5,7 +5,6 @@ import { DataList } from "@/components/DataList";
 import { FinalCta } from "@/components/FinalCta";
 import { CAPS, Eyebrow } from "@/components/home/EditorialTitle";
 import {
-  InspetorFabril,
   PainelCredenciais,
   SeletorAmbientes,
   ShowcaseFabril,
@@ -68,12 +67,6 @@ export default function SobrePage() {
             </p>
             <div className="flex flex-wrap items-center gap-sm">
               <Link
-                href="#especificacoes"
-                className="inline-flex min-h-11 items-center justify-center rounded-md bg-action px-lg py-xs type-body-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
-              >
-                Ver especificações
-              </Link>
-              <Link
                 href="#dados-cadastrais"
                 className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-lg py-xs type-body-sm font-semibold text-brand-deep transition-colors hover:border-brand hover:bg-sky-soft"
               >
@@ -92,7 +85,7 @@ export default function SobrePage() {
       >
         <Container className="grid gap-xl py-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky lg:py-3xl">
           <div className="flex flex-col justify-center gap-md lg:col-span-7 lg:pr-2xl">
-            <Eyebrow>Engenharia para uso intensivo</Eyebrow>
+            <Eyebrow>Uso intensivo</Eyebrow>
             <h2
               id="manifesto-titulo"
               className="type-display text-3xl text-brand-deep sm:text-4xl lg:text-[2.75rem]"
@@ -107,18 +100,6 @@ export default function SobrePage() {
               </p>
             ))}
           </div>
-        </Container>
-      </section>
-
-      {/* Inspetor interativo de engenharia */}
-      <section
-        id="especificacoes"
-        data-tone="light"
-        aria-label="Especificações técnicas"
-        className="scroll-mt-20 brand-page"
-      >
-        <Container className="py-2xl lg:py-3xl">
-          <InspetorFabril />
         </Container>
       </section>
 
@@ -224,7 +205,7 @@ export default function SobrePage() {
                 href="/qualidade"
                 className="inline-flex min-h-11 items-center type-body-sm font-semibold text-link hover:text-brand-deep hover:underline"
               >
-                Ver especificações e normas técnicas
+                Ver padrão de qualidade
               </Link>
             </div>
           </div>

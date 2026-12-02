@@ -76,19 +76,19 @@
 .brand-hero-stripe {
   display: none;
 }
-/* Palco do produto: brilho radial claro atrás da peça e sombra de piso suave embaixo. */
-.brand-hero-photo::before {
+/* Brilho radial claro atrás de cada cadeira e sombra de piso suave embaixo. */
+.brand-hero-slide::before {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(48% 52% at 50% 46%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 55%, transparent 80%);
+  inset: -8% -6% 0;
+  background: radial-gradient(50% 52% at 50% 46%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 55%, transparent 80%);
   content: "";
   pointer-events: none;
 }
 .brand-hero-floor {
   position: absolute;
   bottom: -1%;
-  left: 24%;
-  width: 56%;
+  left: 18%;
+  width: 64%;
   height: 7%;
   border-radius: 50%;
   background: rgb(9 30 52 / 0.5);
@@ -120,12 +120,6 @@
   box-shadow: 0 6px 16px -8px rgb(9 30 52 / 0.5);
 }
 
-.brand-hero-card {
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-sky);
-  background: var(--color-bg-page);
-  box-shadow: 0 28px 60px -20px rgb(9 30 52 / 0.45);
-}
 /* Marcador amarelo atrás do texto. */
 .brand-mark {
   background: linear-gradient(
@@ -138,19 +132,11 @@
 }
 
 @media (min-width: 1024px) {
-  .brand-hero-panel--a {
-    left: 28%;
-    clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
-  }
-  /* O palco desce por baixo da faixa de notas: a diagonal da faixa encaixa sem cunha. */
-  .brand-hero-photo {
-    bottom: calc(var(--diag-h) * -1);
-  }
   .brand-hero-stripe {
     display: block;
     top: 0;
     bottom: 0;
-    left: calc(62vw - var(--diag-h) + 6px);
+    left: calc(90vw - var(--diag-h) + 6px);
     width: 0;
   }
   .brand-hero-stripe::before,

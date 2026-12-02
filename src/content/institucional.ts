@@ -13,7 +13,7 @@ export const sobre = {
   descricao: `Indústria de mobiliário escolar e institucional, em atividade desde ${empresa.fundacao}.`,
   historia: [
     `A ${empresa.razaoSocial} — também conhecida como ${empresa.nomeFantasiaCadastro} — foi fundada em ${empresa.fundacao}.`,
-    "Somos fabricantes de mobiliário escolar e institucional, com estrutura de aço e componentes em madeira, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
+    "Somos fabricantes de mobiliário escolar e institucional, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
     "Atendemos compras por licitação, além de escolas particulares e empresas.",
   ],
   oQueFazemos: {
@@ -38,35 +38,7 @@ export const sobre = {
 
 export const qualidade = {
   titulo: "Qualidade",
-  descricao: "Materiais, sustentabilidade, cores e tamanhos do mobiliário escolar.",
-  /** Ficha técnica do catálogo oficial da empresa (página "Empresa sustentável"). */
-  especificacoes: {
-    eyebrow: "Materiais",
-    titulo: "Especificações dos nossos móveis",
-    fonte: "Fonte: catálogo AFF Móveis Escolares.",
-    itens: [
-      {
-        titulo: "Estrutura em aço",
-        texto:
-          "Tubo metalon fabricado em conformidade com SAE/ABNT 1006, com parede de 1,6 mm de espessura. Com isso, o produto suporta maior capacidade de peso, podendo atingir um total bruto de 420 kg, com maior resistência e longevidade.",
-      },
-      {
-        titulo: "Pintura epóxi-pó",
-        texto:
-          "As estruturas recebem pintura eletrostática em epóxi-pó. Esse tipo de pintura oferece excelente aderência, flexibilidade e resistência física. Seu grande diferencial é a alta resistência à corrosão, a altas temperaturas, aos raios UV e a impactos.",
-      },
-      {
-        titulo: "Madeira e fórmica",
-        texto:
-          "A fórmica é colada com alta pressão junto ao compensado para dar ao acabamento resistência, alta durabilidade e riqueza de padrões e cores.",
-      },
-      {
-        titulo: "Resina termoplástica",
-        texto:
-          "Assento, encosto, ponteira e gancho em polipropileno, material oriundo de reciclagem. Os tampos de mesa em resina termoplástica são de ABS, com boa resistência a impacto, tração e abrasão.",
-      },
-    ],
-  },
+  descricao: "Tamanhos, sustentabilidade, cores e garantia do mobiliário escolar.",
   sustentabilidade: {
     eyebrow: "Empresa sustentável",
     titulo: "Compromisso com o meio ambiente",
@@ -82,17 +54,11 @@ export const qualidade = {
           "[texto institucional]",
       },
       {
-        titulo: "Polipropileno reciclado",
+        titulo: "Material reciclado",
         texto:
-          "Pensando em um mundo sustentável, desenvolvemos assento, encosto, ponteira e gancho em polipropileno, material oriundo de reciclagem.",
+          "Pensando em um mundo sustentável, utilizamos material oriundo de reciclagem nos componentes plásticos dos nossos móveis.",
       },
     ],
-  },
-  acabamento: {
-    eyebrow: "Componentes de acabamento",
-    titulo: "Ponteiras, selas e ganchinhos",
-    texto:
-      "Para melhor conservação dos móveis, desenvolvemos componentes plásticos de acabamento — ponteiras, selas e ganchinhos — que prolongam a vida útil do produto, preservam a pintura da estrutura, evitam danos ao piso e deixam o produto com visual mais sofisticado.",
   },
   cores: {
     eyebrow: "Cores disponíveis",
@@ -282,12 +248,6 @@ export const faq = {
           pergunta: "Vocês vendem para prefeituras e órgãos públicos?",
           resposta: [
             "Sim. Atendemos compras por licitação. No pedido de orçamento, indique o órgão, o CNPJ e, se houver, o número do edital.",
-          ],
-        },
-        {
-          pergunta: "Quais são os materiais dos móveis?",
-          resposta: [
-            "Os materiais seguem as especificações descritas na página de Qualidade, como tubo de aço SAE/ABNT 1006 e pintura eletrostática epóxi-pó.",
           ],
         },
       ],

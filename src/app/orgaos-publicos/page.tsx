@@ -23,14 +23,6 @@ const CONFORMIDADE_ITENS = [
     value: "[documentação ambiental]",
   },
   {
-    label: "Estrutura metálica",
-    value: "Tubo metalon SAE/ABNT 1006 com parede de 1,6 mm",
-  },
-  {
-    label: "Acabamento",
-    value: "Pintura eletrostática em epóxi-pó",
-  },
-  {
     label: "Descritivo técnico",
     value: "Texto técnico copiável em cada ficha de produto para termo de referência",
   },
@@ -120,7 +112,7 @@ export default function OrgaosPublicosPage() {
             href="/qualidade"
             className="inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-xl py-sm text-sm font-semibold text-brand-deep transition-colors hover:border-brand hover:bg-sky-soft"
           >
-            Ver especificações técnicas
+            Ver padrão de qualidade
           </Link>
         </div>
       </Section>
