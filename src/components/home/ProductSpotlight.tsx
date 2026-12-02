@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
 import { Traco, type VitrineItem } from "@/components/home/EditorialTitle";
+import { WordReveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import type { homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -20,6 +22,7 @@ export function ProductSpotlight({
   textos: typeof homeEditorial.apresentacao;
 }) {
   const [ativo, setAtivo] = useState(0);
+  const reduzir = useReducedMotion();
   const atual = items[ativo] ?? items[0];
 
   const mover = (passo: number) => setAtivo((a) => (a + passo + items.length) % items.length);
@@ -52,14 +55,31 @@ export function ProductSpotlight({
             {/* Produto em destaque */}
             <div className="relative my-md flex flex-1 items-center justify-center">
               <div className="relative z-10 w-full max-w-[440px] mix-blend-multiply">
-                <div key={atual.slug} className="hm-swap relative aspect-[4/3] w-full">
-                  <Image
-                    src={atual.src}
-                    alt={atual.alt}
-                    fill
-                    sizes="(min-width: 1024px) 440px, 90vw"
-                    className="product-float-shadow object-contain"
-                  />
+                <div className="relative aspect-[4/3] w-full">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={atual.slug}
+                      className="absolute inset-0"
+                      initial={reduzir ? false : { opacity: 0, scale: 0.86, rotate: -5, x: 40 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0, x: 0 }}
+                      exit={reduzir ? undefined : { opacity: 0, scale: 0.92, rotate: 4, x: -40 }}
+                      transition={{ type: "spring", stiffness: 140, damping: 18 }}
+                    >
+                      <motion.div
+                        className="relative size-full"
+                        animate={reduzir ? undefined : { y: [0, -10, 0] }}
+                        transition={{ duration: 5, ease: "easeInOut", repeat: Infinity }}
+                      >
+                        <Image
+                          src={atual.src}
+                          alt={atual.alt}
+                          fill
+                          sizes="(min-width: 1024px) 440px, 90vw"
+                          className="product-float-shadow object-contain"
+                        />
+                      </motion.div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
                 <div
                   aria-hidden="true"
@@ -171,9 +191,15 @@ export function ProductSpotlight({
             </p>
 
             <h1 className="relative z-10 type-display text-primary">
-              <span className="block">{painel.titulo.antes}</span>
-              <span className="brand-mark block w-fit">{painel.titulo.italico}</span>
-              <span className="block">{painel.titulo.depois}</span>
+              <span className="block">
+                <WordReveal texto={painel.titulo.antes} />
+              </span>
+              <span className="brand-mark block w-fit">
+                <WordReveal texto={painel.titulo.italico} inicio={2} />
+              </span>
+              <span className="block">
+                <WordReveal texto={painel.titulo.depois} inicio={4} />
+              </span>
             </h1>
 
             <p className="relative z-10 max-w-[560px] border-l-4 border-accent pl-lg type-body-lg text-secondary">

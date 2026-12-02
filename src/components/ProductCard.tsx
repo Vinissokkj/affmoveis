@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
+import { TiltCard } from "@/components/motion/TiltCard";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { coresEstrutura, coresTampo, produtoHref, type Produto } from "@/content/products";
 import { cn } from "@/lib/cn";
@@ -21,6 +22,7 @@ export type ProductCardProps = {
 export function ProductCard({
   produto,
   headingLevel: Heading = "h3",
+  index = 0,
   className,
   prioridade = false,
 }: ProductCardProps) {
@@ -29,7 +31,8 @@ export function ProductCard({
   const href = produtoHref(produto.slug);
 
   return (
-    <article
+    <TiltCard
+      index={index}
       className={cn(
         "brand-card-bar group flex flex-col overflow-hidden rounded-md border border-sky bg-page shadow-card-hover transition-[border-color,box-shadow] duration-300 hover:border-brand hover:shadow-[var(--shadow-card-blue)]",
         className,
@@ -85,6 +88,6 @@ export function ProductCard({
           </Link>
         </div>
       </div>
-    </article>
+    </TiltCard>
   );
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CAPS } from "@/components/home/EditorialTitle";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { ctaFinal, homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -29,7 +31,7 @@ export function FinalCta() {
       />
       <div className="brand-band clip-diag-b relative mb-[4px]">
         <Container className="py-3xl pb-[calc(var(--diag-h)+var(--spacing-3xl))] lg:py-4xl lg:pb-[calc(var(--diag-h)+var(--spacing-4xl))]">
-          <div className="mx-auto flex max-w-[920px] flex-col items-center gap-lg px-lg text-center sm:px-2xl">
+          <Reveal className="mx-auto flex max-w-[920px] flex-col items-center gap-lg px-lg text-center sm:px-2xl">
             <p
               className={cn(
                 "flex items-center justify-center gap-md text-on-brand",
@@ -59,15 +61,17 @@ export function FinalCta() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-md pt-xs">
-              <Link
-                href={ctaFinal.ctaPrimario.href}
-                className={cn(
-                  BOTAO,
-                  "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)] hover:border-action",
-                )}
-              >
-                {ctaFinal.ctaPrimario.label}
-              </Link>
+              <Magnetic>
+                <Link
+                  href={ctaFinal.ctaPrimario.href}
+                  className={cn(
+                    BOTAO,
+                    "hm-shine border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-brand)] hover:border-action",
+                  )}
+                >
+                  {ctaFinal.ctaPrimario.label}
+                </Link>
+              </Magnetic>
 
               <Link
                 href={encerramento.ctaCatalogo.href}
@@ -118,7 +122,7 @@ export function FinalCta() {
                 </Link>
               )}
             </div>
-          </div>
+          </Reveal>
         </Container>
       </div>
     </section>

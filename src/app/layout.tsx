@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HomeMotion } from "@/components/home/HomeMotion";
 import { JsonLd } from "@/components/JsonLd";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { openGraphBase, organizationJsonLd, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <JsonLd data={organizationJsonLd()} />
         <HomeMotion />
+        <SmoothScroll />
         <Header />
         <main id="conteudo" data-home-root="" className="relative flex-1 overflow-x-clip">
           {children}

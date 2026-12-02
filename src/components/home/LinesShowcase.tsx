@@ -1,13 +1,15 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 import {
   Eyebrow,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
+import { Reveal } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import type { homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -35,33 +37,8 @@ export function LinesShowcase({
   const aba = abas[abaAtiva] ?? abas[0];
   const produto = aba.produtos[modelo] ?? aba.produtos[0];
 
-  const listaRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const tintaRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const posicionar = () => {
-      const lista = listaRef.current;
-      const tinta = tintaRef.current;
-      const botao = lista?.querySelector<HTMLElement>('[aria-selected="true"]');
-      if (!lista || !tinta || !botao) return;
-      tinta.style.width = `${botao.offsetWidth}px`;
-      tinta.style.transform = `translate3d(${botao.offsetLeft}px, 0, 0)`;
-    };
-    posicionar();
-    window.addEventListener("resize", posicionar);
-    document.fonts?.ready.then(posicionar).catch(() => {});
-
-    const lista = listaRef.current;
-    const ro =
-      lista && typeof ResizeObserver !== "undefined" ? new ResizeObserver(posicionar) : null;
-    if (ro && lista) ro.observe(lista);
-
-    return () => {
-      window.removeEventListener("resize", posicionar);
-      ro?.disconnect();
-    };
-  }, [abaAtiva]);
+  const reduzir = useReducedMotion();
 
   const trocarAba = (i: number) => {
     setAbaAtiva(i);
@@ -94,17 +71,16 @@ export function LinesShowcase({
       className="relative overflow-hidden border-b border-dashed border-cream bg-gradient-to-b from-sky-soft via-page to-sky-soft text-primary"
     >
       <Container className="relative flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-        <div className="flex flex-col gap-sm">
+        <Reveal className="flex flex-col gap-sm">
           <Eyebrow>{textos.eyebrow}</Eyebrow>
           <h2 id="linhas-titulo" className="type-display max-w-[900px] text-primary">
             {textos.titulo}
           </h2>
-        </div>
+        </Reveal>
 
         {/* Abas ARIA */}
         <div className="border-b border-default">
           <div
-            ref={listaRef}
             role="tablist"
             aria-label="Linhas de mobiliário"
             className="relative -mb-px flex flex-wrap gap-x-md gap-y-xs lg:flex-nowrap lg:gap-xl"
@@ -126,21 +102,22 @@ export function LinesShowcase({
                   onClick={() => trocarAba(i)}
                   onKeyDown={(e) => handleTabKeyDown(e, i)}
                   className={cn(
-                    "min-h-11 shrink-0 cursor-pointer border-b-2 px-xs pb-sm text-sm font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-sky-soft lg:border-b-0",
-                    selecionada
-                      ? "border-brand text-brand"
-                      : "border-transparent text-secondary hover:text-primary",
+                    "relative min-h-11 shrink-0 cursor-pointer px-xs pb-sm text-sm font-semibold whitespace-nowrap transition-colors duration-300 hover:bg-sky-soft",
+                    selecionada ? "text-brand" : "text-secondary hover:text-primary",
                   )}
                 >
                   {t.titulo}
+                  {selecionada && (
+                    <motion.span
+                      layoutId="linhas-tinta"
+                      aria-hidden="true"
+                      transition={reduzir ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-accent"
+                    />
+                  )}
                 </button>
               );
             })}
-            <span
-              ref={tintaRef}
-              aria-hidden="true"
-              className="hm-tab-ink pointer-events-none absolute bottom-0 left-0 hidden h-[3px] w-0 bg-accent lg:block"
-            />
           </div>
         </div>
 
@@ -213,15 +190,24 @@ export function LinesShowcase({
           <div className="flex flex-col gap-lg lg:col-span-7 lg:pl-2xl">
             <div className="overflow-hidden rounded-lg border border-default bg-page shadow-floor">
               <div className="product-stage relative aspect-[4/3] w-full overflow-hidden">
-                <div key={produto.slug} className="hm-swap absolute inset-0 mix-blend-multiply">
-                  <Image
-                    src={produto.src}
-                    alt={produto.alt}
-                    fill
-                    sizes="(min-width: 1024px) 680px, 100vw"
-                    className="product-float-shadow object-contain p-md sm:p-lg"
-                  />
-                </div>
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={produto.slug}
+                    className="absolute inset-0 mix-blend-multiply"
+                    initial={reduzir ? false : { opacity: 0, x: 60, scale: 0.92, filter: "blur(8px)" }}
+                    animate={{ opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }}
+                    exit={reduzir ? undefined : { opacity: 0, x: -60, scale: 0.96, filter: "blur(6px)" }}
+                    transition={{ type: "spring", stiffness: 130, damping: 20 }}
+                  >
+                    <Image
+                      src={produto.src}
+                      alt={produto.alt}
+                      fill
+                      sizes="(min-width: 1024px) 680px, 100vw"
+                      className="product-float-shadow object-contain p-md sm:p-lg"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
               <div
                 aria-live="polite"

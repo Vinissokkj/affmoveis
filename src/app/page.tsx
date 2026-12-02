@@ -4,15 +4,16 @@ import Link from "next/link";
 import {
   Eyebrow,
   Traco,
-  type VitrineItem,
 } from "@/components/home/EditorialTitle";
 import { HomeRail } from "@/components/home/HomeRail";
-import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
 import { ProductSequence } from "@/components/home/ProductSequence";
-import { ProductSpotlight } from "@/components/home/ProductSpotlight";
+import { CountNumber } from "@/components/motion/CountNumber";
+import { DrawLine } from "@/components/motion/DrawLine";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { Reveal, WordReveal } from "@/components/motion/Reveal";
+import { ScrollZoomMedia } from "@/components/motion/ScrollZoomMedia";
 import { Container } from "@/components/ui/Container";
 import { comoFunciona, ctaFinal, homeEditorial } from "@/content/home";
-import { getProduto } from "@/content/products";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp";
 
@@ -24,21 +25,6 @@ import { whatsappUrl } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
-
-function vitrine(slug: string): VitrineItem {
-  const p = getProduto(slug);
-  if (!p || !p.imagem) {
-    throw new Error(`Produto ou imagem não encontrado para a vitrine da Home: ${slug}`);
-  }
-  return {
-    slug: p.slug,
-    codigo: p.codigo,
-    nome: p.nome,
-    resumo: p.resumo,
-    src: p.imagem.src,
-    alt: p.imagem.alt,
-  };
-}
 
 const BOTAO =
   "hm-btn inline-flex min-h-12 items-center justify-center gap-sm rounded-md border px-xl py-sm text-center text-sm font-semibold";
@@ -56,14 +42,15 @@ const BOTAO_ESCURO_CONTORNO =
   "border-on-brand bg-transparent text-on-brand [--btn-fill:var(--color-bg-page)] [--btn-fill-text:var(--color-bg-brand-deep)]";
 
 export default function HomePage() {
-  const { sequencia, sala, faixa, apresentacao, linhas, encerramento } = homeEditorial;
-
-  const abas: AbaLinha[] = linhas.abas.map((aba) => ({ ...aba, produtos: aba.produtos.map(vitrine) }));
+  const { sequencia, sala, faixa, apresentacao, encerramento } = homeEditorial;
   const whatsappHref = whatsappUrl("Olá! Gostaria de solicitar um orçamento de mobiliário escolar.");
 
   return (
     <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
+
+      {/* Único h1 da página (o bloco visível "Mobiliário escolar" saiu da home a pedido do cliente) */}
+      <h1 className="sr-only">{Object.values(apresentacao.painel.titulo).join(" ")}</h1>
 
       {/* Cena 01 — Sequência fixa na rolagem: AFF 03, AFF 18, AFF 05 e AFF 08 */}
       <ProductSequence textos={sequencia} />
@@ -71,17 +58,15 @@ export default function HomePage() {
       {/* Cena 01b — Foto da sala de aula (parallax leve) */}
       <section data-tone="light" aria-label="Ambiente escolar" className="relative brand-section-alt pt-xl pb-[calc(var(--diag-h)+1.5rem)] lg:pt-2xl lg:pb-[calc(var(--diag-h)+2rem)]">
         <Container>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor sm:aspect-[4/3] lg:aspect-[16/9]">
-            <div data-parallax="0.05" className="absolute inset-x-0 -top-[7%] h-[114%]">
-              <Image
-                src={sala.src}
-                alt={sala.alt}
-                fill
-                sizes="(min-width: 1312px) 1312px, 100vw"
-                className="object-cover object-[50%_45%]"
-              />
-            </div>
-          </div>
+          <ScrollZoomMedia className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor sm:aspect-[4/3] lg:aspect-[16/9]">
+            <Image
+              src={sala.src}
+              alt={sala.alt}
+              fill
+              sizes="(min-width: 1312px) 1312px, 100vw"
+              className="object-cover object-[50%_45%]"
+            />
+          </ScrollZoomMedia>
         </Container>
       </section>
 
@@ -91,7 +76,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between gap-md">
             <p className={cn("hidden flex-1 text-on-brand/90 md:block", META_LABEL)}>{faixa.esquerda}</p>
             <a
-              href="#apresentacao"
+              href="#como-funciona"
               className={cn(
                 "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-on-brand transition-colors hover:text-accent md:mx-0",
                 META_LABEL,
@@ -105,12 +90,6 @@ export default function HomePage() {
         </Container>
       </div>
 
-      {/* Cena 02 — Peça em foco + bloco "Mobiliário escolar" (h1) */}
-      <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />
-
-      {/* Cena 03 — Linhas de produto */}
-      <LinesShowcase abas={abas} textos={linhas} />
-
       {/* Cena 06 — Orçamento em três passos (banda em degradê escuro, borda inferior diagonal) */}
       <section
         id="como-funciona"
@@ -120,9 +99,11 @@ export default function HomePage() {
       >
         <Container className="flex flex-col gap-2xl py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
           <div className="flex flex-col gap-sm">
-            <Eyebrow onBrand>{comoFunciona.eyebrow}</Eyebrow>
+            <Reveal y={16}>
+              <Eyebrow onBrand>{comoFunciona.eyebrow}</Eyebrow>
+            </Reveal>
             <h2 id="como-funciona-titulo" className="type-display text-on-brand">
-              {comoFunciona.titulo}
+              <WordReveal texto={comoFunciona.titulo} />
             </h2>
           </div>
 
@@ -130,21 +111,19 @@ export default function HomePage() {
             {comoFunciona.passos.map((passo, i) => (
               <li
                 key={passo.titulo}
-                className={cn(
-                  "flex flex-col gap-md",
-                  i === 0 ? "md:pr-xl" : i === 2 ? "md:pl-xl" : "md:px-xl",
-                )}
+                className={cn(i === 0 ? "md:pr-xl" : i === 2 ? "md:pl-xl" : "md:px-xl")}
               >
-                <span
-                  aria-hidden="true"
-                  className="type-display text-[clamp(4rem,9vw,7rem)] leading-none tabular-nums text-accent"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="flex flex-col gap-xs">
-                  <h3 className="font-sans text-2xl font-bold text-on-brand">{passo.titulo}</h3>
-                  <p className="type-body text-on-brand/90">{passo.texto}</p>
-                </div>
+                <Reveal delay={i * 0.18} y={48} className="flex flex-col gap-md">
+                  <CountNumber
+                    valor={i + 1}
+                    className="type-display text-[clamp(4rem,9vw,7rem)] leading-none tabular-nums text-accent"
+                  />
+                  <DrawLine delay={i * 0.18 + 0.3} className="block h-[3px] w-16 bg-accent" />
+                  <div className="flex flex-col gap-xs">
+                    <h3 className="font-sans text-2xl font-bold text-on-brand">{passo.titulo}</h3>
+                    <p className="type-body text-on-brand/90">{passo.texto}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -159,7 +138,7 @@ export default function HomePage() {
         className="brand-band clip-diag-t relative -mt-[calc(var(--diag-h)+1px)] overflow-hidden pt-[var(--diag-h)]"
       >
         <Container className="py-3xl lg:border-x lg:border-dashed lg:border-on-brand/20 lg:py-4xl">
-          <div className="mx-auto flex max-w-[960px] flex-col items-center gap-xl text-center">
+          <Reveal className="mx-auto flex max-w-[960px] flex-col items-center gap-xl text-center">
             <p className={cn("flex items-center justify-center gap-md text-on-brand/90", META_LABEL)}>
               <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
               <span>{encerramento.eyebrow}</span>
@@ -175,9 +154,11 @@ export default function HomePage() {
             </p>
 
             <div className="flex w-full flex-col items-stretch justify-center gap-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
-              <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO, "w-full sm:w-auto")}>
-                {ctaFinal.ctaPrimario.label}
-              </Link>
+              <Magnetic className="w-full sm:w-auto">
+                <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO, "hm-shine w-full sm:w-auto")}>
+                  {ctaFinal.ctaPrimario.label}
+                </Link>
+              </Magnetic>
               <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}>
                 {encerramento.ctaCatalogo.label}
               </Link>
@@ -207,7 +188,7 @@ export default function HomePage() {
                 </a>
               )}
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -219,7 +200,7 @@ export default function HomePage() {
         className="relative border-t border-dashed border-cream bg-gradient-to-b from-sky to-sky-soft text-primary"
       >
         <Container className="flex flex-col gap-xl py-2xl lg:border-x lg:border-dashed lg:border-cream lg:py-3xl">
-          <div className="flex flex-col gap-xs">
+          <Reveal className="flex flex-col gap-xs">
             <Eyebrow>Mais informações</Eyebrow>
             <h2
               id="saiba-mais-titulo"
@@ -227,7 +208,7 @@ export default function HomePage() {
             >
               Conheça mais sobre a AFFMOVEIS
             </h2>
-          </div>
+          </Reveal>
 
           <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -251,8 +232,8 @@ export default function HomePage() {
                 descricao: "Perguntas frequentes sobre entregas, medidas e orçamentos.",
                 href: "/faq",
               },
-            ].map((item) => (
-              <li key={item.href}>
+            ].map((item, i) => (
+              <Reveal as="li" key={item.href} delay={i * 0.1} y={36}>
                 <Link
                   href={item.href}
                   className="brand-card-bar group flex h-full flex-col gap-sm overflow-hidden rounded-lg border border-default bg-page p-lg pt-xl"
@@ -266,7 +247,7 @@ export default function HomePage() {
                     <Traco />
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </Container>

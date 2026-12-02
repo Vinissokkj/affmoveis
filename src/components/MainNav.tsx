@@ -33,6 +33,8 @@ export function MainNav({ links }: MainNavProps) {
     if (!open) return;
     const header = document.querySelector(".site-header");
     header?.setAttribute("data-menu-open", "");
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
@@ -42,6 +44,7 @@ export function MainNav({ links }: MainNavProps) {
     document.addEventListener("keydown", onKey);
     return () => {
       header?.removeAttribute("data-menu-open");
+      document.body.style.overflow = overflowAnterior;
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);

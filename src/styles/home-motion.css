@@ -278,3 +278,38 @@
     transform: translate3d(0, 0, 0) skewX(0);
   }
 }
+
+/* ---------- Brilho que varre o botão primário (CTA) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-shine::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+    content: "";
+    transform: translate3d(-120%, 0, 0);
+    animation: hm-shine 3.6s var(--hm-ease-io) 1.2s infinite;
+    pointer-events: none;
+  }
+}
+@keyframes hm-shine {
+  0%,
+  55% {
+    transform: translate3d(-120%, 0, 0);
+  }
+  100% {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* Reduzir movimento: elementos com entrada animada (Reveal, WordReveal, DrawLine, TiltCard, ScrollZoomMedia)
+   ficam no estado final, visíveis e estáticos, sem depender do JS (cobre SSR/hidratação). */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    visibility: visible !important;
+  }
+}
