@@ -33,13 +33,6 @@ export const diferenciais = {
   ],
 };
 
-export const orgaosPublicos = {
-  eyebrow: "Para órgãos públicos",
-  titulo: "Compra pública sem retrabalho",
-  texto: "Veja como comprar da AFFMOVEIS por licitação, do catálogo à proposta formal.",
-  cta: { label: "Como comprar de nós", href: "/orgaos-publicos#como-comprar" },
-};
-
 export const comoFunciona = {
   eyebrow: "Como funciona",
   titulo: "Orçamento em três passos",
@@ -72,17 +65,20 @@ export const homeEditorial = {
   /** Rótulo vertical da régua lateral. */
   regua: `Conheça a ${empresa.nome}`,
 
-  hero: {
-    /** Destaques em tela cheia: o primeiro (AFF 03) é o hero e carrega com preload; o segundo vem logo abaixo. */
-    destaques: [
+  /** Cena 01 — sequência fixa na rolagem: um produto por trecho, na ordem abaixo. */
+  sequencia: {
+    titulo: "Destaques do catálogo AFFMOVEIS",
+    ver: "Ver ficha",
+    rolar: "Role",
+    itens: [
       {
         codigo: "AFF 03",
         nome: "Cadeira com prancheta regulável em resina",
         href: "/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina",
         src: "/images/home/hero-aff03-catalogo.webp",
         alt: "Cadeira com prancheta regulável em resina AFF 03, AFFMOVEIS",
-        proporcao: 1500 / 1265,
-        titulo: "Destaque: AFF 03",
+        largura: 1500,
+        altura: 1265,
       },
       {
         codigo: "AFF 18",
@@ -90,13 +86,42 @@ export const homeEditorial = {
         href: "/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina",
         src: "/images/home/hero-aff18-frente.webp",
         alt: "Cadeira universitária com prancheta em resina AFF 18, vista de frente, AFFMOVEIS",
-        proporcao: 1235 / 1500,
-        titulo: "Destaque: AFF 18",
+        largura: 1235,
+        altura: 1500,
+      },
+      {
+        codigo: "AFF 05",
+        nome: "Conjunto retangular em resina empilhável",
+        href: "/produtos/aff-05-conjunto-retangular-em-resina-empilhavel",
+        src: "/images/home/destaque-aff05.webp",
+        alt: "Conjunto retangular em resina empilhável AFF 05, mesa e cadeira verde-água, AFFMOVEIS",
+        largura: 1098,
+        altura: 1500,
+      },
+      {
+        codigo: "AFF 08",
+        nome: "Conjunto Cirandinha",
+        href: "/produtos/aff-08-conjunto-cirandinha",
+        src: "/images/home/destaque-aff08.webp",
+        alt: "Conjunto Cirandinha AFF 08, mesa hexagonal colorida com seis cadeiras, vista de cima, AFFMOVEIS",
+        largura: 1500,
+        altura: 1292,
       },
     ],
-    cadeirasVer: "Ver ficha",
-    notaEsquerda: `Fabricante desde ${empresa.fundacao}`,
-    notaDireita: "Do infantil ao universitário",
+  },
+
+  /** Cena 01b — foto de ambiente logo após a sequência. */
+  sala: {
+    src: "/images/home/collage-sala-2x.webp",
+    alt: "Sala de aula com conjuntos escolares coloridos AFFMOVEIS",
+    largura: 1600,
+    altura: 2000,
+  },
+
+  /** Faixa de notas (degradê escuro com topo diagonal). */
+  faixa: {
+    esquerda: `Fabricante desde ${empresa.fundacao}`,
+    direita: "Do infantil ao universitário",
     rolar: "Rolar",
   },
 
@@ -177,62 +202,6 @@ export const homeEditorial = {
         ],
       },
     ],
-  },
-
-  /** Cena 05 — história, colagem de fotos e órgãos públicos. */
-  historia: {
-    eyebrow: "Nossa história",
-    titulo: { antes: "Fabricando", italico: "desde", depois: empresa.fundacao },
-    ano: empresa.fundacao,
-    paragrafos: [
-      `Fundada em ${empresa.fundacao}, a ${empresa.nome} se dedica ao mobiliário escolar e institucional, com fabricação própria.`,
-      "Dos conjuntos infantis às cadeiras universitárias, o catálogo reúne linhas para cada etapa de ensino, além de refeitório e escritório.",
-    ],
-    link: { label: "Conhecer nossa história", href: "/sobre" },
-    verItem: "Ver item",
-    produtos: ["aff-08-conjunto-cirandinha", "aff-64-estante-colorida"],
-    colagem: [
-      {
-        src: "/images/home/collage-sala.webp",
-        alt: "Sala de aula com conjuntos escolares coloridos da AFF Móveis",
-      },
-      {
-        src: "/images/home/collage-roxo.webp",
-        alt: "Sala de educação infantil com conjuntos na cor roxa",
-      },
-      {
-        src: "/images/home/welcome-ambiente.webp",
-        alt: "Biblioteca escolar com mesas hexagonais e cadeiras coloridas",
-      },
-    ],
-  },
-
-  /** Cena 06 — qualidade: manifesto + vitrine. */
-  qualidade: {
-    eyebrow: "Qualidade",
-    titulo: { antes: "Compromisso", italico: "com a", depois: "qualidade" },
-    texto: "Tamanhos, cores e garantia pensados para o uso intenso da rotina escolar.",
-    marcaDagua: "AFF",
-    link: { label: "Conhecer padrões técnicos", href: "/qualidade" },
-    macro: {
-      rotulo: "Acabamento e durabilidade",
-      titulo: "Detalhes pensados para o dia a dia escolar",
-      imagem: {
-        src: "/images/home/detail-macro.webp",
-        alt: "Detalhe em close do acabamento e das cores do mobiliário escolar",
-      },
-    },
-    vitrine: {
-      rotulo: "Em destaque",
-      verItem: "Ver especificações",
-      verCatalogo: "Catálogo completo",
-      produtos: [
-        "aff-37-mesa-estacao-de-trabalho",
-        "aff-33-conjunto-refeitorio",
-        "aff-62-armario-com-duas-portas",
-        "aff-106-estante-versatil",
-      ],
-    },
   },
 
   /** Cena 08 — encerramento. */

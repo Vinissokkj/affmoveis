@@ -49,12 +49,6 @@
 }
 
 /* ---------- Hero ---------- */
-@media (min-width: 1024px) {
-  .hm-hero {
-    min-height: calc(100vh - var(--header-h));
-    min-height: calc(100svh - var(--header-h));
-  }
-}
 .hm-hero-media {
   top: -8%;
   transform: translate3d(0, calc(var(--hero-p, 0) * 7.4%), 0);
@@ -186,19 +180,6 @@
     animation: hm-panel-in 0.9s var(--hm-ease) backwards;
     animation-delay: var(--d, 0ms);
   }
-  /* Cadeira do hero: entra subindo e depois flutua. Só transform (a imagem LCP não anima opacidade). */
-  .brand-hero-chair {
-    animation:
-      hm-chair-in 0.9s var(--hm-ease) both,
-      hm-chair-float 7s ease-in-out 1s infinite;
-  }
-  /* A segunda cadeira entra e flutua defasada da primeira. */
-  .brand-hero-chair[data-fase="1"] {
-    animation-delay: 160ms, 3.5s;
-  }
-  [data-offscreen] .brand-hero-chair {
-    animation-play-state: paused;
-  }
   .hm-load .hm-c {
     animation: hm-rise 0.55s var(--hm-ease) both;
     animation-delay: calc(var(--hero-d, 0s) + var(--d, 0ms) + var(--i, 0) * 35ms);
@@ -295,22 +276,5 @@
   }
   to {
     transform: translate3d(0, 0, 0) skewX(0);
-  }
-}
-@keyframes hm-chair-in {
-  from {
-    transform: translateY(28px) scale(0.96);
-  }
-  to {
-    transform: translateY(0) scale(1);
-  }
-}
-@keyframes hm-chair-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
   }
 }

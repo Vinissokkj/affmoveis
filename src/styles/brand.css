@@ -319,12 +319,69 @@
   background: linear-gradient(180deg, var(--sky-100) 0%, var(--sky-50) 55%, var(--sky-100) 100%);
 }
 
-/* Cadeira em destaque: ocupa a altura útil (abaixo do header, com folga para a etiqueta) sem passar da largura. */
-.brand-hero-stage {
-  --hero-ch: min(calc(100svh - 12rem), calc((100vw - 1rem) / var(--ar)));
+/* ---------- Sequência de produtos: palco fixo na rolagem (ProductSequence) ---------- */
+.seq {
+  --seq-step: 80svh;
+  --seq-stage-h: calc(100svh - var(--header-h));
+}
+.seq-stage {
+  position: relative;
+  overflow: hidden;
+}
+.seq-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.5rem;
+}
+.seq-slide {
+  /* --ar vem do item: a altura sai da proporção da foto e nunca passa de ~70% do palco nem da largura. */
+  --seq-ch: min(calc(var(--seq-stage-h) * 0.7), calc(90vw / var(--ar)));
+  position: relative;
+  height: var(--seq-ch);
+  aspect-ratio: var(--ar);
+  max-width: 100%;
 }
 @media (min-width: 1024px) {
-  .brand-hero-stage {
-    --hero-ch: min(calc(100svh - 12rem), calc((100vw - 4rem) / var(--ar)));
+  .seq-slide {
+    --seq-ch: min(calc(var(--seq-stage-h) * 0.7), calc(56vw / var(--ar)));
+  }
+}
+/* Movimento: palco fixo sob o header; os produtos se empilham no mesmo lugar e trocam por opacity/transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .seq {
+    height: calc(var(--seq-stage-h) + (var(--seq-n) - 1) * var(--seq-step));
+  }
+  .seq-stage {
+    position: sticky;
+    top: var(--header-h);
+    height: var(--seq-stage-h);
+  }
+  .seq-item {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+  }
+  .seq-item[data-i="0"] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+/* Sem movimento: todos os produtos empilhados, estáticos, cada um com seu nome e link. */
+@media (prefers-reduced-motion: reduce) {
+  .seq-slide {
+    --seq-ch: min(60svh, calc(86vw / var(--ar)));
+  }
+  .seq-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 2.5rem 0;
+  }
+  .seq-ui {
+    display: none;
   }
 }

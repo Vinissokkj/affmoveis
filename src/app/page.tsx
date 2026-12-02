@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  EditorialTitle,
   Eyebrow,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
-import { ProductFeature } from "@/components/home/HeroChairs";
 import { HomeRail } from "@/components/home/HomeRail";
 import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
+import { ProductSequence } from "@/components/home/ProductSequence";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
-import { QualitySplit } from "@/components/home/QualitySplit";
 import { Container } from "@/components/ui/Container";
-import { comoFunciona, ctaFinal, homeEditorial, orgaosPublicos } from "@/content/home";
+import { comoFunciona, ctaFinal, homeEditorial } from "@/content/home";
 import { getProduto } from "@/content/products";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -50,9 +48,6 @@ const LINK_ACAO =
 
 const META_LABEL = "text-xs font-semibold uppercase tracking-[0.06em]";
 
-/** Botão de conversão em superfície clara: vermelho. */
-const BOTAO_ACAO =
-  "border-transparent bg-action text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]";
 /** Botão primário em superfície escura: branco com texto marinho, hover vermelho. */
 const BOTAO_ESCURO =
   "border-on-brand bg-page text-brand-deep [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]";
@@ -61,176 +56,60 @@ const BOTAO_ESCURO_CONTORNO =
   "border-on-brand bg-transparent text-on-brand [--btn-fill:var(--color-bg-page)] [--btn-fill-text:var(--color-bg-brand-deep)]";
 
 export default function HomePage() {
-  const { hero, apresentacao, linhas, historia, qualidade, encerramento } = homeEditorial;
+  const { sequencia, sala, faixa, apresentacao, linhas, encerramento } = homeEditorial;
 
   const abas: AbaLinha[] = linhas.abas.map((aba) => ({ ...aba, produtos: aba.produtos.map(vitrine) }));
-  const destaquesHistoria = historia.produtos.map(vitrine);
   const whatsappHref = whatsappUrl("Olá! Gostaria de solicitar um orçamento de mobiliário escolar.");
 
   return (
     <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cena 01 — Abertura: AFF 03 em destaque completo */}
-      <ProductFeature id="hero" hero destaque={hero.destaques[0]} ver={hero.cadeirasVer} />
+      {/* Cena 01 — Sequência fixa na rolagem: AFF 03, AFF 18, AFF 05 e AFF 08 */}
+      <ProductSequence textos={sequencia} />
 
-      {/* Cena 01b — AFF 18 em destaque completo, seguida da faixa de notas */}
-      <ProductFeature
-        id="destaque-aff18"
-        espelho
-        destaque={hero.destaques[1]}
-        ver={hero.cadeirasVer}
-        titulo={hero.destaques[1].titulo}
-      >
-        {/* Rodapé: notas laterais e convite à rolagem */}
-        <div className="brand-strip brand-strip--diag relative z-10 -mt-px text-on-brand">
-          <Container className="py-md">
-            <div className="flex items-end justify-between gap-md">
-              <p className={cn("hidden flex-1 text-on-brand/90 md:block", META_LABEL)}>{hero.notaEsquerda}</p>
-              <a
-                href="#apresentacao"
-                className={cn(
-                  "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-on-brand transition-colors hover:text-accent md:mx-0",
-                  META_LABEL,
-                )}
-              >
-                <span>{hero.rolar}</span>
-                <span className="hm-cue-line" aria-hidden="true" />
-              </a>
-              <p className={cn("hidden flex-1 text-right text-on-brand/90 md:block", META_LABEL)}>
-                {hero.notaDireita}
-              </p>
+      {/* Cena 01b — Foto da sala de aula (parallax leve) */}
+      <section data-tone="light" aria-label="Ambiente escolar" className="relative brand-section-alt pt-xl pb-[calc(var(--diag-h)+1.5rem)] lg:pt-2xl lg:pb-[calc(var(--diag-h)+2rem)]">
+        <Container>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor sm:aspect-[4/3] lg:aspect-[16/9]">
+            <div data-parallax="0.05" className="absolute inset-x-0 -top-[7%] h-[114%]">
+              <Image
+                src={sala.src}
+                alt={sala.alt}
+                fill
+                sizes="(min-width: 1312px) 1312px, 100vw"
+                className="object-cover object-[50%_45%]"
+              />
             </div>
-          </Container>
-        </div>
-      </ProductFeature>
+          </div>
+        </Container>
+      </section>
+
+      {/* Faixa de notas: degradê escuro com topo diagonal e convite à rolagem */}
+      <div className="brand-strip brand-strip--diag relative z-10 -mt-[var(--diag-h)] text-on-brand">
+        <Container className="py-md">
+          <div className="flex items-end justify-between gap-md">
+            <p className={cn("hidden flex-1 text-on-brand/90 md:block", META_LABEL)}>{faixa.esquerda}</p>
+            <a
+              href="#apresentacao"
+              className={cn(
+                "mx-auto inline-flex min-h-11 flex-col items-center gap-xs text-on-brand transition-colors hover:text-accent md:mx-0",
+                META_LABEL,
+              )}
+            >
+              <span>{faixa.rolar}</span>
+              <span className="hm-cue-line" aria-hidden="true" />
+            </a>
+            <p className={cn("hidden flex-1 text-right text-on-brand/90 md:block", META_LABEL)}>{faixa.direita}</p>
+          </div>
+        </Container>
+      </div>
 
       {/* Cena 02 — Peça em foco + bloco "Mobiliário escolar" (h1) */}
       <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />
 
       {/* Cena 03 — Linhas de produto */}
       <LinesShowcase abas={abas} textos={linhas} />
-
-      {/* Cena 04 — História, colagem de ambientes e órgãos públicos */}
-      <section
-        id="historia"
-        data-tone="light"
-        aria-labelledby="historia-titulo"
-        className="relative overflow-hidden border-b border-dashed border-cream bg-gradient-to-br from-sky-soft via-page to-sky text-primary"
-      >
-        <Container className="relative overflow-hidden py-3xl lg:border-x lg:border-dashed lg:border-cream lg:py-4xl">
-          <div className="relative z-10 grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-cream">
-            <div className="flex flex-col gap-2xl lg:col-span-6 lg:pr-2xl">
-              <div className="flex max-w-[560px] flex-col gap-lg">
-                <Eyebrow>{historia.eyebrow}</Eyebrow>
-                <EditorialTitle id="historia-titulo" titulo={historia.titulo} />
-                {historia.paragrafos.map((paragrafo, i) => (
-                  <p
-                    key={paragrafo}
-                    className={cn("text-secondary", i === 0 ? "type-body-lg" : "type-body")}
-                  >
-                    {paragrafo}
-                  </p>
-                ))}
-                <div>
-                  <Link href={historia.link.href} className={cn(LINK_ACAO, "text-primary hover:text-link")}>
-                    <span>{historia.link.label}</span>
-                    <Traco />
-                  </Link>
-                </div>
-              </div>
-
-              <ul className="grid gap-lg sm:grid-cols-2">
-                {destaquesHistoria.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={`/produtos/${item.slug}`}
-                      className="brand-card-bar group flex h-full flex-col overflow-hidden rounded-lg border border-default bg-page p-lg pt-xl"
-                    >
-                      <span className="flex items-center justify-between gap-xs border-b border-default pb-sm">
-                        <span className={cn("text-secondary tabular-nums", META_LABEL)}>COD. {item.codigo}</span>
-                        <span className="text-xs font-semibold text-link transition-colors group-hover:text-primary">
-                          {historia.verItem}
-                        </span>
-                      </span>
-                      <span className="product-stage relative flex h-44 items-center justify-center rounded-md py-md">
-                        <Image
-                          src={item.src}
-                          alt={item.alt}
-                          width={320}
-                          height={240}
-                          sizes="(max-width: 640px) 80vw, 240px"
-                          className="product-float-shadow max-h-36 w-auto object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </span>
-                      <span className="mt-xs type-body-strong text-primary">{item.nome}</span>
-                      <span className="mt-2xs line-clamp-2 type-body-sm text-secondary">{item.resumo}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Colagem de ambientes + cartão de órgãos públicos */}
-            <div className="flex flex-col gap-2xl lg:col-span-6 lg:pl-2xl">
-              <div className="grid grid-cols-12 items-end gap-md">
-                <div className="col-span-7">
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-default bg-subtle shadow-floor">
-                    <Image
-                      src={historia.colagem[0].src}
-                      alt={historia.colagem[0].alt}
-                      fill
-                      sizes="(max-width: 1024px) 60vw, 340px"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-                <div className="col-span-5 flex flex-col gap-md">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-default bg-subtle">
-                    <Image
-                      src={historia.colagem[1].src}
-                      alt={historia.colagem[1].alt}
-                      fill
-                      sizes="(max-width: 1024px) 40vw, 20vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-lg border border-default bg-subtle">
-                    <Image
-                      src={historia.colagem[2].src}
-                      alt={historia.colagem[2].alt}
-                      fill
-                      sizes="(max-width: 1024px) 40vw, 20vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-lg border border-sky bg-sky-soft p-lg sm:p-xl">
-                <div className="flex flex-col gap-md">
-                  <p className={cn("flex items-center gap-md text-brand-deep", META_LABEL)}>
-                    <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
-                    {orgaosPublicos.eyebrow}
-                  </p>
-                  <h3 className="font-sans text-2xl font-extrabold text-brand-deep sm:text-3xl">
-                    {orgaosPublicos.titulo}
-                  </h3>
-                  <p className="type-body text-secondary">{orgaosPublicos.texto}</p>
-                  <div>
-                    <Link href={orgaosPublicos.cta.href} className={cn(BOTAO, BOTAO_ACAO, "w-full sm:w-auto")}>
-                      {orgaosPublicos.cta.label}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Cena 05 — Qualidade */}
-      <QualitySplit produtos={qualidade.vitrine.produtos.map(vitrine)} textos={qualidade} />
 
       {/* Cena 06 — Orçamento em três passos (banda em degradê escuro, borda inferior diagonal) */}
       <section
