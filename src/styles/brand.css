@@ -7,8 +7,8 @@
 
 :root {
   --diag-h: clamp(20px, 4vw, 64px);
-  --logo-cut: 18px;
-  --logo-extend: 1.25rem;
+  --logo-cut: 24px;
+  --logo-extend: 1.5rem;
 }
 
 /* ---------- Diagonais ---------- */
@@ -100,23 +100,19 @@
   --tag-bg: rgb(255 255 255 / 0.92);
 }
 .brand-hero-tag {
-  position: absolute;
-  bottom: -2.5rem;
-  left: 50%;
   display: inline-flex;
-  min-height: 2.25rem;
-  translate: -50% 0;
+  min-height: 2.75rem;
+  max-width: 100%;
   align-items: center;
+  justify-content: center;
   border: 1px solid var(--color-border-sky);
-  border-radius: 999px;
+  border-radius: 1.375rem;
   background: var(--tag-bg, rgb(255 255 255 / 0.92));
-  padding: 0 0.875rem;
+  padding: 0.25rem 1rem;
   color: var(--color-text-link);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  text-align: center;
   box-shadow: 0 6px 16px -8px rgb(9 30 52 / 0.5);
 }
 
@@ -323,12 +319,12 @@
   background: linear-gradient(180deg, var(--sky-100) 0%, var(--sky-50) 55%, var(--sky-100) 100%);
 }
 
-/* Altura comum das duas cadeiras do hero: cabe na altura útil (abaixo do header, acima da faixa de notas) e na largura (razões 1500/1265 + 1235/1500). */
+/* Cadeira em destaque: ocupa a altura útil (abaixo do header, com folga para a etiqueta) sem passar da largura. */
 .brand-hero-stage {
-  --hero-ch: min(calc(100svh - 16rem), calc((100vw - 1.5rem) / 2.01));
+  --hero-ch: min(calc(100svh - 12rem), calc((100vw - 1rem) / var(--ar)));
 }
 @media (min-width: 1024px) {
   .brand-hero-stage {
-    --hero-ch: min(calc(100svh - 16rem), calc((100vw - 4rem - 2rem) / 2.01));
+    --hero-ch: min(calc(100svh - 12rem), calc((100vw - 4rem) / var(--ar)));
   }
 }

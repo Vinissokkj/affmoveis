@@ -73,14 +73,16 @@ export const homeEditorial = {
   regua: `Conheça a ${empresa.nome}`,
 
   hero: {
-    /** Duas cadeiras em destaque; a primeira (AFF 03) carrega com preload. */
-    cadeiras: [
+    /** Destaques em tela cheia: o primeiro (AFF 03) é o hero e carrega com preload; o segundo vem logo abaixo. */
+    destaques: [
       {
         codigo: "AFF 03",
         nome: "Cadeira com prancheta regulável em resina",
         href: "/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina",
         src: "/images/home/hero-aff03-catalogo.webp",
         alt: "Cadeira com prancheta regulável em resina AFF 03, AFFMOVEIS",
+        proporcao: 1500 / 1265,
+        titulo: "Destaque: AFF 03",
       },
       {
         codigo: "AFF 18",
@@ -88,9 +90,10 @@ export const homeEditorial = {
         href: "/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina",
         src: "/images/home/hero-aff18-frente.webp",
         alt: "Cadeira universitária com prancheta em resina AFF 18, vista de frente, AFFMOVEIS",
+        proporcao: 1235 / 1500,
+        titulo: "Destaque: AFF 18",
       },
     ],
-    cadeirasRotulo: "Cadeiras em destaque",
     cadeirasVer: "Ver ficha",
     notaEsquerda: `Fabricante desde ${empresa.fundacao}`,
     notaDireita: "Do infantil ao universitário",

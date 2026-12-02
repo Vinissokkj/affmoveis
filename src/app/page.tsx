@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import {
   EditorialTitle,
   Eyebrow,
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
-import { HeroChairs } from "@/components/home/HeroChairs";
+import { ProductFeature } from "@/components/home/HeroChairs";
 import { HomeRail } from "@/components/home/HomeRail";
 import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
@@ -43,9 +42,6 @@ function vitrine(slug: string): VitrineItem {
   };
 }
 
-/** Atraso de animação em milissegundos (variável --d lida pelo CSS). */
-const atraso = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
-
 const BOTAO =
   "hm-btn inline-flex min-h-12 items-center justify-center gap-sm rounded-md border px-xl py-sm text-center text-sm font-semibold";
 
@@ -75,30 +71,21 @@ export default function HomePage() {
     <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cena 01 — Abertura: duas cadeiras em destaque e blocos de cor da marca */}
-      <section
-        id="hero"
-        data-hero=""
-        data-tone="dark"
-        className="hm-hero brand-hero relative flex flex-col justify-between overflow-hidden text-primary"
+      {/* Cena 01 — Abertura: AFF 03 em destaque completo */}
+      <ProductFeature id="hero" hero destaque={hero.destaques[0]} ver={hero.cadeirasVer} />
+
+      {/* Cena 01b — AFF 18 em destaque completo, seguida da faixa de notas */}
+      <ProductFeature
+        id="destaque-aff18"
+        espelho
+        destaque={hero.destaques[1]}
+        ver={hero.cadeirasVer}
+        titulo={hero.destaques[1].titulo}
       >
-        <div className="relative z-10 flex flex-1 flex-col justify-center">
-          {/* Blocos de cor decorativos */}
-          <div data-parallax="0.04" aria-hidden="true" className="pointer-events-none absolute inset-0">
-            <div style={atraso(0)} className="brand-hero-panel--a" />
-            <div style={atraso(180)} className="brand-hero-stripe" />
-          </div>
-
-          {/* Palco do produto: duas cadeiras lado a lado, centralizadas, mesmo tamanho */}
-          <div className="relative flex justify-center px-2 pb-[3.5rem] pt-md lg:px-md lg:pt-md">
-            <HeroChairs cadeiras={hero.cadeiras} rotulo={hero.cadeirasRotulo} ver={hero.cadeirasVer} />
-          </div>
-        </div>
-
-        {/* Rodapé do hero: notas laterais e convite à rolagem */}
+        {/* Rodapé: notas laterais e convite à rolagem */}
         <div className="brand-strip brand-strip--diag relative z-10 -mt-px text-on-brand">
           <Container className="py-md">
-            <div style={atraso(420)} className="hm-load-up flex items-end justify-between gap-md">
+            <div className="flex items-end justify-between gap-md">
               <p className={cn("hidden flex-1 text-on-brand/90 md:block", META_LABEL)}>{hero.notaEsquerda}</p>
               <a
                 href="#apresentacao"
@@ -116,7 +103,7 @@ export default function HomePage() {
             </div>
           </Container>
         </div>
-      </section>
+      </ProductFeature>
 
       {/* Cena 02 — Peça em foco + bloco "Mobiliário escolar" (h1) */}
       <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />

@@ -30,7 +30,7 @@ export function Header() {
             width={132}
             height={67}
             preload
-            className="site-logo h-10 w-auto sm:h-11"
+            className="site-logo h-14 w-auto sm:h-[60px]"
           />
         </Link>
         <MainNav links={navPrincipal} />
