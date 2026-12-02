@@ -116,9 +116,6 @@ export function ConfirmacaoView({ imagensPorSlug, imagensPorCodigo }: Confirmaca
               <Link href="/privacidade" className="inline-flex min-h-11 items-center text-link hover:underline">
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className="inline-flex min-h-11 items-center text-link hover:underline">
-                Compras públicas
-              </Link>
               <Link href="/contato" className="inline-flex min-h-11 items-center text-link hover:underline">
                 Falar com o comercial
               </Link>

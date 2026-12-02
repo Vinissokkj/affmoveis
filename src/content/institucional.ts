@@ -1,5 +1,5 @@
 /**
- * Textos das páginas institucionais (Sobre, Qualidade, Órgãos Públicos, Contato, Privacidade).
+ * Textos das páginas institucionais (Sobre, Qualidade, Contato, Privacidade).
  * Essas páginas NÃO existem no Figma; seguem o padrão visual do site.
  *
  * Fontes: cadastro público na Receita Federal, publicações oficiais e textos já aprovados no Figma.
@@ -71,33 +71,6 @@ export const qualidade = {
   garantia: {
     titulo: "Garantia",
     texto: "Garantia de 1 ano.",
-  },
-};
-
-export const orgaosPublicos = {
-  titulo: "Para órgãos públicos",
-  descricao: "Compra pública sem retrabalho: dados de cadastro e o caminho para comprar da AFFMOVEIS.",
-  fornecedor: {
-    eyebrow: "Cadastro de fornecedor",
-    titulo: "Dados para cadastro de fornecedor",
-  },
-  comoComprar: {
-    eyebrow: "Como comprar de nós",
-    titulo: "Do catálogo à proposta formal",
-    passos: [
-      {
-        titulo: "Monte a lista",
-        texto: "Escolha os itens no catálogo, com quantidades e cores, e adicione ao orçamento.",
-      },
-      {
-        titulo: "Informe o processo",
-        texto: "No formulário, indique o órgão, o CNPJ e, se houver, o número da ata ou do edital.",
-      },
-      {
-        titulo: "Receba a proposta",
-        texto: "O time comercial responde em até 1 hora no horário de atendimento com a proposta formal.",
-      },
-    ],
   },
 };
 
@@ -230,19 +203,6 @@ export const faq = {
           pergunta: "Atendem escritórios e empresas?",
           resposta: [
             "Sim. Além das escolas e dos órgãos públicos, atendemos escolas particulares e empresas, inclusive com a linha de escritório.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "orgaos-publicos",
-      eyebrow: "Compras públicas",
-      titulo: "Licitações",
-      perguntas: [
-        {
-          pergunta: "Vocês vendem para prefeituras e órgãos públicos?",
-          resposta: [
-            "Sim. Atendemos compras por licitação. No pedido de orçamento, indique o órgão, o CNPJ e, se houver, o número do edital.",
           ],
         },
       ],

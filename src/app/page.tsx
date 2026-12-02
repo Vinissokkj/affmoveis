@@ -255,17 +255,12 @@ export default function HomePage() {
               id="saiba-mais-titulo"
               className="type-display text-brand-deep"
             >
-              Conheça mais sobre a AFFMOVEIS
+              Conheça mais sobre a AFF Móveis
             </h2>
           </Reveal>
 
-          <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-md sm:grid-cols-2 lg:grid-cols-3">
             {[
-              {
-                titulo: "Órgãos Públicos",
-                descricao: "Como comprar por licitação, documentação e proposta formal.",
-                href: "/orgaos-publicos",
-              },
               {
                 titulo: "Qualidade",
                 descricao: "Tabela de alturas, cores disponíveis e garantia.",

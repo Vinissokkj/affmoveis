@@ -159,7 +159,6 @@ export const homeEditorial = {
     verLinha: "Descobrir linha completa",
     selos: [
       { id: "industria", titulo: "Indústria própria", detalhe: `Desde ${empresa.fundacao}` },
-      { id: "atas", titulo: "Órgãos públicos", detalhe: "Atendimento a licitações" },
     ],
     abas: [
       {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHeader } from "@/components/PageHeader";
+import { CatalogoHeroCompacto } from "@/components/catalog/CatalogoHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { getDestaques, destaquesTexto as t } from "@/content/destaques";
@@ -42,11 +42,12 @@ export default function DestaquesPage() {
   return (
     <div className="brand-page text-primary">
       {itens.length > 0 && <JsonLd data={listaJsonLd} />}
-      <PageHeader
+      <CatalogoHeroCompacto
         breadcrumb={[{ label: "Início", href: "/" }, { label: "Produtos", href: "/produtos" }, { label: "Destaques" }]}
-        title={t.titulo}
-        eyebrow={t.eyebrow}
-        description={t.intro}
+        pequeno="nossos"
+        grande="Destaques"
+        descricao={t.intro}
+        pdf={false}
       />
 
       <section aria-label="Produtos em destaque">
@@ -54,7 +55,7 @@ export default function DestaquesPage() {
           {itens.length === 0 ? (
             <p className="text-secondary">Nenhum produto disponível no momento.</p>
           ) : (
-            <ul className="grid gap-lg sm:grid-cols-2 lg:grid-cols-3">
+            <ul role="list" className="grid gap-x-lg gap-y-xl sm:grid-cols-2 lg:grid-cols-3">
               {itens.map((p, i) => (
                 <li key={p.slug} className="flex">
                   <ProductCard produto={p} index={i} headingLevel="h2" className="w-full flex-1" />
@@ -65,7 +66,7 @@ export default function DestaquesPage() {
 
           <Link
             href="/produtos"
-            className="hm-btn inline-flex min-h-11 items-center self-start rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary"
+            className="hm-btn inline-flex min-h-11 items-center self-start rounded-full border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary"
           >
             Ver catálogo completo
           </Link>

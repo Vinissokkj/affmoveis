@@ -111,3 +111,13 @@ export function filtrarProdutos(lista: Produto[], f: Filtros): Produto[] {
 export function nomeOpcao(chave: GrupoFiltro, slug: string): string {
   return gruposFiltro.find((g) => g.chave === chave)?.opcoes.find((o) => o.slug === slug)?.nome ?? slug;
 }
+
+/**
+ * Última query gravada pelo próprio catálogo (filtros mexidos na página). Serve para distinguir
+ * essas mudanças de uma navegação externa (rodapé, menu) para a mesma rota.
+ */
+let qsInterna: string | null = null;
+export const marcarQsInterna = (qs: string) => {
+  qsInterna = qs;
+};
+export const ehQsInterna = (qs: string) => qs === qsInterna;

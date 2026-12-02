@@ -156,9 +156,6 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
               <Link href="/privacidade" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
                 Política de privacidade (LGPD)
               </Link>
-              <Link href="/orgaos-publicos" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
-                Compras públicas
-              </Link>
               <Link href="/qualidade" className="inline-flex min-h-11 items-center text-link transition-colors hover:text-primary hover:underline">
                 Normas e garantia
               </Link>

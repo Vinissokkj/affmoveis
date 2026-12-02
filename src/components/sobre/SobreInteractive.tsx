@@ -23,9 +23,9 @@ const AMBIENTES: AmbienteItem[] = [
     resumo: "Conjuntos aluno e professor padronizados para redes públicas de ensino, com suporte a pregões.",
     detalhe:
       "Atendemos demandas em escala com conjuntos retangulares em fórmica ou resina (Maternal, Infantil, Juvenil e Adulto), facilitando a padronização entre unidades escolares.",
-    normaOuDestaque: "Tamanhos por faixa etária · Documentação para licitação",
-    href: "/orgaos-publicos",
-    ctaLabel: "Ver atendimento a órgãos públicos",
+    normaOuDestaque: "Tamanhos por faixa etária",
+    href: "/produtos?categoria=conjunto-escolar",
+    ctaLabel: "Ver conjuntos escolares",
   },
   {
     id: "universidades",

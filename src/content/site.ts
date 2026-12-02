@@ -91,7 +91,6 @@ export const rodape: FooterColumn[] = [
   {
     titulo: "Institucional",
     itens: [
-      { label: "Órgãos públicos", href: "/orgaos-publicos" },
       { label: "Qualidade", href: "/qualidade" },
       { label: "Sobre a AFFMOVEIS", href: "/sobre" },
       { label: "Perguntas frequentes (FAQ)", href: "/faq" },

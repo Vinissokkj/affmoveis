@@ -10,7 +10,7 @@ const LINK =
 
 /**
  * Footer — banda em degradê escuro com topo diagonal e lâmina amarela fina.
- * Preserva as quatro colunas (institucional, produtos, órgãos públicos, contato) e a linha legal.
+ * Preserva as quatro colunas (institucional, produtos, contato) e a linha legal.
  */
 export function Footer() {
   return (
@@ -100,9 +100,6 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-md gap-y-0">
               <Link href="/privacidade" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
                 Política de privacidade (LGPD)
-              </Link>
-              <Link href="/orgaos-publicos" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
-                Órgãos públicos
               </Link>
               <Link href="/qualidade" className={cn("inline-flex min-h-11 items-center text-on-brand", LINK)}>
                 Padrão de qualidade

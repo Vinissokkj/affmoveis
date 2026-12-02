@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
   // Produtos removidos do catálogo: AFF 10 = AFF 22; AFF 107, 109, 101 e 25 não são fabricados; AFF 30 saiu da linha.
   async redirects() {
     return [
+      { source: "/orgaos-publicos", destination: "/", permanent: true },
       {
         source: "/produtos/aff-10-conjunto-hexagonal",
         destination: "/produtos/aff-22-conjunto-hexagonal-em-formica",
