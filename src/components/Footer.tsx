@@ -65,7 +65,17 @@ export function Footer() {
                 <ul className="flex flex-col gap-0 type-body-sm text-on-brand/85">
                   {coluna.itens.map((item) => (
                     <li key={item.label}>
-                      {item.href ? (
+                      {item.href && item.href.endsWith(".pdf") ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn("inline-flex min-h-11 items-center gap-xs text-on-brand", LINK)}
+                        >
+                          {item.label}
+                          <span className="sr-only"> (abre em nova aba)</span>
+                        </a>
+                      ) : item.href ? (
                         <Link
                           href={item.href}
                           className={cn("inline-flex min-h-11 items-center gap-xs text-on-brand", LINK)}

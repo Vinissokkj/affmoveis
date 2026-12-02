@@ -8,6 +8,7 @@ import {
   Traco,
   type VitrineItem,
 } from "@/components/home/EditorialTitle";
+import { HeroChairs } from "@/components/home/HeroChairs";
 import { HomeRail } from "@/components/home/HomeRail";
 import { LinesShowcase, type AbaLinha } from "@/components/home/LinesShowcase";
 import { ProductSpotlight } from "@/components/home/ProductSpotlight";
@@ -93,19 +94,9 @@ export default function HomePage() {
             <div style={atraso(180)} className="brand-hero-stripe" />
           </div>
 
-          {/* Palco do produto: cadeira inteira em cima no celular, à esquerda (50vw) no desktop */}
-          <div className="brand-hero-photo relative flex h-[clamp(260px,80vw,460px)] justify-center px-lg pb-xl pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[50vw] lg:pl-[7%] lg:pr-[2%] lg:pb-[calc(var(--diag-h)+3rem)] lg:pt-[4%]">
-            <div className="brand-hero-chair relative aspect-[1500/1308] h-full max-w-full">
-              <span aria-hidden="true" className="brand-hero-floor" />
-              <Image
-                src={hero.imagem.src}
-                alt={hero.imagem.alt}
-                fill
-                preload
-                sizes="(min-width: 1024px) 45vw, 90vw"
-                className="object-contain object-bottom"
-              />
-            </div>
+          {/* Palco do produto: duas cadeiras (alternam no celular, lado a lado no desktop) à esquerda (50vw) */}
+          <div className="brand-hero-photo relative flex h-[clamp(260px,80vw,460px)] justify-center px-lg pb-xl pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[50vw] lg:pl-[8%] lg:pr-[3%] lg:pb-[calc(var(--diag-h)+3rem)] lg:pt-[4%]">
+            <HeroChairs cadeiras={hero.cadeiras} rotulo={hero.cadeirasRotulo} ver={hero.cadeirasVer} />
           </div>
 
           <Container className="relative grid lg:grid-cols-12 lg:py-3xl">

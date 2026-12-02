@@ -9,7 +9,7 @@ export const hero = {
   eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
   titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
   texto: `Indústria própria. Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
-  imagemLegenda: "Foto: cadeira com prancheta regulável em resina AFF 03",
+  imagemLegenda: "Fotos: cadeira com prancheta regulável em resina AFF 03 e cadeira universitária com prancheta em resina AFF 18",
   ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaSecundario: { label: "Baixar catálogo (PDF)" },
 };
@@ -82,10 +82,27 @@ export const homeEditorial = {
     eyebrow: hero.eyebrow,
     titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
     texto: hero.texto,
-    imagem: {
-      src: "/images/home/hero-aff03.webp",
-      alt: "Cadeira com prancheta regulável em resina AFF 03, AFFMOVEIS",
-    },
+    /** Duas cadeiras em destaque; a primeira (AFF 03) carrega com preload. Proporção = largura / altura do recorte. */
+    cadeiras: [
+      {
+        codigo: "AFF 03",
+        nome: "Cadeira com prancheta regulável em resina",
+        href: "/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina",
+        src: "/images/home/hero-aff03-frontal.webp",
+        alt: "Cadeira com prancheta regulável em resina AFF 03, prancheta frontal, AFFMOVEIS",
+        proporcao: 1500 / 1497,
+      },
+      {
+        codigo: "AFF 18",
+        nome: "Cadeira universitária com prancheta em resina",
+        href: "/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina",
+        src: "/images/home/hero-aff18.webp",
+        alt: "Cadeira universitária com prancheta em resina AFF 18, prancheta lateral, AFFMOVEIS",
+        proporcao: 1500 / 1308,
+      },
+    ],
+    cadeirasRotulo: "Cadeiras em destaque",
+    cadeirasVer: "Ver ficha",
     ctaPrimario: hero.ctaPrimario,
     ctaSecundario: { label: "Ver catálogo", href: "/produtos" },
     notaEsquerda: "Estrutura tubular · Pintura epóxi-pó",

@@ -26,6 +26,7 @@ import {
   type Ordem,
 } from "@/lib/catalogo";
 import { EVENTO_IR_AMBIENTE } from "@/lib/eventos";
+import { empresa } from "@/content/site";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 /**
@@ -148,6 +149,19 @@ function CatalogoView({ filtros, busca = "" }: { filtros: Filtros; busca?: strin
         title={titulo}
         description={descricao}
       >
+        <a
+          href={empresa.catalogoPdf}
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+          aria-label="Baixar catálogo AFFMOVEIS em PDF (abre em nova aba)"
+          className="mb-md inline-flex min-h-11 items-center justify-center gap-xs self-start rounded-md border border-brand bg-page px-lg py-sm text-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
+          </svg>
+          Baixar catálogo (PDF)
+        </a>
         <nav
           aria-label="Filtrar por linha"
           className="-mx-4 flex flex-nowrap gap-xs overflow-x-auto border-t border-default px-4 pt-md pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0"

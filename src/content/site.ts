@@ -85,6 +85,7 @@ export const rodape: FooterColumn[] = [
       { label: "Cadeiras universitárias", href: "/produtos?categoria=cadeira-universitaria" },
       { label: "Refeitório", href: "/produtos?categoria=refeitorio" },
       { label: "Linha escritório", href: "/produtos?categoria=escritorio" },
+      { label: "Catálogo completo (PDF)", href: empresa.catalogoPdf },
     ],
   },
   {

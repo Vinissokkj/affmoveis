@@ -305,18 +305,21 @@ const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGa
     ],
   },
   "AFF 03": {
-    imagem: { src: "/images/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03) — AFFMOVEIS" },
+    imagem: { src: "/images/produtos/aff-03-prancheta-frontal.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), prancheta frontal — AFFMOVEIS" },
     galeria: [
-      { rotulo: "Outro ângulo", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral", src: "/images/produtos/aff-18-cadeira-universitaria-com-prancheta-em-resina.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral" },
+      { rotulo: "Lateral", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral da prancheta frontal", src: "/images/produtos/galeria/aff-03-frontal-1.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista lateral da prancheta frontal" },
+      { rotulo: "Outro ângulo", legenda: "Cadeira com prancheta regulável em resina (AFF 03), prancheta frontal em perspectiva", src: "/images/produtos/galeria/aff-03-frontal-2.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), prancheta frontal em perspectiva" },
+      { rotulo: "Outro ângulo 2", legenda: "Cadeira com prancheta regulável em resina (AFF 03), vista frontal", src: "/images/produtos/galeria/aff-03-frontal-3.webp", alt: "Cadeira com prancheta regulável em resina (AFF 03), vista frontal" },
     ],
   },
   "AFF 18": {
-    imagem: { src: "/images/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina-foto.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18) — AFFMOVEIS" },
+    imagem: { src: "/images/produtos/aff-18-prancheta-lateral.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), prancheta lateral — AFFMOVEIS" },
     galeria: [
-      { rotulo: "Frontal", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-1.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
-      { rotulo: "Lateral", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-2.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto" },
-      { rotulo: "Outro ângulo", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-3.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
-      { rotulo: "Outro ângulo 2", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira em perspectiva", src: "/images/produtos/galeria/aff-03-cadeira-com-prancheta-regulavel-em-resina-4.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira em perspectiva" },
+      { rotulo: "Lateral", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-18-lateral-1.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
+      { rotulo: "Outro ângulo", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-18-lateral-2.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto" },
+      { rotulo: "Outro ângulo 2", legenda: "Cadeira universitária com prancheta em resina (AFF 18), prancheta recolhida", src: "/images/produtos/galeria/aff-18-lateral-3.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), prancheta recolhida" },
+      { rotulo: "Outro ângulo 3", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista lateral", src: "/images/produtos/galeria/aff-18-lateral-4.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista lateral" },
+      { rotulo: "Outro ângulo 4", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira", src: "/images/produtos/galeria/aff-18-lateral-5.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira" },
     ],
   },
   "AFF 45": {
