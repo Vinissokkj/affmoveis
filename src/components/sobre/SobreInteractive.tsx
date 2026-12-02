@@ -94,13 +94,12 @@ const ABAS_PERFIL: PerfilAba[] = [
   },
   {
     id: "ambiental",
-    rotulo: "Conformidade & Meio Ambiente",
+    rotulo: "Meio Ambiente",
     citacao:
-      "“[texto institucional]”",
-    subtitulo: "Responsabilidade ambiental e rastreabilidade de matérias-primas",
+      "“Trabalhamos com fornecedores de madeira de reflorestamento e componentes reciclados.”",
+    subtitulo: "Responsabilidade ambiental na escolha das matérias-primas",
     metricas: [
-      { valor: "[órgão]", legenda: "[documentação ambiental]" },
-      { valor: "[órgão]", legenda: "[documentação ambiental]" },
+      { valor: "Madeira", legenda: "de fornecedores de reflorestamento" },
       { valor: "Reciclado", legenda: "material reciclado nos componentes" },
     ],
   },

@@ -95,7 +95,7 @@ export default function QualidadePage() {
         title={qualidade.sustentabilidade.titulo}
         className="scroll-mt-24"
       >
-        <FeatureGrid items={qualidade.sustentabilidade.itens} columns={3} />
+        <FeatureGrid items={qualidade.sustentabilidade.itens} columns={2} />
       </Section>
 
       <Section

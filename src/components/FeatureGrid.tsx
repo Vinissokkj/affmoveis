@@ -9,14 +9,14 @@ export function FeatureGrid({
   className,
 }: {
   items: { titulo: string; texto: string }[];
-  columns?: 3 | 4;
+  columns?: 2 | 3 | 4;
   className?: string;
 }) {
   return (
     <ul
       className={cn(
         "grid gap-md sm:grid-cols-2",
-        columns === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+        columns === 4 ? "lg:grid-cols-4" : columns === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2",
         className,
       )}
     >

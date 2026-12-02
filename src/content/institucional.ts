@@ -46,12 +46,7 @@ export const qualidade = {
       {
         titulo: "Madeira de reflorestamento",
         texto:
-          "Adquirimos produtos de compensado com fornecedores que retiram a matéria-prima oriunda de reflorestamento. Para a fabricação destes produtos, é necessária regulamentação com os órgãos de fiscalização competentes.",
-      },
-      {
-        titulo: "Regularização ambiental",
-        texto:
-          "[texto institucional]",
+          "Adquirimos produtos de compensado com fornecedores que retiram a matéria-prima oriunda de reflorestamento.",
       },
       {
         titulo: "Material reciclado",

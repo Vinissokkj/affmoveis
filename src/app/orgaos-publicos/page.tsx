@@ -19,10 +19,6 @@ export const metadata: Metadata = {
 
 const CONFORMIDADE_ITENS = [
   {
-    label: "Regularização ambiental",
-    value: "[documentação ambiental]",
-  },
-  {
     label: "Descritivo técnico",
     value: "Texto técnico copiável em cada ficha de produto para termo de referência",
   },
