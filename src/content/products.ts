@@ -205,7 +205,7 @@ const MATERIAIS_TEXTO =
 const PENDENTES = {
   materiaisAcabamento: MATERIAIS_TEXTO,
   normas:
-    "Pintura eletrostática epóxi-pó após preparação química do metal.",
+    "Pintura eletrostática epóxi-pó.",
   garantia: "Garantia de 1 ano.",
   downloads: [{ rotulo: "Catálogo AFFMOVEIS (PDF)", href: empresa.catalogoPdf }],
 };

@@ -76,19 +76,24 @@
 .brand-hero-stripe {
   display: none;
 }
-.brand-hero-photo {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--diag-h)), 0 100%);
+/* Palco do produto: brilho radial claro atrás da peça e sombra de piso suave embaixo. */
+.brand-hero-photo::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(48% 52% at 50% 46%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 55%, transparent 80%);
+  content: "";
+  pointer-events: none;
 }
-/* Véu marinho na borda esquerda da foto: mantém a régua lateral legível (só em telas largas). */
-@media (min-width: 1280px) {
-  .brand-hero-photo::after {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 140px;
-    background: linear-gradient(90deg, rgb(9 30 52 / 0.62), transparent);
-    content: "";
-    pointer-events: none;
-  }
+.brand-hero-floor {
+  position: absolute;
+  bottom: -1%;
+  left: 24%;
+  width: 56%;
+  height: 7%;
+  border-radius: 50%;
+  background: rgb(9 30 52 / 0.5);
+  filter: blur(14px);
+  pointer-events: none;
 }
 .brand-hero-card {
   border-radius: var(--radius-xl);
@@ -112,12 +117,9 @@
     left: 28%;
     clip-path: polygon(34% 0, 100% 0, 100% 100%, 0 100%);
   }
-  /* A foto desce por baixo da faixa de notas: a diagonal da faixa encaixa sem cunha. */
+  /* O palco desce por baixo da faixa de notas: a diagonal da faixa encaixa sem cunha. */
   .brand-hero-photo {
     bottom: calc(var(--diag-h) * -1);
-  }
-  .brand-hero-photo {
-    clip-path: polygon(0 0, 100% 0, calc(100% - var(--diag-h)) 100%, 0 100%);
   }
   .brand-hero-stripe {
     display: block;

@@ -65,7 +65,7 @@ const BOTAO_ESCURO_CONTORNO =
   "border-on-brand bg-transparent text-on-brand [--btn-fill:var(--color-bg-page)] [--btn-fill-text:var(--color-bg-brand-deep)]";
 
 export default function HomePage() {
-  const { hero, apresentacao, industria, linhas, historia, qualidade, encerramento } = homeEditorial;
+  const { hero, apresentacao, linhas, historia, qualidade, encerramento } = homeEditorial;
 
   const abas: AbaLinha[] = linhas.abas.map((aba) => ({ ...aba, produtos: aba.produtos.map(vitrine) }));
   const destaquesHistoria = historia.produtos.map(vitrine);
@@ -78,7 +78,7 @@ export default function HomePage() {
     <div className="relative overflow-x-clip text-primary">
       <HomeRail rotulo={homeEditorial.regua} />
 
-      {/* Cena 01 — Abertura: foto grande em diagonal, cartão claro sobreposto e blocos de cor da marca */}
+      {/* Cena 01 — Abertura: cadeira em destaque, cartão claro sobreposto e blocos de cor da marca */}
       <section
         id="hero"
         data-hero=""
@@ -93,16 +93,17 @@ export default function HomePage() {
             <div style={atraso(180)} className="brand-hero-stripe" />
           </div>
 
-          {/* Foto: em cima no celular, à esquerda (62vw) no desktop */}
-          <div className="brand-hero-photo relative aspect-[4/3] w-full overflow-hidden bg-brand-deep lg:absolute lg:inset-y-0 lg:left-0 lg:aspect-auto lg:w-[62vw]">
-            <div className="hm-hero-media absolute inset-0">
+          {/* Palco do produto: cadeira inteira em cima no celular, à esquerda (50vw) no desktop */}
+          <div className="brand-hero-photo relative flex h-[clamp(260px,80vw,460px)] justify-center px-lg pb-xl pt-lg lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[50vw] lg:pl-[7%] lg:pr-[2%] lg:pb-[calc(var(--diag-h)+3rem)] lg:pt-[4%]">
+            <div className="brand-hero-chair relative aspect-[1500/1308] h-full max-w-full">
+              <span aria-hidden="true" className="brand-hero-floor" />
               <Image
                 src={hero.imagem.src}
                 alt={hero.imagem.alt}
                 fill
                 preload
-                sizes="(min-width: 1024px) 62vw, 100vw"
-                className="object-cover object-[50%_70%]"
+                sizes="(min-width: 1024px) 45vw, 90vw"
+                className="object-contain object-bottom"
               />
             </div>
           </div>
@@ -190,90 +191,10 @@ export default function HomePage() {
       {/* Cena 02 — Peça em foco + painel de boas-vindas */}
       <ProductSpotlight items={apresentacao.produtos.map(vitrine)} textos={apresentacao} />
 
-      {/* Cena 03 — Indústria própria */}
-      <section
-        id="industria"
-        data-tone="light"
-        aria-labelledby="industria-titulo"
-        className="brand-section-sky relative z-10 text-primary"
-      >
-        <Container className="py-3xl lg:border-x lg:border-dashed lg:border-sky lg:py-4xl">
-          <div className="grid items-start gap-2xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-dashed lg:divide-sky-strong">
-            <div className="flex flex-col gap-lg lg:col-span-6 lg:pr-2xl">
-              <Eyebrow>{industria.eyebrow}</Eyebrow>
-              <EditorialTitle id="industria-titulo" titulo={industria.titulo} />
-              <div className="flex items-baseline gap-md">
-                <span className="type-body-lg font-semibold text-brand-deep">
-                  {industria.desde.rotulo}
-                </span>
-                <span className="type-display text-6xl text-brand sm:text-7xl">
-                  {industria.desde.ano}
-                </span>
-              </div>
-              <span aria-hidden="true" className="block h-px w-full max-w-[460px] bg-brand/25" />
-              <p className="max-w-[480px] type-body-lg text-brand-deep">
-                {industria.texto}
-              </p>
-            </div>
-
-            <div className="relative z-20 lg:col-span-6 lg:pl-2xl">
-              <div className="brand-card-bar group flex flex-col gap-lg overflow-hidden rounded-lg border border-sky bg-page p-lg pt-xl shadow-floor sm:p-xl sm:pt-2xl">
-                <div className="flex items-center justify-between gap-md border-b border-dashed border-cream pb-md">
-                  <span className={cn("text-brand", META_LABEL)}>{industria.cartao.rotulo}</span>
-                  <span className="rounded-full bg-info px-sm py-0.5 text-xs font-semibold text-link">
-                    {industria.cartao.selo}
-                  </span>
-                </div>
-
-                <p className="font-sans text-xl leading-[1.4] font-semibold text-primary sm:text-2xl">
-                  {industria.cartao.destaque}
-                </p>
-
-                <div className="grid items-center gap-md sm:grid-cols-[200px_1fr]">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-default bg-subtle">
-                    <Image
-                      src={industria.cartao.imagem.src}
-                      alt={industria.cartao.imagem.alt}
-                      fill
-                      sizes="(max-width: 640px) 90vw, 200px"
-                      className="object-cover"
-                    />
-                  </div>
-                  <ul className="flex flex-col gap-sm">
-                    {industria.cartao.itens.map((item) => (
-                      <li key={item.titulo} className="border-l-2 border-brand pl-sm">
-                        <p className="type-body-sm font-semibold text-primary">{item.titulo}</p>
-                        <p className="type-body-sm text-secondary">{item.texto}</p>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-md border-t border-dashed border-cream pt-sm">
-                  <Link
-                    href={industria.cartao.linkSobre.href}
-                    className={cn(LINK_ACAO, "text-primary hover:text-link")}
-                  >
-                    <span>{industria.cartao.linkSobre.label}</span>
-                    <Traco />
-                  </Link>
-                  <Link
-                    href={industria.cartao.linkOrcamento.href}
-                    className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline underline-offset-4 hover:text-primary"
-                  >
-                    {industria.cartao.linkOrcamento.label}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Cena 04 — Linhas de produto */}
+      {/* Cena 03 — Linhas de produto */}
       <LinesShowcase abas={abas} textos={linhas} />
 
-      {/* Cena 05 — História, colagem de ambientes e órgãos públicos */}
+      {/* Cena 04 — História, colagem de ambientes e órgãos públicos */}
       <section
         id="historia"
         data-tone="light"
@@ -391,10 +312,10 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Cena 06 — Qualidade */}
+      {/* Cena 05 — Qualidade */}
       <QualitySplit produtos={qualidade.vitrine.produtos.map(vitrine)} textos={qualidade} />
 
-      {/* Cena 07 — Orçamento em três passos (banda em degradê escuro, borda inferior diagonal) */}
+      {/* Cena 06 — Orçamento em três passos (banda em degradê escuro, borda inferior diagonal) */}
       <section
         id="como-funciona"
         data-tone="dark"
@@ -434,7 +355,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Cena 08 — Encerramento e conversão (degradê com topo diagonal; faixa clara de respiro acima) */}
+      {/* Cena 07 — Encerramento e conversão (degradê com topo diagonal; faixa clara de respiro acima) */}
       <section
         id="orcamento-cta"
         data-tone="dark"
@@ -526,7 +447,7 @@ export default function HomePage() {
               },
               {
                 titulo: "Sobre",
-                descricao: "Fabricação própria desde 1986, do corte à pintura industrial.",
+                descricao: "Fabricação própria desde 1986.",
                 href: "/sobre",
               },
               {

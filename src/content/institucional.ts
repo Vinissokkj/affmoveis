@@ -13,12 +13,12 @@ export const sobre = {
   descricao: `Indústria de mobiliário escolar e institucional, em atividade desde ${empresa.fundacao}.`,
   historia: [
     `A ${empresa.razaoSocial} — também conhecida como ${empresa.nomeFantasiaCadastro} — foi fundada em ${empresa.fundacao}.`,
-    "Somos uma indústria metalúrgica e de marcenaria: fabricamos mobiliário escolar e institucional com estrutura de aço e componentes em madeira, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
+    "Somos fabricantes de mobiliário escolar e institucional, com estrutura de aço e componentes em madeira, para escolas, creches, universidades, secretarias de educação e demais órgãos públicos.",
     "Atendemos compras por licitação, além de escolas particulares e empresas.",
   ],
   oQueFazemos: {
     eyebrow: "O que fazemos",
-    titulo: "Da chapa de aço ao móvel pronto",
+    titulo: "Atividades da empresa",
     itens: [
       {
         titulo: "Móveis com estrutura metálica",
@@ -26,11 +26,7 @@ export const sobre = {
       },
       {
         titulo: "Móveis em madeira",
-        texto: "Tampos, assentos e móveis com predominância de madeira, produzidos na marcenaria própria.",
-      },
-      {
-        titulo: "Tratamento e pintura de metais",
-        texto: "Tratamento e revestimento das peças metálicas feitos na própria indústria, antes da montagem.",
+        texto: "Tampos, assentos e móveis com predominância de madeira.",
       },
       {
         titulo: "Instalação e reparação",
@@ -42,20 +38,7 @@ export const sobre = {
 
 export const qualidade = {
   titulo: "Qualidade",
-  descricao: "Como fabricamos: processo, materiais, sustentabilidade, cores e tamanhos do mobiliário escolar.",
-  processo: {
-    eyebrow: "Processo produtivo",
-    titulo: "Fabricação completa em uma só indústria",
-    // Mesmas etapas do bloco "Fabricamos do zero" aprovado no Figma (Home).
-    etapas: [
-      { titulo: "Corte e dobra", texto: "Preparação dos tubos e chapas de aço que formam a estrutura." },
-      { titulo: "Solda", texto: "União das peças da estrutura metálica." },
-      { titulo: "Tratamento térmico", texto: "Etapa de preparação do metal antes do acabamento." },
-      { titulo: "Pintura e galvanoplastia", texto: "Revestimento das peças metálicas para acabamento e proteção." },
-      { titulo: "Marcenaria", texto: "Produção de tampos, assentos e componentes em madeira." },
-      { titulo: "Montagem e conferência", texto: "Montagem final do móvel antes da entrega." },
-    ],
-  },
+  descricao: "Materiais, sustentabilidade, cores e tamanhos do mobiliário escolar.",
   /** Ficha técnica do catálogo oficial da empresa (página "Empresa sustentável"). */
   especificacoes: {
     eyebrow: "Materiais",
@@ -70,7 +53,7 @@ export const qualidade = {
       {
         titulo: "Pintura epóxi-pó",
         texto:
-          "Após preparação por procedimentos químicos, as estruturas são pintadas pelo sistema de pintura eletrostática em epóxi-pó. Esse tipo de pintura oferece excelente aderência, flexibilidade e resistência física. Seu grande diferencial é a alta resistência à corrosão, a altas temperaturas, aos raios UV e a impactos.",
+          "As estruturas recebem pintura eletrostática em epóxi-pó. Esse tipo de pintura oferece excelente aderência, flexibilidade e resistência física. Seu grande diferencial é a alta resistência à corrosão, a altas temperaturas, aos raios UV e a impactos.",
       },
       {
         titulo: "Madeira e fórmica",
@@ -261,7 +244,7 @@ export const faq = {
         {
           pergunta: "Vocês são fabricantes ou revendedores?",
           resposta: [
-            `Somos fabricantes. Desde ${empresa.fundacao}, a AFFMOVEIS produz com corte, solda, pintura e marcenaria na própria indústria.`,
+            `Sim. A AFFMOVEIS é fabricante desde ${empresa.fundacao}.`,
           ],
         },
         {

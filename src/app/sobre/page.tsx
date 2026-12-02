@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { DataList } from "@/components/DataList";
@@ -24,36 +23,6 @@ export const metadata: Metadata = {
   openGraph: { ...openGraphBase, title: sobre.titulo, description: sobre.descricao, url: "/sobre" },
 };
 
-const TRES_ETAPAS = [
-  {
-    etapa: "Etapa 1",
-    titulo: "Conformar",
-    subtitulo: "Metalurgia & Aço SAE 1006",
-    texto:
-      "Corte, dobra e soldagem de tubos metalon SAE/ABNT 1006 (parede de 1,6 mm) e chapas estruturais executados internamente na planta fabril.",
-    imagem: "/images/home/collage-sala.webp",
-    alt: "Conjuntos escolares AFFMOVEIS com estrutura em tubo de aço instalados em sala de aula",
-  },
-  {
-    etapa: "Etapa 2",
-    titulo: "Proteger",
-    subtitulo: "Tratamento & Epóxi-Pó",
-    texto:
-      "Preparação química anticorrosiva seguida de pintura eletrostática epóxi-pó com cura térmica, de alta resistência à corrosão, a impactos e a raios UV.",
-    imagem: "/images/home/detail-macro.webp",
-    alt: "Detalhe do acabamento superficial e pintura eletrostática epóxi-pó do mobiliário",
-  },
-  {
-    etapa: "Etapa 3",
-    titulo: "Equipar",
-    subtitulo: "Marcenaria & Montagem Final",
-    texto:
-      "Produção própria de tampos e assentos em madeira de reflorestamento com fórmica de alta pressão ou resina ABS/polipropileno.",
-    imagem: "/images/home/collage-roxo.webp",
-    alt: "Conjuntos AFFMOVEIS com tampos e assentos montados em sala de aula",
-  },
-];
-
 /**
  * Página Sobre (/sobre) — seções alternando fundos de marca (sky) com cartões brancos por cima.
  */
@@ -75,15 +44,15 @@ export default function SobrePage() {
           </div>
 
           <div className="mx-auto flex max-w-[920px] flex-col items-center gap-lg text-center">
-            <Eyebrow>Indústria Metalúrgica e de Marcenaria</Eyebrow>
+            <Eyebrow>Mobiliário escolar e institucional</Eyebrow>
             <h1
               id="sobre-hero-titulo"
               className="type-display text-[clamp(2.25rem,4.6vw,4.25rem)] text-brand-deep"
             >
-              Mobiliário escolar fabricado do zero com precisão industrial.
+              Mobiliário escolar fabricado com padrão e durabilidade.
             </h1>
             <p className="max-w-[700px] type-body-lg text-brand-deep/85">
-              {sobre.descricao} Unimos metalurgia pesada, tratamento químico de superfície e marcenaria própria em uma única planta industrial para atender redes públicas de ensino, escolas e universidades.
+              {sobre.descricao} Atendemos redes públicas de ensino, escolas e universidades.
             </p>
           </div>
 
@@ -95,14 +64,14 @@ export default function SobrePage() {
           {/* Rodapé do Hero */}
           <div className="flex flex-col justify-between gap-lg border-t border-sky pt-lg md:flex-row md:items-center">
             <p className="max-w-[460px] type-body-sm text-secondary">
-              A {empresa.razaoSocial} ({empresa.nomeFantasiaCadastro}) controla internamente cada etapa do processo fabril, sem terceirizar a estrutura nem o acabamento.
+              A {empresa.razaoSocial} ({empresa.nomeFantasiaCadastro}) é fabricante de mobiliário escolar e institucional.
             </p>
             <div className="flex flex-wrap items-center gap-sm">
               <Link
-                href="#inspetor-fabril"
+                href="#especificacoes"
                 className="inline-flex min-h-11 items-center justify-center rounded-md bg-action px-lg py-xs type-body-sm font-semibold text-on-action transition-colors hover:bg-action-hover"
               >
-                Inspecionar padrão fabril
+                Ver especificações
               </Link>
               <Link
                 href="#dados-cadastrais"
@@ -141,65 +110,11 @@ export default function SobrePage() {
         </Container>
       </section>
 
-      {/* Três etapas do processo fabril */}
-      <section
-        id="processo-fabril"
-        data-tone="light"
-        aria-labelledby="tres-etapas-titulo"
-        className="brand-section-alt"
-      >
-        <Container className="py-2xl lg:py-3xl">
-          <div className="grid gap-xl lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-sky">
-            <div className="flex flex-col justify-between gap-lg lg:col-span-3 lg:pr-xl">
-              <div className="flex flex-col gap-sm">
-                <Eyebrow>Como fabricamos</Eyebrow>
-                <h2
-                  id="tres-etapas-titulo"
-                  className="type-display text-3xl text-brand-deep"
-                >
-                  Da matéria-prima à sala de aula, em três etapas.
-                </h2>
-              </div>
-              <p className="type-body-sm text-secondary">
-                Verticalização completa para assegurar que todas as unidades entregues em uma licitação ou pedido escolar tenham o mesmo padrão dimensional.
-              </p>
-            </div>
-
-            <ol className="grid gap-xl sm:grid-cols-3 lg:col-span-9 lg:gap-0 lg:divide-x lg:divide-sky">
-              {TRES_ETAPAS.map((etapa) => (
-                <li key={etapa.etapa} className="flex flex-col justify-between gap-lg lg:px-xl">
-                  <div className="overflow-hidden rounded-lg border border-sky bg-info">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
-                      <Image
-                        src={etapa.imagem}
-                        alt={etapa.alt}
-                        fill
-                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-xs">
-                    <span className="font-sans text-xs font-semibold text-link">{etapa.etapa}</span>
-                    <h3 className="font-sans text-xl font-bold text-brand-deep">
-                      {etapa.titulo}{" "}
-                      <span className="block type-body-sm font-medium text-link">{etapa.subtitulo}</span>
-                    </h3>
-                    <p className="type-body-sm text-secondary">{etapa.texto}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Container>
-      </section>
-
       {/* Inspetor interativo de engenharia */}
       <section
-        id="inspetor-fabril"
+        id="especificacoes"
         data-tone="light"
-        aria-label="Inspetor de especificações fabris"
+        aria-label="Especificações técnicas"
         className="scroll-mt-20 brand-page"
       >
         <Container className="py-2xl lg:py-3xl">

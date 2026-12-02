@@ -143,7 +143,7 @@ function CatalogoView({ filtros, busca = "" }: { filtros: Filtros; busca?: strin
           { label: "Produtos", href: "/produtos" },
           ...(linha ? [{ label: linha.nome }] : []),
         ]}
-        eyebrow={linha ? "Linha de Produção" : "Catálogo Industrial"}
+        eyebrow={linha ? "Linha de produtos" : "Catálogo Industrial"}
         watermark={linha ? "LINHA" : "CATÁLOGO"}
         title={titulo}
         description={descricao}

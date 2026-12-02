@@ -13,7 +13,7 @@ export type CapacidadeFabril = {
   detalheFicha: string;
   titulo: string;
   descricao: string;
-  icone: "tubo" | "solda" | "pintura" | "madeira" | "resina" | "atas";
+  icone: "tubo" | "pintura" | "madeira" | "resina" | "atas";
 };
 
 const CAPACIDADES: CapacidadeFabril[] = [
@@ -21,40 +21,30 @@ const CAPACIDADES: CapacidadeFabril[] = [
     id: "estrutura",
     campoFicha: "Estrutura",
     valorFicha: "Tubo metalon SAE/ABNT 1006, parede de 1,6 mm",
-    detalheFicha: "Conformação mecânica de tubos e chapas de aço carbono para uso escolar intensivo.",
+    detalheFicha: "Tubos e chapas de aço carbono para uso escolar intensivo.",
     titulo: "Tubo SAE/ABNT 1006 (1,6 mm)",
     descricao:
       "Estrutura tubular dimensionada para suportar a rotina diária de salas de aula, com parede de 1,6 mm de espessura.",
     icone: "tubo",
   },
   {
-    id: "solda",
-    campoFicha: "Solda e dobra",
-    valorFicha: "Corte, dobra e solda na própria fábrica",
-    detalheFicha: "União integral na própria metalúrgica antes do tratamento químico.",
-    titulo: "Solda e Dobra de Precisão",
-    descricao:
-      "Preparação dos tubos e chapas, conformação e soldagem executadas integralmente dentro do parque fabril.",
-    icone: "solda",
-  },
-  {
     id: "pintura",
     campoFicha: "Pintura",
     valorFicha: "Eletrostática epóxi-pó",
-    detalheFicha: "Preparação química anticorrosiva seguida de cura térmica.",
+    detalheFicha: "Alta resistência à corrosão e a impactos.",
     titulo: "Alta resistência à corrosão",
     descricao:
-      "Pintura eletrostática epóxi-pó precedida de tratamento químico, de alta resistência à corrosão, a impactos e a raios UV.",
+      "Pintura eletrostática epóxi-pó de alta resistência à corrosão, a impactos e a raios UV.",
     icone: "pintura",
   },
   {
     id: "madeira",
-    campoFicha: "Marcenaria",
+    campoFicha: "Madeira",
     valorFicha: "Compensado de reflorestamento e fórmica",
     detalheFicha: "Matéria-prima com [documentação ambiental].",
     titulo: "Compensado & Fórmica de Alta Pressão",
     descricao:
-      "Marcenaria própria para tampos e assentos revestidos em laminado melamínico colado sob alta pressão.",
+      "Tampos e assentos revestidos em laminado melamínico colado sob alta pressão.",
     icone: "madeira",
   },
   {
@@ -143,14 +133,14 @@ type PerfilAba = {
 const ABAS_PERFIL: PerfilAba[] = [
   {
     id: "parque",
-    rotulo: "Parque Fabril",
+    rotulo: "Fabricante",
     citacao:
-      "“Do corte da chapa e da dobra do tubo até a pintura epóxi-pó e a marcenaria: controlar cada etapa dentro da fábrica garante que o móvel entregue suporte anos de uso escolar.”",
-    subtitulo: "Indústria metalúrgica e de marcenaria de fabricação própria",
+      "“Fabricamos mobiliário escolar e institucional desde 1986, com estrutura em aço e pintura epóxi-pó pensadas para anos de uso escolar.”",
+    subtitulo: "Fabricação própria desde 1986",
     metricas: [
       { valor: "1986", legenda: "ano de fundação" },
       { valor: "1,6 mm", legenda: "parede do tubo de aço SAE/ABNT 1006" },
-      { valor: "6 etapas", legenda: "integradas na mesma planta industrial" },
+      { valor: "420 kg", legenda: "capacidade de carga da estrutura, conforme o catálogo" },
     ],
   },
   {
@@ -174,7 +164,7 @@ const ABAS_PERFIL: PerfilAba[] = [
     metricas: [
       { valor: "[órgão]", legenda: "[documentação ambiental]" },
       { valor: "[órgão]", legenda: "[documentação ambiental]" },
-      { valor: "100%", legenda: "tratamento químico antes da pintura epóxi-pó" },
+      { valor: "Reciclado", legenda: "polipropileno reciclado nos componentes" },
     ],
   },
 ];
@@ -192,7 +182,6 @@ function IconeCapacidade({ tipo }: { tipo: CapacidadeFabril["icone"] }) {
       className="size-5"
     >
       {tipo === "tubo" && <path d="M4 7h16M4 17h16M7 7v10M17 7v10" />}
-      {tipo === "solda" && <path d="M13 3L6 14h6l-1 7 7-11h-6l1-7z" />}
       {tipo === "pintura" && (
         <>
           <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
@@ -220,16 +209,16 @@ export function InspetorFabril() {
       {/* Coluna Esquerda: ficha técnica interativa */}
       <div className="flex flex-col gap-lg lg:col-span-5 lg:pr-2xl">
         <div className="flex flex-col gap-xs">
-          <span className={cn("text-link", CAPS)}>Padrão Fabril Auditável</span>
+          <span className={cn("text-link", CAPS)}>Especificações Verificáveis</span>
           <h2 className="type-display text-3xl text-brand-deep sm:text-4xl">
             Construído para ambientes que exigem conformidade.
           </h2>
           <p className="type-body text-secondary">
-            Cada lote produzido pela AFFMOVEIS segue especificações verificáveis de aço, tratamento químico, pintura e marcenaria. Selecione uma etapa ao lado para ver o detalhe na ficha técnica.
+            Os móveis AFFMOVEIS seguem especificações verificáveis de aço, pintura, madeira e resina. Selecione um item ao lado para ver o detalhe na ficha técnica.
           </p>
         </div>
 
-        {/* Ficha técnica: a linha da etapa selecionada ao lado fica em destaque */}
+        {/* Ficha técnica: a linha do item selecionado ao lado fica em destaque */}
         <div className="overflow-hidden rounded-lg border border-sky bg-page shadow-card-blue">
           <div className="flex items-center justify-between gap-md border-b border-sky px-lg py-md">
             <span className={cn("text-brand", CAPS)}>Ficha técnica</span>
@@ -297,7 +286,7 @@ export function InspetorFabril() {
               onClick={() => setAtivo(cap.id)}
               onMouseEnter={() => setAtivo(cap.id)}
               className={cn(
-                "group flex min-h-11 flex-col items-start gap-sm border-b border-sky p-lg text-left transition-all duration-200 sm:odd:border-r lg:p-xl",
+                "group flex min-h-11 flex-col items-start gap-sm border-b border-sky p-lg text-left transition-all duration-200 sm:odd:border-r sm:last:col-span-2 sm:last:border-r-0 lg:p-xl",
                 idx >= 4 && "sm:border-b-0",
                 emFoco ? "bg-info/55" : "bg-page hover:bg-sky-soft",
               )}
@@ -421,7 +410,7 @@ export function PainelCredenciais() {
         <div className="flex flex-col gap-xs">
           <span className={cn("text-link", CAPS)}>Em operação contínua</span>
           <p className="type-body-sm text-secondary">
-            Selecione uma dimensão da operação fabril da AFFMOVEIS:
+            Selecione uma dimensão da AFFMOVEIS:
           </p>
         </div>
 

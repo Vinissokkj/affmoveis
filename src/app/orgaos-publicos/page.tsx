@@ -28,7 +28,7 @@ const CONFORMIDADE_ITENS = [
   },
   {
     label: "Acabamento",
-    value: "Tratamento químico e pintura eletrostática em epóxi-pó",
+    value: "Pintura eletrostática em epóxi-pó",
   },
   {
     label: "Descritivo técnico",

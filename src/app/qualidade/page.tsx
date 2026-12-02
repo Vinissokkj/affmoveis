@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { FinalCta } from "@/components/FinalCta";
 import { Eyebrow } from "@/components/home/EditorialTitle";
@@ -24,7 +23,7 @@ const paletas = [
 ];
 
 /**
- * Qualidade — Processo produtivo, especificações, sustentabilidade e cores sobre fundos de marca (sky) com cartões brancos.
+ * Qualidade — Especificações, sustentabilidade e cores sobre fundos de marca (sky) com cartões brancos.
  */
 export default function QualidadePage() {
   return (
@@ -36,32 +35,6 @@ export default function QualidadePage() {
         title={qualidade.titulo}
         description={qualidade.descricao}
       />
-
-      <Section
-        id="processo"
-        eyebrow={qualidade.processo.eyebrow}
-        title={qualidade.processo.titulo}
-        className="scroll-mt-24"
-      >
-        <div className="grid gap-xl lg:grid-cols-12 lg:items-center">
-          <figure className="relative aspect-[16/10] w-full overflow-hidden rounded-lg border border-sky bg-info shadow-card-blue lg:col-span-5">
-            <Image
-              src="/images/home/collage-sala.webp"
-              alt="Conjuntos escolares AFFMOVEIS instalados em sala de aula"
-              fill
-              preload
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
-          </figure>
-          <p className="type-body-lg text-secondary lg:col-span-7">
-            Do corte inicial de tubos e chapas até a pintura eletrostática e a conferência de montagem, todas as
-            etapas acontecem sob controle interno para assegurar padronização entre lotes escolares e contratos
-            públicos.
-          </p>
-        </div>
-        <FeatureGrid items={qualidade.processo.etapas} columns={3} />
-      </Section>
 
       <Section
         id="materiais"

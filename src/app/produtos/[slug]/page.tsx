@@ -309,16 +309,16 @@ export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
       <section aria-labelledby="padrao-fabril-titulo" className="brand-section-alt">
         <Container className="flex flex-col gap-xl py-2xl lg:flex-row lg:items-center lg:justify-between">
           <div className="flex max-w-[540px] flex-col gap-sm">
-            <Eyebrow>Padrão Fabril AFFMOVEIS</Eyebrow>
+            <Eyebrow>Especificações AFFMOVEIS</Eyebrow>
             <h2
               id="padrao-fabril-titulo"
               className="font-sans text-3xl leading-tight font-extrabold tracking-[-0.02em] text-brand-deep md:text-4xl"
             >
-              Fabricação própria da chapa ao acabamento
+              Estrutura em aço e pintura epóxi-pó
             </h2>
             <p className="type-body text-secondary">
-              Estrutura tubular produzida em fábrica com preparação química e revestimento epóxi-pó para uso contínuo em
-              ambientes escolares e institucionais.
+              Estrutura tubular com revestimento epóxi-pó para uso contínuo em ambientes escolares e
+              institucionais.
             </p>
             <Link
               href="/qualidade"
@@ -342,7 +342,7 @@ export default function ProdutoPage({ params }: PageProps<"/produtos/[slug]">) {
               <dd className="mt-2xs type-body-sm text-secondary">Alta resistência à corrosão</dd>
             </div>
             <div className="brand-surface p-lg">
-              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-link">Parque fabril</dt>
+              <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-link">Fabricante</dt>
               <dd className="mt-xs font-sans text-xl font-semibold text-primary">
                 Fabricação própria
               </dd>

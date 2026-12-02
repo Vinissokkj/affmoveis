@@ -9,7 +9,7 @@ export const hero = {
   eyebrow: `Há mais de 40 anos atendendo todo o Brasil`,
   titulo: "Mobiliário escolar de aço e madeira, fabricado para durar gerações de alunos.",
   texto: `Indústria própria. Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
-  imagemLegenda: "Foto: sala de aula com conjuntos AFFMOVEIS",
+  imagemLegenda: "Foto: cadeira com prancheta regulável em resina AFF 03",
   ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaSecundario: { label: "Baixar catálogo (PDF)" },
 };
@@ -21,12 +21,7 @@ export const secaoProdutos = {
 
 export const diferenciais = {
   eyebrow: "Diferenciais técnicos",
-  titulo: "Indústria completa, da chapa ao móvel pronto",
   itens: [
-    {
-      titulo: "Fabricamos do zero",
-      texto: "Corte, dobra, solda, tratamento térmico, pintura e galvanoplastia na mesma indústria.",
-    },
     {
       titulo: "Estrutura tubular de aço",
       // Catálogo da empresa (Instagram, 2023): tubo metalon SAE/ABNT 1006, parede de 1,6 mm.
@@ -88,8 +83,8 @@ export const homeEditorial = {
     titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
     texto: hero.texto,
     imagem: {
-      src: "/images/home/hero-sala-infantil.webp",
-      alt: "Sala de educação infantil com mesas hexagonais amarelas e cadeiras coloridas AFFMOVEIS",
+      src: "/images/home/hero-aff03.webp",
+      alt: "Cadeira com prancheta regulável em resina AFF 03, AFFMOVEIS",
     },
     ctaPrimario: hero.ctaPrimario,
     ctaSecundario: { label: "Ver catálogo", href: "/produtos" },
@@ -119,29 +114,6 @@ export const homeEditorial = {
       },
       ctaCatalogo: { label: "Explorar catálogo", href: "/produtos" },
       ctaOrcamento: hero.ctaPrimario,
-    },
-  },
-
-  /** Cena 03 — indústria própria + cartão sobreposto. */
-  industria: {
-    eyebrow: diferenciais.eyebrow,
-    titulo: { antes: "Indústria completa,", italico: "da", depois: "chapa ao móvel pronto" },
-    desde: { rotulo: "desde", ano: empresa.fundacao },
-    texto: diferenciais.itens[0].texto,
-    cartao: {
-      rotulo: diferenciais.itens[1].titulo,
-      selo: "Indústria própria",
-      destaque: diferenciais.itens[1].texto,
-      imagem: {
-        src: "/images/home/collage-roxo.webp",
-        alt: "Conjuntos escolares AFF Móveis em sala de aula de educação infantil",
-      },
-      itens: [
-        { titulo: diferenciais.itens[2].titulo, texto: diferenciais.itens[2].texto },
-        { titulo: diferenciais.itens[3].titulo, texto: diferenciais.itens[3].texto },
-      ],
-      linkSobre: { label: "Sobre a fábrica", href: "/sobre" },
-      linkOrcamento: { label: "Solicitar cotação", href: "/orcamento" },
     },
   },
 
@@ -212,7 +184,7 @@ export const homeEditorial = {
     titulo: { antes: "Fabricando", italico: "desde", depois: empresa.fundacao },
     ano: empresa.fundacao,
     paragrafos: [
-      `Fundada em ${empresa.fundacao}, a ${empresa.nome} se dedica ao mobiliário escolar e institucional, com fabricação própria do corte à pintura industrial.`,
+      `Fundada em ${empresa.fundacao}, a ${empresa.nome} se dedica ao mobiliário escolar e institucional, com fabricação própria.`,
       "Dos conjuntos infantis às cadeiras universitárias, o catálogo reúne linhas para cada etapa de ensino, além de refeitório e escritório.",
     ],
     link: { label: "Conhecer nossa história", href: "/sobre" },
@@ -245,12 +217,12 @@ export const homeEditorial = {
         id: "estrutura",
         titulo: "Estrutura tubular SAE/ABNT 1006",
         resumo: "Tubo de aço com parede de 1,6 mm.",
-        detalhe: diferenciais.itens[1].texto,
+        detalhe: diferenciais.itens[0].texto,
       },
       {
         id: "pintura",
         titulo: "Pintura eletrostática epóxi-pó",
-        resumo: "Aplicada após a preparação química do metal.",
+        resumo: "Revestimento de alta resistência.",
         detalhe:
           "Alta resistência à corrosão, a impactos e a raios UV, conforme o catálogo da empresa.",
       },
@@ -272,7 +244,7 @@ export const homeEditorial = {
       },
     },
     vitrine: {
-      rotulo: "Na linha de produção",
+      rotulo: "Em destaque",
       verItem: "Ver especificações",
       verCatalogo: "Catálogo completo",
       produtos: [
