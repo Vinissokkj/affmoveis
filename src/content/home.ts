@@ -79,8 +79,8 @@ export const homeEditorial = {
         codigo: "AFF 03",
         nome: "Cadeira com prancheta regulável em resina",
         href: "/produtos/aff-03-cadeira-com-prancheta-regulavel-em-resina",
-        src: "/images/home/hero-aff03-frontal.webp",
-        alt: "Cadeira com prancheta regulável em resina AFF 03, prancheta frontal, AFFMOVEIS",
+        src: "/images/home/hero-aff03-catalogo.webp",
+        alt: "Cadeira com prancheta regulável em resina AFF 03, AFFMOVEIS",
       },
       {
         codigo: "AFF 18",

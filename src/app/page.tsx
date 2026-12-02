@@ -90,7 +90,7 @@ export default function HomePage() {
           </div>
 
           {/* Palco do produto: duas cadeiras lado a lado, centralizadas, mesmo tamanho */}
-          <div className="relative flex justify-center px-md pb-[4.5rem] pt-xl lg:px-xl lg:pt-xl">
+          <div className="relative flex justify-center px-2 pb-[3.5rem] pt-md lg:px-md lg:pt-md">
             <HeroChairs cadeiras={hero.cadeiras} rotulo={hero.cadeirasRotulo} ver={hero.cadeirasVer} />
           </div>
         </div>

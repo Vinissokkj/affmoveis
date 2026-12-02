@@ -322,3 +322,13 @@
   color: var(--color-text-primary);
   background: linear-gradient(180deg, var(--sky-100) 0%, var(--sky-50) 55%, var(--sky-100) 100%);
 }
+
+/* Altura comum das duas cadeiras do hero: cabe na altura útil (abaixo do header, acima da faixa de notas) e na largura (razões 1500/1265 + 1235/1500). */
+.brand-hero-stage {
+  --hero-ch: min(calc(100svh - 16rem), calc((100vw - 1.5rem) / 2.01));
+}
+@media (min-width: 1024px) {
+  .brand-hero-stage {
+    --hero-ch: min(calc(100svh - 16rem), calc((100vw - 4rem - 2rem) / 2.01));
+  }
+}
