@@ -305,13 +305,14 @@ const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGa
     ],
   },
   "AFF 18": {
-    imagem: { src: "/images/produtos/aff-18-prancheta-lateral.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), prancheta lateral — AFFMOVEIS" },
+    imagem: { src: "/images/produtos/aff-18-frente.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista de frente — AFFMOVEIS" },
     galeria: [
       { rotulo: "Lateral", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva", src: "/images/produtos/galeria/aff-18-lateral-1.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva" },
       { rotulo: "Outro ângulo", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto", src: "/images/produtos/galeria/aff-18-lateral-2.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista em perspectiva, lado oposto" },
       { rotulo: "Outro ângulo 2", legenda: "Cadeira universitária com prancheta em resina (AFF 18), prancheta recolhida", src: "/images/produtos/galeria/aff-18-lateral-3.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), prancheta recolhida" },
       { rotulo: "Outro ângulo 3", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista lateral", src: "/images/produtos/galeria/aff-18-lateral-4.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista lateral" },
       { rotulo: "Outro ângulo 4", legenda: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira", src: "/images/produtos/galeria/aff-18-lateral-5.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), vista traseira" },
+      { rotulo: "Outro ângulo 5", legenda: "Cadeira universitária com prancheta em resina (AFF 18), prancheta lateral", src: "/images/produtos/aff-18-prancheta-lateral.webp", alt: "Cadeira universitária com prancheta em resina (AFF 18), prancheta lateral" },
     ],
   },
   "AFF 45": {
