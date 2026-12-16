@@ -43,8 +43,6 @@ next-env.d.ts
 # imagens-fonte brutas (1,2 GB, fora do repositorio do site)
 /ImagensMoveis/
 
-# ferramentas de agentes
-
 # Fotos originais do cliente (as versões tratadas vão para public/images/produtos)
 /Imagens/
 
