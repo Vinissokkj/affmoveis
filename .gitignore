@@ -48,3 +48,8 @@ next-env.d.ts
 # Fotos originais do cliente (as versões tratadas vão para public/images/produtos)
 /Imagens/
 
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
