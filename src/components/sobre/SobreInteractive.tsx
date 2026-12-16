@@ -96,11 +96,11 @@ const ABAS_PERFIL: PerfilAba[] = [
     id: "ambiental",
     rotulo: "Meio Ambiente",
     citacao:
-      "“Trabalhamos com fornecedores de madeira de reflorestamento e componentes reciclados.”",
+      "“Trabalhamos com fornecedores de madeira de reflorestamento e componentes recicláveis.”",
     subtitulo: "Responsabilidade ambiental na escolha das matérias-primas",
     metricas: [
       { valor: "Madeira", legenda: "de fornecedores de reflorestamento" },
-      { valor: "Reciclado", legenda: "material reciclado nos componentes" },
+      { valor: "Reciclável", legenda: "materiais recicláveis nos componentes" },
     ],
   },
 ];

@@ -44,9 +44,9 @@ export const qualidade = {
           "Adquirimos produtos de compensado com fornecedores que retiram a matéria-prima oriunda de reflorestamento.",
       },
       {
-        titulo: "Material reciclado",
+        titulo: "Materiais recicláveis",
         texto:
-          "Pensando em um mundo sustentável, utilizamos material oriundo de reciclagem nos componentes plásticos dos nossos móveis.",
+          "Pensando em um mundo sustentável, utilizamos materiais recicláveis nos componentes plásticos dos nossos móveis.",
       },
     ],
   },
