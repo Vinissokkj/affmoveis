@@ -25,8 +25,8 @@ Atenção: como os nomes `sm`, `md`, `lg`, `xl` coincidem com os de contêiner, 
 ### Foco visível global
 `:focus-visible` aplica um anel de 2 px em `border-focus` (#2A7FA8) com afastamento de 2 px em todo o site.
 
-### Itens da especificação do projeto não encontrados no Figma (Etapa 1)
-As variáveis `text-success`, `text-error`, `radius-xl` e a sombra de card em hover não aparecem nos nós lidos (Home, Orçamento, Confirmação, Button, Input Field, Product Card). Foram mantidas com os valores da especificação do projeto.
+### Itens da especificação não encontrados no Figma (Etapa 1)
+As variáveis `text-success`, `text-error`, `radius-xl` e a sombra de card em hover não aparecem nos nós lidos (Home, Orçamento, Confirmação, Button, Input Field, Product Card). Foram mantidas com os valores da especificação.
 
 ## 2026-11-13 — Etapa 2: componentes
 
@@ -138,7 +138,7 @@ O `<main>` deixou de ser flex: em flex, os contêineres com `mx-auto` encolhiam 
 Não há página própria (nem no Figma). O link abre `/produtos#filtro-ambiente`: o painel de filtros já vem aberto (inclusive no celular) e a página rola até o grupo "Ambiente".
 
 ### Estado do orçamento: store externa em vez de Context
-A especificação do projeto previa React Context + localStorage. Foi usada uma store externa (`src/lib/orcamento.ts`) lida com `useSyncExternalStore`, também salva em localStorage, pelos motivos abaixo:
+A especificação previa React Context + localStorage. Foi usada uma store externa (`src/lib/orcamento.ts`) lida com `useSyncExternalStore`, também salva em localStorage, pelos motivos abaixo:
 - não causa erro de hidratação, porque no servidor a lista começa vazia;
 - não precisa de um Provider no layout;
 - sincroniza abas abertas ao mesmo tempo (evento `storage`).
@@ -166,7 +166,7 @@ O comportamento para o usuário é o mesmo.
 - **Número do orçamento:** `AFF-AAAAMMDD-XXXX` (data + 4 caracteres aleatórios), gerado no navegador.
 - **WhatsApp:** abre `https://wa.me/<NEXT_PUBLIC_WHATSAPP>?text=…` em nova aba, com os itens e os dados formatados.
 - **E-mail:** abre o programa de e-mail (`mailto:`) com o assunto "Solicitação de orçamento nº …".
-  - A rota de API para envio direto continua "a definir", como diz a especificação do projeto.
+  - A rota de API para envio direto continua "a definir", como diz a especificação.
 - Enquanto a variável de ambiente estiver vazia, o botão mostra um aviso e não envia nada. Veja `.env.example`.
 - Depois do envio, o carrinho é esvaziado e a página vai para `/orcamento/enviado`.
   - A confirmação tem um "Enviar novamente" para o caso de o WhatsApp ou o e-mail não ter aberto.
@@ -174,7 +174,7 @@ O comportamento para o usuário é o mesmo.
 ### PDF
 "Baixar lista em PDF" e "Baixar resumo em PDF" abrem a impressão do navegador, onde o usuário escolhe "Salvar como PDF".
 - A impressão tem layout próprio: sem cabeçalho, rodapé, formulário nem botões, e a quantidade aparece como texto.
-- Não foi adicionada uma biblioteca de PDF (a especificação do projeto pede para perguntar antes de adicionar dependências grandes). Se for preciso gerar o arquivo PDF direto, sem passar pela impressão, dá para adicionar uma biblioteca depois.
+- Não foi adicionada uma biblioteca de PDF (a especificação pede para perguntar antes de adicionar dependências grandes). Se for preciso gerar o arquivo PDF direto, sem passar pela impressão, dá para adicionar uma biblioteca depois.
 
 ### Estados que o Figma não desenha
 - **Orçamento vazio:** "Seu orçamento está vazio" + "Ver produtos".
