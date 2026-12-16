@@ -18,11 +18,7 @@ export const isPendente = (dado: Dado): dado is Pendente => typeof dado !== "str
 export const exibir = (dado: Dado): string => (isPendente(dado) ? dado.placeholder : dado);
 
 
-/**
- * Dados cadastrais públicos — Receita Federal (consulta via BrasilAPI em 13/11/2026):
- * CNPJ 01.407.676/0001-67, situação ATIVA. O cliente confirmou que a fundação foi em 1986 (valor usado em `fundacao`).
- *
- */
+/** Dados cadastrais e de contato da empresa. */
 export const empresa = {
   nome: "AFFMOVEIS",
   razaoSocial: "AFF Comércio e Indústria de Móveis Ltda",

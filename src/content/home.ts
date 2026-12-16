@@ -1,7 +1,7 @@
 /**
  * Textos da Home (Figma, nó 4:5).
- * Trechos entre colchetes são placeholders de dados que o cliente ainda não forneceu
- *. Não substituir por valores inventados.
+ * Trechos entre colchetes são placeholders de dados que o cliente ainda não forneceu.
+ * Não substituir por valores inventados.
  */
 import { empresa } from "./site";
 

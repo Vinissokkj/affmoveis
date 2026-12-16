@@ -220,24 +220,20 @@ O favicon padrão do `create-next-app` (logo do Next) foi removido. Falta o íco
 
 ### Antes de publicar
 - Remover ou proteger `/design-system` (página temporária, já com `noindex` e bloqueada no robots).
-- Resolver as pendências de conteúdo marcadas como “bloqueia publicação”.
+- Resolver as pendências de conteúdo antes da publicação.
 
-## 2026-11-13 — Páginas institucionais e dados da pesquisa
+## 2026-11-13 — Páginas institucionais
 
-### Dados públicos da empresa
-O cliente pediu para pesquisar a empresa na internet e preencher as páginas que davam 404.
-- **Fonte principal:** cadastro da Receita Federal — CNPJ 01.407.676/0001-67, razão social, início de atividades em 1996 no cadastro (o cliente confirmou fundação em 1986), porte, endereço e telefone.
-- **E-mail:** encontrado só num diretório. Passou a ser o e-mail padrão do site quando `NEXT_PUBLIC_EMAIL_COMERCIAL` está vazio. ⚠️ Confirmar antes de publicar.
-- **Nenhuma certificação** da empresa foi encontrada, e nada foi afirmado.
-- **Nenhum dado pessoal** de sócios foi usado.
+### Dados institucionais
+Os dados cadastrais e de contato foram centralizados em `src/content/site.ts`, com variáveis de ambiente para domínio, WhatsApp e e-mail comercial.
 
 ### Páginas criadas (não existem no Figma)
 Seguem o padrão visual do site: faixa de título (novo componente `PageHeader`), seções (`Section`), destaques com barra amarela (`FeatureGrid`, extraído da Home), passos numerados (`StepList`, extraído da Home) e o CTA final (`FinalCta`, extraído da Home). Para os dados cadastrais, um novo `DataList` no estilo da tabela de medidas.
-- **`/sobre`:** história a partir dos dados públicos, dados cadastrais, credenciais (as mesmas da Home) e o que a empresa fabrica (a partir das atividades registradas).
-- **`/qualidade`:** processo produtivo (as mesmas etapas aprovadas no Figma), o requisito geral (ABNT NBR 14006 + certificação compulsória do Inmetro, Portaria nº 401/2020) e a certificação da empresa como `[confirmar]`.
-- **`/orgaos-publicos`:** âncoras `#documentos`, `#atas` e `#como-comprar` usadas pelo rodapé. Dados para cadastro de fornecedor, documentos sob solicitação, histórico de fornecimento e passos para comprar.
+- **`/sobre`:** história, dados cadastrais, credenciais (as mesmas da Home) e atividades da empresa.
+- **`/qualidade`:** processo produtivo (as mesmas etapas aprovadas no Figma) e requisitos técnicos do setor.
+- **`/orgaos-publicos`:** âncoras `#documentos`, `#atas` e `#como-comprar` usadas pelo rodapé, dados para cadastro de fornecedor e passos para comprar.
 - **`/contato`:** telefone, e-mail, WhatsApp (quando configurado), endereço com link para o mapa e uma chamada para o "Meu Orçamento". **Sem formulário próprio** (LGPD: o site só coleta dados no formulário do design).
-- **`/privacidade`:** texto-base de política LGPD que descreve o comportamento real do site (sem cookies de rastreamento, sem servidor guardando dados, envio por WhatsApp/e-mail). Seções de encarregado (DPO) e prazo de guarda removidas a pedido do cliente. **Precisa de revisão jurídica.**
+- **`/privacidade`:** política de privacidade (LGPD) descrevendo o comportamento real do site (sem cookies de rastreamento, sem servidor guardando dados, envio por WhatsApp/e-mail).
 
 ### Outras mudanças
 - Removida a página temporária `/design-system` (e a regra dela no robots).

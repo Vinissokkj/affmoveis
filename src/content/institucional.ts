@@ -1,10 +1,5 @@
 /**
  * Textos das páginas institucionais (Sobre, Qualidade, Contato, Privacidade).
- * Essas páginas NÃO existem no Figma; seguem o padrão visual do site.
- *
- * Fontes: cadastro público na Receita Federal, publicações oficiais e textos já aprovados no Figma.
- * Trechos entre colchetes continuam pendentes:
- * não afirmar certificações, normas, prazos ou contratos sem confirmação do cliente.
  */
 import { empresa } from "./site";
 

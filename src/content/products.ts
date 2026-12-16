@@ -1,8 +1,6 @@
 /**
  * Catálogo da AFFMOVEIS (dados tipados; depois migrar para um CMS).
- *
- * FONTE: catálogo da própria empresa publicado no Instagram (@affmoveis, post de 16/01/2023,
- * catálogo oficial). Códigos, nomes e linhas são os do catálogo.
+ * Códigos, nomes e linhas seguem o catálogo da empresa.
  *
  * Classificação usada nos filtros — só o que o catálogo declara:
  * - faixa etária: o público da linha ("do maternal ao juvenil", "do juvenil ao adulto",
