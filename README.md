@@ -105,15 +105,14 @@ O registro completo está em [`docs/decisoes.md`](docs/decisoes.md). As principa
 
 ## Qualidade
 
-- **Integração contínua:** a cada push na `main` e em todo pull request, o GitHub Actions roda lint, verificação de tipos, testes, build de produção e os testes ponta a ponta.
+- **Integração contínua:** a cada push na `main`, o GitHub Actions roda lint, verificação de tipos, testes, build de produção e os testes ponta a ponta.
 - **Testes unitários e de componentes:** validação do formulário (CNPJ, telefone, campos obrigatórios) e o botão "Adicionar ao orçamento".
 - **Teste ponta a ponta do orçamento**, no desktop e no celular: adiciona um produto, tenta enviar o formulário vazio, preenche os dados e confere a mensagem enviada ao WhatsApp e a página de confirmação.
 
-## Fluxo de trabalho
+## Padrões do repositório
 
-- Cada mudança nasce de uma **issue**, com modelos para melhoria e bug.
-- O trabalho é feito numa **branch** por mudança e entra na `main` por **pull request**, com o modelo de PR e o CI verde.
-- Commits seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `test:`, `ci:`, `chore:`).
+- Commits seguem [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `test:`, `ci:`, `chore:`).
+- Alterações são validadas automaticamente pelo CI (lint, verificação de tipos, testes unitários, build e E2E com Playwright).
 
 ## Licença
 
