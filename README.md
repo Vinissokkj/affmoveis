@@ -111,7 +111,7 @@ O registro completo está em [`docs/decisoes.md`](docs/decisoes.md). As principa
 
 ## Fluxo de trabalho
 
-- Cada mudança nasce de uma **issue** e anda num quadro **Kanban** (GitHub Projects): *A fazer*, *Em andamento* e *Concluído*.
+- Cada mudança nasce de uma **issue**, com modelos para melhoria e bug.
 - O trabalho é feito numa **branch** por mudança e entra na `main` por **pull request**, com o modelo de PR e o CI verde.
 - Commits seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat:`, `fix:`, `test:`, `ci:`, `chore:`).
 
