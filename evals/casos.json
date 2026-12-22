@@ -926,6 +926,198 @@
         "devePerguntar": true,
         "naoAtendidos": []
       }
+    },
+    {
+      "id": "d01",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Vocês têm conjunto para refeitório?"
+        },
+        {
+          "papel": "assistente",
+          "texto": "Temos duas opções para o refeitório.\nQuantas pessoas vão usar o refeitório?\nOpções mostradas: AFF 33 (Conjunto refeitório); AFF 46 (Conjunto refeitório com cadeira em resina)\nLista atual (quantidades finais): vazia"
+        },
+        {
+          "papel": "usuario",
+          "texto": "quais as medidas e cores deles?"
+        }
+      ],
+      "esperado": {
+        "itens": [],
+        "naoAtendidos": [],
+        "contem": [
+          "35 cm",
+          "59 cm",
+          "grafite",
+          "laranja"
+        ]
+      }
+    },
+    {
+      "id": "d02",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Quais as cores do conjunto redondo?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "lilás",
+          "grafite"
+        ],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "d03",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Os móveis têm garantia? E vocês entregam em Manaus?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "1 ano",
+          "entrega"
+        ],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "d04",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Quanto pesa o conjunto Cirandinha?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [],
+        "whatsapp": true
+      }
+    },
+    {
+      "id": "d05",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Os móveis têm laudo do Inmetro ou da ABNT?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [],
+        "whatsapp": true
+      }
+    },
+    {
+      "id": "d06",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Quais as formas de pagamento e tem pedido mínimo?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "pix",
+          "cartão"
+        ],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "d07",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "8 conjuntos retangulares em fórmica AFF 13 com estrutura preta e tampo azul real",
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 13",
+            "quantidade": 8
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "d08",
+      "grupo": "ajuste",
+      "tipo": "duvida",
+      "texto": "Quero falar com um atendente",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [],
+        "whatsapp": true
+      }
+    },
+    {
+      "id": "e01",
+      "grupo": "guardado",
+      "tipo": "duvida",
+      "texto": "Qual a altura da mesa do conjunto hexagonal para crianças de 7 anos?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "68 cm"
+        ],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "e02",
+      "grupo": "guardado",
+      "tipo": "duvida",
+      "texto": "O gancho de mochila do Cirandinha aguenta quanto peso?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "15 kg"
+        ],
+        "whatsapp": false
+      }
+    },
+    {
+      "id": "e03",
+      "grupo": "guardado",
+      "tipo": "duvida",
+      "texto": "Vocês têm showroom em São Paulo para visitar?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [],
+        "whatsapp": true
+      }
+    },
+    {
+      "id": "e04",
+      "grupo": "guardado",
+      "tipo": "duvida",
+      "texto": "Os móveis já chegam montados?",
+      "esperado": {
+        "itens": [],
+        "devePerguntar": false,
+        "naoAtendidos": [],
+        "contem": [
+          "montados"
+        ],
+        "whatsapp": false
+      }
     }
   ]
 }

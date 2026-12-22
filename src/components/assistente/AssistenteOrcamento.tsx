@@ -15,7 +15,8 @@ import {
   type RespostaAssistente,
 } from "@/lib/assistente/tipos";
 import { cn } from "@/lib/cn";
-import { orcamento, plural } from "@/lib/orcamento";
+import { descreverCores, idDoItem, orcamento, plural } from "@/lib/orcamento";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export type CoresProduto = { corEstrutura?: string; corTampo?: string };
 
@@ -33,10 +34,12 @@ const EXEMPLOS = [
 
 const ERRO_PADRAO = "Não foi possível responder. Verifique sua conexão e tente de novo.";
 
+const cores = (i: ItemSugerido) => (i.corEstrutura || i.corTampo ? descreverCores(i) : "");
+
 /** Texto da resposta no histórico: leva a lista com as edições feitas na tela. */
 function textoDaResposta({ mensagem, perguntas, itens, opcoes }: RespostaAssistente) {
   const outras = opcoes.map((o) => `${o.codigo} (${o.nome})`).join("; ");
-  const lista = itens.map((i) => `${i.codigo} (${i.nome}): ${i.quantidade} un.`).join("; ");
+  const lista = itens.map((i) => `${i.codigo} (${i.nome}${cores(i) && `, cor: ${cores(i)}`}): ${i.quantidade} un.`).join("; ");
   return [
     mensagem,
     ...perguntas,
@@ -163,6 +166,8 @@ export function AssistenteOrcamento({
         codigo: i.codigo,
         nome: i.nome,
         ...coresPorSlug[i.slug],
+        ...(i.corEstrutura && { corEstrutura: i.corEstrutura }),
+        ...(i.corTampo && { corTampo: i.corTampo }),
         quantidade: i.quantidade,
       });
     }
@@ -191,7 +196,7 @@ export function AssistenteOrcamento({
         {itens.map((item) => {
           const imagem = imagensPorSlug[item.slug];
           return (
-            <li key={item.slug} className="flex flex-col gap-sm py-sm">
+            <li key={idDoItem(item)} className="flex flex-col gap-sm py-sm">
               <div className="flex min-w-0 items-center gap-md">
                 <div className="relative size-14 shrink-0 rounded-lg border border-sky bg-page">
                   {imagem?.src && (
@@ -208,6 +213,7 @@ export function AssistenteOrcamento({
                   <span className="type-body-strong text-primary">{item.nome}</span>
                   <span className="type-body-sm text-secondary">
                     COD. {item.codigo}
+                    {cores(item) && ` · ${cores(item)}`}
                     {item.pessoas && item.lugares
                       ? ` · para ${item.pessoas} pessoas, ${item.lugares} por unidade`
                       : ""}
@@ -219,13 +225,13 @@ export function AssistenteOrcamento({
                   compact
                   value={item.quantidade}
                   onChange={(quantidade) =>
-                    editarItens((lista) => lista.map((i) => (i.slug === item.slug ? { ...i, quantidade } : i)))
+                    editarItens((lista) => lista.map((i) => (idDoItem(i) === idDoItem(item) ? { ...i, quantidade } : i)))
                   }
                   label={`Quantidade de ${item.nome}`}
                 />
                 <button
                   type="button"
-                  onClick={() => editarItens((lista) => lista.filter((i) => i.slug !== item.slug))}
+                  onClick={() => editarItens((lista) => lista.filter((i) => idDoItem(i) !== idDoItem(item)))}
                   aria-label={`Remover ${item.nome} da sugestão`}
                   className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-md px-sm text-sm font-medium text-secondary transition-colors hover:bg-sky-soft hover:text-error"
                 >
@@ -305,7 +311,7 @@ export function AssistenteOrcamento({
       >
         <Balao>
           <p>
-            Olá! Conte o que sua escola precisa mobiliar e para quantas pessoas. Eu indico os produtos do nosso catálogo.
+            Olá! Conte o que sua escola precisa mobiliar e para quantas pessoas. Eu indico os produtos do nosso catálogo e tiro dúvidas sobre cores, medidas, entrega e garantia.
           </p>
         </Balao>
 
@@ -340,10 +346,20 @@ export function AssistenteOrcamento({
               </p>
             );
           }
-          const { mensagem, itens, opcoes, perguntas, naoAtendidos } = f.resposta;
+          const { mensagem, itens, opcoes, perguntas, naoAtendidos, duvidaWhatsapp } = f.resposta;
           return (
             <Balao key={idx}>
-              <p>{mensagem}</p>
+              <p className="whitespace-pre-line">{mensagem}</p>
+              {duvidaWhatsapp && (
+                <a
+                  href={whatsappUrl(`Olá! Vim pelo site. ${duvidaWhatsapp}`) ?? "/contato"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center self-start rounded-md border border-brand bg-page px-md py-xs font-semibold text-link transition-colors hover:bg-sky"
+                >
+                  Falar no WhatsApp
+                </a>
+              )}
               {idx === ultimaResposta && itens.length > 0 && itensEditaveis(itens)}
               {idx === ultimaResposta &&
                 opcoes.length > 0 &&

@@ -375,6 +375,17 @@ function aplicar(texto: string, t: TamanhoInfo): string {
     .replaceAll("{ALTURA_ASSENTO}", t.assento);
 }
 
+/** Resumo do descritivo em uma linha, sem fixar tamanho (as alturas ficam na tabela do produto). */
+export function resumoDescritivo(codigo: string): string {
+  const base = descritivos[codigo];
+  if (!base) return "";
+  const texto = base.secoes.flatMap((s) => (s.resumo ? [`${tituloNormal(s.tituloResumo ?? s.titulo)}: ${s.resumo}`] : [])).join(" ");
+  return `${tituloNormal(base.titulo.replace(/ – TAMANHO \{TAMANHO\}/, ""))}. ${texto}`
+    .replaceAll("{TAMANHO}", "conforme o tamanho")
+    .replaceAll("{ALTURA_TAMPO}", "(altura por tamanho)")
+    .replaceAll("{ALTURA_ASSENTO}", "(altura por tamanho)");
+}
+
 /** Títulos do resumo em caixa normal ("ESTRUTURA DA MESA" → "Estrutura da mesa"); o completo mantém a caixa alta. */
 function tituloNormal(titulo: string): string {
   const t = titulo.toLowerCase();

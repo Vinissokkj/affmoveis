@@ -103,6 +103,16 @@ test.describe("assistente de orçamento", () => {
     expect(enviados[1].mensagens[2].texto).toBe("Prefiro Conjunto redondo (AFF 12 R)");
   });
 
+  test("dúvida fora do site leva ao WhatsApp com a pergunta escrita", async ({ page }) => {
+    const duvidaWhatsapp = "Qual é o peso do Conjunto refeitório (AFF 33)?";
+    await simularApi(page, [{ corpo: { ...TURNO_1, itens: [], perguntas: [], naoAtendidos: [], mensagem: "Não está no site.", duvidaWhatsapp } }]);
+    await page.goto("/orcamento");
+    await enviar(page, "Quanto pesa?");
+    const link = conversa(page).getByRole("link", { name: "Falar no WhatsApp" });
+    await expect(link).toHaveAttribute("href", /^https:\/\/wa\.me\/\d+\?text=/);
+    expect(decodeURIComponent((await link.getAttribute("href"))!)).toContain(duvidaWhatsapp);
+  });
+
   test("exemplo clicável envia direto", async ({ page }) => {
     const enviados = await simularApi(page, [{ corpo: TURNO_2 }]);
     await page.goto("/orcamento");

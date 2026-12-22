@@ -11,7 +11,7 @@
  *
  * Medidas por modelo, garantia, ata e fotos: PENDENTES (não inventar).
  */
-import { TAMANHOS } from "./descritivos";
+import { getTamanho, TAMANHOS, tamanhosDoProduto, type TamanhoInfo, type TamanhoSlug } from "./descritivos";
 import { empresa } from "./site";
 
 
@@ -439,6 +439,30 @@ export const produtos: Produto[] = lista.map((p) => ({
     .slice(0, 3)
     .map((o) => o.slug),
 }));
+
+/**
+ * Produtos sem assento nem tampo de mesa escolar (armazenamento, quadro, bancada sob medida):
+ * a tabela padrão de alturas não se aplica a eles.
+ */
+const SEM_TABELA_DE_ALTURAS = new Set(["AFF 60", "AFF 61", "AFF 106", "AFF 62", "AFF 64", "AFF 67", "AFF 31", "AFF 202"]);
+
+/** Tamanhos da tabela de alturas definidos pela cliente para produtos sem descritivo. */
+const TAMANHOS_DA_TABELA: Record<string, TamanhoSlug[]> = {
+  "AFF 33": ["infantil", "juvenil", "adulto"],
+};
+
+/**
+ * Tabela de alturas do produto (vazia quando não se aplica): os tamanhos do descritivo, definidos pela
+ * cliente; sem descritivo, a tabela padrão completa (maternal a adulto).
+ */
+export function alturasDoProduto(p: Produto): TamanhoInfo[] {
+  if (SEM_TABELA_DE_ALTURAS.has(p.codigo)) return [];
+  // Linha do professor: só a altura adulto (pedido da cliente).
+  if (p.linha === "professor-e-armario") return [getTamanho("adulto")];
+  if (TAMANHOS_DA_TABELA[p.codigo]) return TAMANHOS_DA_TABELA[p.codigo].map(getTamanho);
+  const tamanhos = tamanhosDoProduto(p.codigo);
+  return tamanhos.length > 0 ? tamanhos : TAMANHOS;
+}
 
 export const getProduto = (slug: string) => produtos.find((p) => p.slug === slug);
 export const getLinha = (slug: string | null | undefined) => linhas.find((l) => l.slug === slug);

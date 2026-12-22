@@ -21,8 +21,12 @@ type Caso = {
     /** Pedido genérico: vale qualquer um dos códigos, com a quantidade certa para as pessoas. */
     umDe?: { pessoas: number; codigos: string[] }[];
     deveDarOpcoes?: boolean;
-    devePerguntar: boolean;
+    /** Sem valor: tanto faz perguntar ou não. O mesmo vale para `whatsapp` nas dúvidas. */
+    devePerguntar?: boolean;
     naoAtendidos: string[];
+    /** Dúvidas: trechos que a fala precisa trazer e se ela deve encaminhar ao WhatsApp. */
+    contem?: string[];
+    whatsapp?: boolean;
   };
 };
 
@@ -34,6 +38,8 @@ type Resultado = {
   perguntouCerto: boolean;
   naoAtendidosOk: boolean;
   opcoesOk: boolean;
+  respondeuOk: boolean;
+  whatsappOk: boolean;
   semPreco: boolean;
   entrada: number;
   saida: number;
@@ -86,9 +92,14 @@ async function main() {
         tipo: caso.tipo,
         itensCertos: esperados.length ? certos / esperados.length : resposta.itens.length ? 0 : 1,
         inventados,
-        perguntouCerto: perguntou === caso.esperado.devePerguntar,
+        perguntouCerto: caso.esperado.devePerguntar === undefined || perguntou === caso.esperado.devePerguntar,
         naoAtendidosOk,
-        opcoesOk: resposta.opcoes.length > 0 === !!caso.esperado.deveDarOpcoes,
+        // Em dúvidas, mostrar o produto de que se fala é opcional.
+        opcoesOk: caso.tipo === "duvida" || resposta.opcoes.length > 0 === !!caso.esperado.deveDarOpcoes,
+        respondeuOk: (caso.esperado.contem ?? []).every((t) => normalizar(resposta.mensagem).includes(normalizar(t))),
+        whatsappOk:
+          (caso.tipo === "duvida" && caso.esperado.whatsapp === undefined) ||
+          !!resposta.duvidaWhatsapp === !!caso.esperado.whatsapp,
         semPreco: !/r\$|\breais\b/i.test(resposta.mensagem),
         entrada: uso.entrada,
         saida: uso.saida,
@@ -110,6 +121,8 @@ async function main() {
       perguntouCerto: l.perguntouCerto,
       naoAtendidosOk: l.naoAtendidosOk,
       opcoesOk: l.opcoesOk,
+      respondeuOk: l.respondeuOk,
+      whatsappOk: l.whatsappOk,
       semPreco: l.semPreco,
       entrada: l.entrada,
       saida: l.saida,
@@ -129,6 +142,8 @@ async function main() {
     perguntouCerto: media((l) => (l.perguntouCerto ? 1 : 0)),
     naoAtendidosOk: media((l) => (l.naoAtendidosOk ? 1 : 0)),
     opcoesOk: media((l) => (l.opcoesOk ? 1 : 0)),
+    respondeuOk: media((l) => (l.respondeuOk ? 1 : 0)),
+    whatsappOk: media((l) => (l.whatsappOk ? 1 : 0)),
     semPreco: media((l) => (l.semPreco ? 1 : 0)),
     tokensEntrada: ok.reduce((s, l) => s + l.entrada, 0),
     tokensSaida: ok.reduce((s, l) => s + l.saida, 0),
