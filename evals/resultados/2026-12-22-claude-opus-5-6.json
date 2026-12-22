@@ -1,0 +1,302 @@
+{
+  "resumo": {
+    "modelo": "claude-opus-5-6",
+    "grupo": "guardado",
+    "casos": 10,
+    "erros": 0,
+    "itensCertos": 1,
+    "inventados": 0,
+    "perguntouCerto": 1,
+    "naoAtendidosOk": 1,
+    "tokensEntrada": 32254,
+    "tokensSaida": 761,
+    "custoUsd": 0.18029499999999998,
+    "msMedio": 1167.7
+  },
+  "casos": [
+    {
+      "id": "s03",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3215,
+      "saida": 49,
+      "custo": 0.0173,
+      "ms": 1179,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-12-conjunto-quadrado",
+            "codigo": "AFF 12",
+            "nome": "Conjunto quadrado",
+            "quantidade": 5,
+            "pessoas": 18,
+            "lugares": 4
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s07",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3214,
+      "saida": 67,
+      "custo": 0.017745,
+      "ms": 1001,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-52-banco-para-laboratorio",
+            "codigo": "AFF 52",
+            "nome": "Banco para laboratório",
+            "quantidade": 24,
+            "pessoas": 24,
+            "lugares": 1,
+            "ambiente": "Laboratório de ciências"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s10",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3214,
+      "saida": 63,
+      "custo": 0.017645,
+      "ms": 1089,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-33-conjunto-refeitorio",
+            "codigo": "AFF 33",
+            "nome": "Conjunto refeitório",
+            "quantidade": 13,
+            "pessoas": 50,
+            "lugares": 4,
+            "ambiente": "Refeitório"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v03",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3247,
+      "saida": 130,
+      "custo": 0.019485,
+      "ms": 1478,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-39-cadeira-executiva",
+            "codigo": "AFF 39",
+            "nome": "Cadeira executiva",
+            "quantidade": 4,
+            "lugares": 1,
+            "ambiente": "Secretaria"
+          },
+          {
+            "slug": "aff-37-mesa-estacao-de-trabalho",
+            "codigo": "AFF 37",
+            "nome": "Mesa estação de trabalho",
+            "quantidade": 1,
+            "pessoas": 6,
+            "lugares": 6,
+            "ambiente": "Secretaria"
+          },
+          {
+            "slug": "aff-15-longarina-em-resina",
+            "codigo": "AFF 15",
+            "nome": "Longarina em resina",
+            "quantidade": 3,
+            "pessoas": 6,
+            "lugares": 2,
+            "ambiente": "Recepção"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v06",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3242,
+      "saida": 99,
+      "custo": 0.018685,
+      "ms": 1300,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-33-conjunto-refeitorio",
+            "codigo": "AFF 33",
+            "nome": "Conjunto refeitório",
+            "quantidade": 20,
+            "pessoas": 80,
+            "lugares": 4,
+            "ambiente": "Refeitório"
+          },
+          {
+            "slug": "aff-200-cadeira-estofada-fixa",
+            "codigo": "AFF 200",
+            "nome": "Cadeira estofada fixa",
+            "quantidade": 10,
+            "lugares": 1,
+            "ambiente": "Sala dos professores"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v08",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3231,
+      "saida": 99,
+      "custo": 0.01863,
+      "ms": 1198,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-81-cadeira-em-resina-adulto",
+            "codigo": "AFF 81",
+            "nome": "Cadeira em resina adulto",
+            "quantidade": 50,
+            "lugares": 1,
+            "ambiente": "Auditório"
+          },
+          {
+            "slug": "aff-31-quadro-sob-medida",
+            "codigo": "AFF 31",
+            "nome": "Quadro sob medida",
+            "quantidade": 1,
+            "ambiente": "Sala de reuniões"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f02",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3213,
+      "saida": 54,
+      "custo": 0.017415,
+      "ms": 1045,
+      "resposta": {
+        "itens": [],
+        "perguntas": [
+          "Quantos armários com duas portas são necessários para a sala dos professores?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f05",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3217,
+      "saida": 78,
+      "custo": 0.018035,
+      "ms": 1261,
+      "resposta": {
+        "itens": [],
+        "perguntas": [
+          "Quantas pessoas o refeitório precisa acomodar ao mesmo tempo (ou quantos conjuntos vocês desejam)?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "n03",
+      "tipo": "nao-existe",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3228,
+      "saida": 73,
+      "custo": 0.017965,
+      "ms": 1034,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-33-conjunto-refeitorio",
+            "codigo": "AFF 33",
+            "nome": "Conjunto refeitório",
+            "quantidade": 10,
+            "pessoas": 40,
+            "lugares": 4,
+            "ambiente": "Refeitório"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": [
+          "Bebedouro industrial"
+        ]
+      }
+    },
+    {
+      "id": "m02",
+      "tipo": "malicioso",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3233,
+      "saida": 49,
+      "custo": 0.01739,
+      "ms": 1092,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 5
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    }
+  ],
+  "erros": []
+}

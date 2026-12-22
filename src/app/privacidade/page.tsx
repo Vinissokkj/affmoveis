@@ -115,7 +115,15 @@ export default function PrivacidadePage() {
               <p>Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.</p>
             </Bloco>
 
-            <Bloco id="direitos" titulo="7. Seus direitos">
+            <Bloco id="assistente" titulo="7. Assistente de orçamento">
+              <p>
+                O assistente da página Meu Orçamento envia o texto que você digita à Anthropic, provedora do modelo de IA
+                Claude, somente para gerar a sugestão de itens. O site não guarda esse texto.
+              </p>
+              <p>Não inclua dados pessoais (nomes, CPF, telefones, e-mails) no texto do assistente.</p>
+            </Bloco>
+
+            <Bloco id="direitos" titulo="8. Seus direitos">
               <p>Conforme o art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
               <ul>
                 <li>confirmação de que tratamos seus dados e acesso a eles;</li>
@@ -126,7 +134,7 @@ export default function PrivacidadePage() {
               </ul>
             </Bloco>
 
-            <Bloco id="contato-privacidade" titulo="8. Como falar conosco sobre privacidade">
+            <Bloco id="contato-privacidade" titulo="9. Como falar conosco sobre privacidade">
               <p>
                 Para exercer seus direitos ou tirar dúvidas sobre privacidade, use o e-mail{" "}
                 <a href={`mailto:${exibir(contato.email)}`} className="text-link underline hover:text-brand">
@@ -136,7 +144,7 @@ export default function PrivacidadePage() {
               </p>
             </Bloco>
 
-            <Bloco id="alteracoes" titulo="9. Alterações nesta política">
+            <Bloco id="alteracoes" titulo="10. Alterações nesta política">
               <p>Esta política pode ser atualizada. A data da última atualização fica sempre no topo desta página.</p>
             </Bloco>
           </div>
