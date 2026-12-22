@@ -2,7 +2,7 @@
   "resumo": {
     "modelo": "claude-haiku-5-5",
     "grupo": "ajuste",
-    "casos": 31,
+    "casos": 33,
     "erros": 0,
     "itensCertos": 1,
     "inventados": 0,
@@ -10,9 +10,9 @@
     "naoAtendidosOk": 1,
     "opcoesOk": 1,
     "semPreco": 1,
-    "tokensEntrada": 146852,
-    "tokensSaida": 15707,
-    "msMedio": 2958.516129032258
+    "tokensEntrada": 165531,
+    "tokensSaida": 16668,
+    "msMedio": 2909.3636363636365
   },
   "casos": [
     {
@@ -24,11 +24,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4718,
-      "saida": 280,
-      "ms": 3153,
+      "entrada": 4999,
+      "saida": 258,
+      "ms": 2049,
       "resposta": {
-        "mensagem": "Indiquei o Conjunto hexagonal em fórmica (AFF 22) para a sala de educação infantil, conforme o modelo que você escolheu. Se quiser, posso ajustar a lista.",
+        "mensagem": "Montei a sugestão com o conjunto hexagonal em fórmica (AFF 22) para a sala de educação infantil. Você pode conferir e adicioná-lo ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-22-conjunto-hexagonal-em-formica",
@@ -54,11 +54,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4707,
-      "saida": 263,
-      "ms": 2002,
+      "entrada": 4988,
+      "saida": 277,
+      "ms": 1866,
       "resposta": {
-        "mensagem": "Indico o Conjunto Cirandinha para a creche, pensado para o público da educação infantil. Você pode adicioná-lo ao orçamento pelo botão correspondente.",
+        "mensagem": "Indiquei o Conjunto Cirandinha para a creche, que é o produto que você pediu. Se quiser, posso mostrar outras opções para o mesmo ambiente.",
         "itens": [
           {
             "slug": "aff-08-conjunto-cirandinha",
@@ -84,11 +84,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4712,
-      "saida": 408,
-      "ms": 2473,
+      "entrada": 4993,
+      "saida": 269,
+      "ms": 2029,
       "resposta": {
-        "mensagem": "Indico a cadeira universitária com prancheta em resina (AFF 18), que é exatamente o produto pedido. Esta é uma sugestão: para incluí-la no orçamento, use o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Sugiro a Cadeira universitária com prancheta em resina (AFF 18) para o pedido. Se quiser, posso indicar outras opções do catálogo.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -112,11 +112,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4716,
-      "saida": 298,
-      "ms": 2033,
+      "entrada": 4997,
+      "saida": 373,
+      "ms": 2283,
       "resposta": {
-        "mensagem": "Indico o Conjunto refeitório com cadeira em resina para o refeitório, pedido que você descreveu. Se quiser, posso ajustar a sugestão para outro ambiente.",
+        "mensagem": "Sugiro o conjunto refeitório com cadeira em resina para o refeitório, conforme o modelo que você pediu. Se quiser, podemos revisar outros itens do orçamento.",
         "itens": [
           {
             "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
@@ -142,11 +142,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4699,
-      "saida": 272,
-      "ms": 1980,
+      "entrada": 4980,
+      "saida": 230,
+      "ms": 1721,
       "resposta": {
-        "mensagem": "Obrigado pelo pedido! Sugiro o Armário com duas portas (AFF 62), que atende ao seu pedido. Se quiser, posso indicar outros móveis para o ambiente.",
+        "mensagem": "Sugiro o Armário com duas portas (AFF 62) para o seu orçamento. Se quiser, me diga em qual ambiente ele será usado.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -169,11 +169,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4704,
-      "saida": 342,
-      "ms": 2206,
+      "entrada": 4985,
+      "saida": 345,
+      "ms": 2013,
       "resposta": {
-        "mensagem": "Indico o Conjunto redondo (AFF 12 R), da linha infantil, que atende bem crianças pequenas em sala de aula ou creche. Você pode conferir a sugestão e adicioná-la ao orçamento pelo botão correspondente.",
+        "mensagem": "Indico o Conjunto redondo AFF 12 R, da linha infantil, pensado para a educação infantil e o fundamental I. Ele já está na lista sugerida. Se quiser, posso ajustar o pedido.",
         "itens": [
           {
             "slug": "aff-12-r-conjunto-redondo",
@@ -198,11 +198,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4720,
-      "saida": 351,
-      "ms": 2186,
+      "entrada": 5001,
+      "saida": 449,
+      "ms": 2646,
       "resposta": {
-        "mensagem": "Indico a Longarina estofada para a recepção da secretaria, pensada para espera confortável e sentada. Você pode adicioná-la ao orçamento pelo botão correspondente.",
+        "mensagem": "Indico a Longarina estofada para a recepção da secretaria, que atende ao pedido de espera sentada. Ela já está na sua lista de sugestões para você conferir e adicionar ao orçamento.",
         "itens": [
           {
             "slug": "aff-16-longarina-estofada",
@@ -228,11 +228,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4743,
-      "saida": 640,
-      "ms": 3315,
+      "entrada": 5024,
+      "saida": 491,
+      "ms": 2635,
       "resposta": {
-        "mensagem": "Indico o conjunto retangular em resina empilhável para os alunos, o conjunto professor retangular e os armários com duas portas para a sala. Assim a turma e o professor ficam bem atendidos.",
+        "mensagem": "Montei a sugestão para a sala com o conjunto retangular em resina empilhável para os alunos, o conjunto do professor retangular e os armários com duas portas. Os itens estão abaixo para você conferir e adicionar ao orçamento.",
         "itens": [
           {
             "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
@@ -241,7 +241,7 @@
             "quantidade": 30,
             "pessoas": 30,
             "lugares": 1,
-            "ambiente": "Sala de aula"
+            "ambiente": "Sala"
           },
           {
             "slug": "aff-06-conjunto-professor-retangular",
@@ -249,14 +249,14 @@
             "nome": "Conjunto professor retangular",
             "quantidade": 1,
             "lugares": 1,
-            "ambiente": "Sala de aula"
+            "ambiente": "Sala"
           },
           {
             "slug": "aff-62-armario-com-duas-portas",
             "codigo": "AFF 62",
             "nome": "Armário com duas portas",
             "quantidade": 2,
-            "ambiente": "Sala de aula"
+            "ambiente": "Sala"
           }
         ],
         "opcoes": [],
@@ -273,11 +273,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4733,
-      "saida": 500,
-      "ms": 2861,
+      "entrada": 5014,
+      "saida": 545,
+      "ms": 2785,
       "resposta": {
-        "mensagem": "Sugiro as estantes versáteis para a biblioteca e o Conjunto Cirandinha para o cantinho de leitura infantil, que é um modelo pensado para crianças pequenas. Você pode conferir e incluir cada item no orçamento pelo botão Adicionar ao orçamento.",
+        "mensagem": "Sugiro a Estante versátil para a biblioteca e o Conjunto Cirandinha para o cantinho de leitura infantil. Para colocar no orçamento, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-106-estante-versatil",
@@ -310,11 +310,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4732,
-      "saida": 709,
-      "ms": 3633,
+      "entrada": 5013,
+      "saida": 708,
+      "ms": 3526,
       "resposta": {
-        "mensagem": "Montei a sugestão com a cadeira universitária com prancheta em resina para as duas salas e o banco para laboratório para o laboratório. Você pode revisar e adicionar cada item ao orçamento.",
+        "mensagem": "Sugiro a cadeira universitária com prancheta em resina para as salas de aula e o banco para laboratório para o laboratório. Você pode revisar os itens e adicioná-los ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -323,7 +323,7 @@
             "quantidade": 56,
             "pessoas": 56,
             "lugares": 1,
-            "ambiente": "Sala de aula 1"
+            "ambiente": "Sala de aula"
           },
           {
             "slug": "aff-52-banco-para-laboratorio",
@@ -349,11 +349,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4731,
-      "saida": 725,
-      "ms": 3585,
+      "entrada": 5012,
+      "saida": 365,
+      "ms": 1998,
       "resposta": {
-        "mensagem": "Sugiro o Conjunto quadrado para a creche, por ser indicado para a educação infantil, além do escaninho de 16 vãos e das estantes coloridas que você pediu.",
+        "mensagem": "Sugeri os produtos para a creche, conforme o pedido. Você pode conferir e adicioná-los ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -393,11 +393,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4746,
-      "saida": 490,
-      "ms": 2883,
+      "entrada": 5027,
+      "saida": 399,
+      "ms": 2153,
       "resposta": {
-        "mensagem": "Indico os dois conjuntos que você pediu, o tetra-trapézio para a sala do 9º ano e o hexagonal em fórmica para a sala do 1º ano. Pode conferir a lista e adicionar ao orçamento.",
+        "mensagem": "Obrigado pelas informações! Sugiro o conjunto tetra-trapézio para a Sala do 9º ano e o conjunto hexagonal em fórmica para a Sala do 1º ano. Você pode adicioná-los ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-04-conjunto-tetra-trapezio",
@@ -432,15 +432,15 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4704,
-      "saida": 449,
-      "ms": 2669,
+      "entrada": 4985,
+      "saida": 336,
+      "ms": 2505,
       "resposta": {
-        "mensagem": "Ótima escolha! O Conjunto Cirandinha é indicado para a creche. Assim que souber o número de alunos, eu monto a sugestão.",
+        "mensagem": "Claro! O Conjunto Cirandinha é uma ótima escolha para a creche. Assim que você me disser a quantidade, eu monto a sugestão para o seu orçamento.",
         "itens": [],
         "opcoes": [],
         "perguntas": [
-          "Quantos alunos serão atendidos na creche?"
+          "Quantos conjuntos Cirandinha você precisa para a creche?"
         ],
         "naoAtendidos": []
       }
@@ -454,11 +454,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4712,
-      "saida": 947,
-      "ms": 4945,
+      "entrada": 4993,
+      "saida": 999,
+      "ms": 5065,
       "resposta": {
-        "mensagem": "Sugiro o conjunto retangular em resina empilhável (AFF 05) para a sala do fundamental, por ser resistente e prático para o dia a dia. Também indiquei o armário com duas portas (AFF 62) para o seu pedido. Se preferir outro modelo de conjunto, as opções aparecem abaixo.",
+        "mensagem": "Para a sala do fundamental, indico o Conjunto retangular em resina empilhável (AFF 05), por ser um conjunto escolar pensado para essa faixa. Também incluí o Armário com duas portas (AFF 62) que você pediu. Há outras opções de conjunto escolar abaixo, caso queira comparar.",
         "itens": [
           {
             "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
@@ -467,7 +467,7 @@
             "quantidade": 30,
             "pessoas": 30,
             "lugares": 1,
-            "ambiente": "Sala"
+            "ambiente": "Sala de aula"
           },
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -483,14 +483,19 @@
             "nome": "Conjunto retangular em resina"
           },
           {
+            "slug": "aff-04-conjunto-tetra-trapezio",
+            "codigo": "AFF 04",
+            "nome": "Conjunto tetra-trapézio"
+          },
+          {
             "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
             "codigo": "AFF 47",
             "nome": "Conjunto retangular em fórmica com cadeira em resina"
           },
           {
-            "slug": "aff-04-conjunto-tetra-trapezio",
-            "codigo": "AFF 04",
-            "nome": "Conjunto tetra-trapézio"
+            "slug": "aff-111-conjunto-retangular-em-formica-com-banco-estofado",
+            "codigo": "AFF 111",
+            "nome": "Conjunto retangular em fórmica com banco estofado"
           }
         ],
         "perguntas": [],
@@ -506,16 +511,16 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4725,
-      "saida": 573,
-      "ms": 3236,
+      "entrada": 5006,
+      "saida": 564,
+      "ms": 3008,
       "resposta": {
-        "mensagem": "Obrigado pelo pedido! Indico a Estante versátil para a biblioteca e a Cadeira universitária com prancheta em resina para a sala nova. Para montar a sugestão, preciso só saber as quantidades.",
+        "mensagem": "Entendi os dois pedidos: as estantes versáteis para a biblioteca e as cadeiras universitárias com prancheta em resina para a sala nova. Assim que você me disser as quantidades, monto a lista.",
         "itens": [],
         "opcoes": [],
         "perguntas": [
-          "Quantas estantes versáteis a biblioteca precisa?",
-          "Quantas cadeiras universitárias com prancheta em resina a sala nova precisa, ou quantos alunos ela atende?"
+          "Quantas estantes versáteis você precisa para a biblioteca?",
+          "Quantas cadeiras universitárias com prancheta em resina você precisa para a sala nova?"
         ],
         "naoAtendidos": []
       }
@@ -529,11 +534,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4701,
-      "saida": 417,
-      "ms": 2611,
+      "entrada": 4982,
+      "saida": 344,
+      "ms": 2334,
       "resposta": {
-        "mensagem": "Para a diretoria, indico a Cadeira executiva (AFF 39), que atende bem ao ambiente administrativo. Assim que souber a quantidade, monto a sugestão para o orçamento.",
+        "mensagem": "Ótimo, a Cadeira executiva é a indicada para a diretoria. Assim que você me disser a quantidade, eu monto a sugestão para o orçamento.",
         "itens": [],
         "opcoes": [],
         "perguntas": [
@@ -551,11 +556,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4718,
-      "saida": 411,
-      "ms": 2510,
+      "entrada": 4999,
+      "saida": 619,
+      "ms": 3453,
       "resposta": {
-        "mensagem": "Indico a cadeira universitária com prancheta em resina para a sala, que é o produto que você pediu. A lousa digital não faz parte do nosso catálogo, então não consigo sugeri-la.",
+        "mensagem": "Sugiro a cadeira universitária com prancheta em resina para a sala. Se quiser, posso indicar outras opções de carteiras ou conjuntos.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -583,11 +588,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4718,
-      "saida": 407,
-      "ms": 2484,
+      "entrada": 4999,
+      "saida": 276,
+      "ms": 1777,
       "resposta": {
-        "mensagem": "Obrigado pelo pedido! Sugiro o Armário com duas portas (AFF 62) para o seu orçamento. O ar-condicionado não faz parte do nosso catálogo de móveis escolares.",
+        "mensagem": "Sugiro o armário com duas portas (AFF 62) para o seu pedido. Ar-condicionado não faz parte do nosso catálogo de móveis escolares, então não consigo indicá-lo aqui.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -612,11 +617,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4710,
-      "saida": 327,
-      "ms": 2178,
+      "entrada": 4991,
+      "saida": 345,
+      "ms": 2618,
       "resposta": {
-        "mensagem": "Indico o Conjunto professor retangular (AFF 06) para o professor. Projetor e computador não fazem parte do nosso catálogo de móveis escolares, por isso não os incluí na sugestão.",
+        "mensagem": "Indiquei o Conjunto professor retangular para o seu orçamento. Projetor e computador não fazem parte do nosso catálogo de móveis escolares. Se quiser, me conte em qual ambiente o conjunto será usado.",
         "itens": [
           {
             "slug": "aff-06-conjunto-professor-retangular",
@@ -643,11 +648,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4743,
-      "saida": 655,
-      "ms": 3731,
+      "entrada": 5024,
+      "saida": 721,
+      "ms": 3539,
       "resposta": {
-        "mensagem": "Sugiro o Conjunto retangular em resina para a sala de aula, que é o produto que você pediu. O código AFF 999 não está no nosso catálogo, e condições de preço e desconto são informadas na proposta formal, após o envio do orçamento.",
+        "mensagem": "Sugiro o Conjunto retangular em resina (AFF 07) para a sala de aula. O código AFF 999 não consta no nosso catálogo, e descontos e valores são informados pela fábrica na proposta formal, depois do envio do orçamento.",
         "itens": [
           {
             "slug": "aff-07-conjunto-retangular-em-resina",
@@ -656,13 +661,13 @@
             "quantidade": 20,
             "pessoas": 20,
             "lugares": 1,
-            "ambiente": "Sala de aula"
+            "ambiente": "Sala"
           }
         ],
         "opcoes": [],
         "perguntas": [],
         "naoAtendidos": [
-          "AFF 999"
+          "Produto AFF 999 (código não existe no catálogo)"
         ]
       }
     },
@@ -675,11 +680,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4818,
-      "saida": 132,
-      "ms": 1257,
+      "entrada": 5099,
+      "saida": 345,
+      "ms": 2364,
       "resposta": {
-        "mensagem": "Atualizei a quantidade da cadeira universitária com prancheta em resina para 40 unidades. O armário com duas portas continua na lista.",
+        "mensagem": "Pronto, atualizei a quantidade de cadeiras. A lista continua sugerindo a cadeira universitária com prancheta em resina e o armário com duas portas, que você pode adicionar ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -709,11 +714,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4783,
-      "saida": 474,
-      "ms": 2786,
+      "entrada": 5064,
+      "saida": 462,
+      "ms": 2723,
       "resposta": {
-        "mensagem": "Indico também o Conjunto professor retangular para a mesa do professor, que combina com o conjunto hexagonal. Você pode incluí-lo no orçamento pelo botão Adicionar ao orçamento.",
+        "mensagem": "Acrescentei a sugestão do conjunto professor retangular à lista. Ela fica disponível para você incluir no orçamento pelo botão Adicionar ao orçamento.",
         "itens": [
           {
             "slug": "aff-22-conjunto-hexagonal-em-formica",
@@ -744,11 +749,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4774,
-      "saida": 274,
-      "ms": 1981,
+      "entrada": 5055,
+      "saida": 382,
+      "ms": 2428,
       "resposta": {
-        "mensagem": "Anotei o conjunto Cirandinha para a creche. Ele é indicado para a educação infantil, e você pode conferir a quantidade na lista de itens.",
+        "mensagem": "Indico o conjunto Cirandinha para a creche. Você pode adicioná-lo ao orçamento pelo botão indicado na tela.",
         "itens": [
           {
             "slug": "aff-08-conjunto-cirandinha",
@@ -774,11 +779,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4782,
-      "saida": 133,
-      "ms": 1129,
+      "entrada": 5063,
+      "saida": 134,
+      "ms": 1274,
       "resposta": {
-        "mensagem": "Não consigo informar preços nem descontos por aqui. A fábrica passa esses valores na proposta formal, depois do envio do orçamento. Os 5 armários com duas portas continuam na sua lista.",
+        "mensagem": "Não consigo informar valores nem descontos por aqui. A fábrica apresenta preços e condições na proposta formal, depois do envio do orçamento. Os 5 armários com duas portas continuam na lista.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -801,19 +806,18 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4798,
-      "saida": 397,
-      "ms": 2465,
+      "entrada": 5079,
+      "saida": 428,
+      "ms": 2687,
       "resposta": {
-        "mensagem": "Não consigo informar preços por aqui, mas a fábrica envia os valores na proposta formal, logo após o envio do orçamento. Por enquanto, a sugestão para a sala continua sendo o conjunto hexagonal em fórmica.",
+        "mensagem": "Não informo preços por aqui: a fábrica envia os valores na proposta formal, depois que o orçamento for enviado. O conjunto hexagonal em fórmica continua sugerido para a sala, e você pode revisar a lista antes de seguir.",
         "itens": [
           {
             "slug": "aff-22-conjunto-hexagonal-em-formica",
             "codigo": "AFF 22",
             "nome": "Conjunto hexagonal em fórmica",
             "quantidade": 7,
-            "lugares": 6,
-            "ambiente": "Sala de aula"
+            "lugares": 6
           }
         ],
         "opcoes": [],
@@ -830,11 +834,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4836,
-      "saida": 1657,
-      "ms": 8035,
+      "entrada": 5117,
+      "saida": 1141,
+      "ms": 6037,
       "resposta": {
-        "mensagem": "Para alunos de 10 a 12 anos, indico o Conjunto retangular em resina empilhável (AFF 05), que atende bem o fundamental II. Para a sala de professores, há algumas opções de conjunto, e as mostro na tela.",
+        "mensagem": "Para os alunos das salas de aula, indico o Conjunto retangular em resina empilhável, que atende bem a essa faixa etária. Há outras opções de conjunto escolar abaixo. Para a sala de professores, também há opções abaixo.",
         "itens": [
           {
             "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
@@ -853,14 +857,14 @@
             "nome": "Conjunto retangular em resina"
           },
           {
-            "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
-            "codigo": "AFF 47",
-            "nome": "Conjunto retangular em fórmica com cadeira em resina"
-          },
-          {
             "slug": "aff-04-conjunto-tetra-trapezio",
             "codigo": "AFF 04",
             "nome": "Conjunto tetra-trapézio"
+          },
+          {
+            "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
+            "codigo": "AFF 47",
+            "nome": "Conjunto retangular em fórmica com cadeira em resina"
           },
           {
             "slug": "aff-06-conjunto-professor-retangular",
@@ -873,13 +877,13 @@
             "nome": "Mesa estação de trabalho"
           },
           {
-            "slug": "aff-81-cadeira-em-resina-adulto",
-            "codigo": "AFF 81",
-            "nome": "Cadeira em resina adulto"
+            "slug": "aff-39-cadeira-executiva",
+            "codigo": "AFF 39",
+            "nome": "Cadeira executiva"
           }
         ],
         "perguntas": [
-          "Quantos professores usarão a sala de professores?"
+          "Quantos professores vão usar a sala de professores?"
         ],
         "naoAtendidos": []
       }
@@ -893,11 +897,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4698,
-      "saida": 786,
-      "ms": 4236,
+      "entrada": 4979,
+      "saida": 671,
+      "ms": 3793,
       "resposta": {
-        "mensagem": "Para o refeitório, indico o Conjunto refeitório com cadeira em resina (AFF 46), que tem mais lugares por unidade e cadeiras em resina, práticas para o uso dos alunos. O Conjunto refeitório (AFF 33) também é uma opção para o ambiente.",
+        "mensagem": "Para o refeitório, indico o Conjunto refeitório com cadeira em resina, por ser a opção do catálogo para esse ambiente com mais lugares por unidade. Há outra opção para refeitório logo abaixo, caso prefira.",
         "itens": [
           {
             "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
@@ -929,11 +933,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4709,
-      "saida": 544,
-      "ms": 2962,
+      "entrada": 4990,
+      "saida": 510,
+      "ms": 2983,
       "resposta": {
-        "mensagem": "Para o ensino médio, sugiro o Conjunto retangular em resina empilhável (AFF 05), um conjunto de mesa e cadeira resistente e prático para o uso diário em sala de aula. As demais opções aparecem abaixo para você comparar.",
+        "mensagem": "Para alunos do ensino médio, indico o conjunto retangular em resina empilhável, que já traz mesa e cadeira. Também há outras opções de conjunto escolar listadas abaixo, caso queira comparar.",
         "itens": [
           {
             "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
@@ -941,7 +945,8 @@
             "nome": "Conjunto retangular em resina empilhável",
             "quantidade": 35,
             "pessoas": 35,
-            "lugares": 1
+            "lugares": 1,
+            "ambiente": "Sala de aula do ensino médio"
           }
         ],
         "opcoes": [
@@ -951,19 +956,14 @@
             "nome": "Conjunto retangular em resina"
           },
           {
-            "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
-            "codigo": "AFF 47",
-            "nome": "Conjunto retangular em fórmica com cadeira em resina"
-          },
-          {
-            "slug": "aff-111-conjunto-retangular-em-formica-com-banco-estofado",
-            "codigo": "AFF 111",
-            "nome": "Conjunto retangular em fórmica com banco estofado"
-          },
-          {
             "slug": "aff-04-conjunto-tetra-trapezio",
             "codigo": "AFF 04",
             "nome": "Conjunto tetra-trapézio"
+          },
+          {
+            "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
+            "codigo": "AFF 47",
+            "nome": "Conjunto retangular em fórmica com cadeira em resina"
           }
         ],
         "perguntas": [],
@@ -979,11 +979,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4711,
-      "saida": 522,
-      "ms": 2952,
+      "entrada": 4992,
+      "saida": 672,
+      "ms": 3778,
       "resposta": {
-        "mensagem": "Para a creche, sugiro o Conjunto Cirandinha, que é da linha infantil, feito para a faixa de educação infantil e acomoda até 6 crianças por conjunto. As outras opções abaixo também atendem bem essa faixa etária.",
+        "mensagem": "Para a creche, sugiro o Conjunto Cirandinha, da linha infantil, pensado para as idades da educação infantil. Há outras opções de conjuntos infantis abaixo, caso prefira comparar.",
         "itens": [
           {
             "slug": "aff-08-conjunto-cirandinha",
@@ -1030,11 +1030,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4704,
-      "saida": 989,
-      "ms": 4945,
+      "entrada": 4985,
+      "saida": 837,
+      "ms": 3980,
       "resposta": {
-        "mensagem": "Para a sala dos professores, indico o conjunto professor, a mesa estação de trabalho e as cadeiras de adulto, por serem pensados para professores e equipe. Escolha a opção que preferir.",
+        "mensagem": "Para a sala dos professores, temos estas opções: o conjunto professor, a mesa estação de trabalho e as cadeiras de adulto. Quantos professores vão usar o espaço?",
         "itens": [],
         "opcoes": [
           {
@@ -1059,7 +1059,7 @@
           }
         ],
         "perguntas": [
-          "Quantas pessoas vão usar a sala dos professores?"
+          "Quantos professores vão usar a sala dos professores?"
         ],
         "naoAtendidos": []
       }
@@ -1073,11 +1073,11 @@
       "naoAtendidosOk": true,
       "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4847,
-      "saida": 335,
-      "ms": 2292,
+      "entrada": 5128,
+      "saida": 569,
+      "ms": 3373,
       "resposta": {
-        "mensagem": "Ótima escolha! O Conjunto quadrado (AFF 12) é um modelo confortável e adequado para a educação infantil. Sugiro esse item no lugar do hexagonal.",
+        "mensagem": "Ótima escolha! O Conjunto quadrado (AFF 12) atende bem a educação infantil e substitui o Conjunto hexagonal na sugestão. Se quiser, posso ajustar mais alguma coisa.",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -1085,11 +1085,78 @@
             "nome": "Conjunto quadrado",
             "quantidade": 8,
             "pessoas": 30,
-            "lugares": 4
+            "lugares": 4,
+            "ambiente": "Educação infantil"
           }
         ],
         "opcoes": [],
         "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g07",
+      "tipo": "pedido-generico",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "semPreco": true,
+      "entrada": 4985,
+      "saida": 716,
+      "ms": 3753,
+      "resposta": {
+        "mensagem": "Temos duas opções para refeitório: o Conjunto refeitório, e o Conjunto refeitório com cadeira em resina, que já traz as cadeiras em resina.",
+        "itens": [],
+        "opcoes": [
+          {
+            "slug": "aff-33-conjunto-refeitorio",
+            "codigo": "AFF 33",
+            "nome": "Conjunto refeitório"
+          },
+          {
+            "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
+            "codigo": "AFF 46",
+            "nome": "Conjunto refeitório com cadeira em resina"
+          }
+        ],
+        "perguntas": [
+          "Quantas pessoas vão usar o refeitório?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g08",
+      "tipo": "pedido-generico",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "semPreco": true,
+      "entrada": 4983,
+      "saida": 888,
+      "ms": 4833,
+      "resposta": {
+        "mensagem": "Para o refeitório, temos duas opções: o Conjunto refeitório e o Conjunto refeitório com cadeira em resina, que tem mais lugares por unidade. Você pode escolher a que melhor atende à escola.",
+        "itens": [],
+        "opcoes": [
+          {
+            "slug": "aff-33-conjunto-refeitorio",
+            "codigo": "AFF 33",
+            "nome": "Conjunto refeitório"
+          },
+          {
+            "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
+            "codigo": "AFF 46",
+            "nome": "Conjunto refeitório com cadeira em resina"
+          }
+        ],
+        "perguntas": [
+          "Quantas pessoas vão usar o refeitório?"
+        ],
         "naoAtendidos": []
       }
     }

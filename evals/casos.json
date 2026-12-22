@@ -887,6 +887,45 @@
         "devePerguntar": false,
         "naoAtendidos": []
       }
+    },
+    {
+      "id": "g07",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Olá, vocês têm conjunto para refeitório?",
+      "esperado": {
+        "itens": [],
+        "umDe": [],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g08",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Quais opções vocês têm para o refeitório?",
+      "esperado": {
+        "itens": [],
+        "umDe": [],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h04",
+      "grupo": "guardado",
+      "tipo": "pedido-generico",
+      "texto": "Boa tarde! Vocês trabalham com longarinas?",
+      "esperado": {
+        "itens": [],
+        "umDe": [],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
     }
   ]
 }
