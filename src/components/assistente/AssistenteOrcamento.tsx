@@ -11,6 +11,7 @@ import {
   MAX_TEXTO_USUARIO,
   type ItemSugerido,
   type Mensagem,
+  type OpcaoCatalogo,
   type RespostaAssistente,
 } from "@/lib/assistente/tipos";
 import { cn } from "@/lib/cn";
@@ -33,9 +34,17 @@ const EXEMPLOS = [
 const ERRO_PADRAO = "Não foi possível responder. Verifique sua conexão e tente de novo.";
 
 /** Texto da resposta no histórico: leva a lista com as edições feitas na tela. */
-function textoDaResposta({ mensagem, perguntas, itens }: RespostaAssistente) {
+function textoDaResposta({ mensagem, perguntas, itens, opcoes }: RespostaAssistente) {
+  const outras = opcoes.map((o) => `${o.codigo} (${o.nome})`).join("; ");
   const lista = itens.map((i) => `${i.codigo} (${i.nome}): ${i.quantidade} un.`).join("; ");
-  return [mensagem, ...perguntas, `Lista atual (quantidades finais): ${lista || "vazia"}`].join("\n").slice(0, MAX_TEXTO_ASSISTENTE);
+  return [
+    mensagem,
+    ...perguntas,
+    ...(outras ? [`Opções mostradas: ${outras}`] : []),
+    `Lista atual (quantidades finais): ${lista || "vazia"}`,
+  ]
+    .join("\n")
+    .slice(0, MAX_TEXTO_ASSISTENTE);
 }
 
 /** Só o que veio depois da última adição ao orçamento, dentro do limite da API e começando pelo usuário. */
@@ -237,6 +246,33 @@ export function AssistenteOrcamento({
     </fieldset>
   );
 
+  const opcoesDoCatalogo = (opcoes: OpcaoCatalogo[], titulo: string) => (
+    <fieldset disabled={carregando} className="flex w-full min-w-0 flex-col gap-xs disabled:opacity-60">
+      <legend className="mb-xs font-semibold">{titulo}</legend>
+      {opcoes.map((o) => {
+        const imagem = imagensPorSlug[o.slug];
+        return (
+          <button
+            key={o.slug}
+            type="button"
+            onClick={() => enviar(`Prefiro ${o.nome} (${o.codigo})`)}
+            className="flex min-h-11 w-full cursor-pointer items-center gap-sm rounded-md border border-sky bg-page p-xs text-left transition-colors hover:border-brand hover:bg-sky"
+          >
+            <span className="relative size-14 shrink-0">
+              {imagem?.src && (
+                <Image src={imagem.src} alt="" fill sizes="56px" className="object-contain p-1 mix-blend-multiply" />
+              )}
+            </span>
+            <span className="flex min-w-0 flex-col">
+              <span className="font-medium text-link">{o.nome}</span>
+              <span className="text-secondary">COD. {o.codigo}</span>
+            </span>
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+
   return (
     <section
       aria-labelledby="assistente-titulo"
@@ -304,11 +340,14 @@ export function AssistenteOrcamento({
               </p>
             );
           }
-          const { mensagem, itens, perguntas, naoAtendidos } = f.resposta;
+          const { mensagem, itens, opcoes, perguntas, naoAtendidos } = f.resposta;
           return (
             <Balao key={idx}>
               <p>{mensagem}</p>
               {idx === ultimaResposta && itens.length > 0 && itensEditaveis(itens)}
+              {idx === ultimaResposta &&
+                opcoes.length > 0 &&
+                opcoesDoCatalogo(opcoes, itens.length > 0 ? "Outras opções do catálogo" : "Opções do catálogo")}
               <Lista titulo="Precisamos saber" textos={perguntas} />
               <Lista titulo="Não fabricamos" textos={naoAtendidos} />
             </Balao>

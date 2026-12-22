@@ -13,10 +13,11 @@ const ARMARIO = { slug: "aff-62-armario-com-duas-portas", codigo: "AFF 62", nome
 const TURNO_1 = {
   mensagem: "Ótima escolha para trabalho em grupo.",
   itens: [HEXAGONAL],
+  opcoes: [],
   perguntas: ["Quantos armários você precisa?"],
   naoAtendidos: ["Quadro branco"],
 };
-const TURNO_2 = { mensagem: "Incluí os armários.", itens: [HEXAGONAL, ARMARIO], perguntas: [], naoAtendidos: [] };
+const TURNO_2 = { mensagem: "Incluí os armários.", itens: [HEXAGONAL, ARMARIO], opcoes: [], perguntas: [], naoAtendidos: [] };
 
 type Resposta = { status?: number; corpo: unknown };
 
@@ -89,6 +90,17 @@ test.describe("assistente de orçamento", () => {
     await page.getByRole("button", { name: "Nova conversa" }).click();
     await expect(conversa(page).getByText("Agora outra sala")).toHaveCount(0);
     await expect(conversa(page).getByRole("button", { name: "Refeitório para 120 alunos" })).toBeVisible();
+  });
+
+  test("mostra opções do catálogo e troca ao clicar", async ({ page }) => {
+    const redondo = { slug: "aff-12-r-conjunto-redondo", codigo: "AFF 12 R", nome: "Conjunto redondo" };
+    const enviados = await simularApi(page, [{ corpo: { ...TURNO_1, perguntas: [], opcoes: [redondo] } }, { corpo: TURNO_2 }]);
+    await page.goto("/orcamento");
+    await enviar(page, "Mesas para 30 crianças");
+    await conversa(page).getByRole("button", { name: /Conjunto redondo/ }).click();
+    await expect(conversa(page).getByText("Incluí os armários.")).toBeVisible();
+    expect(enviados[1].mensagens[1].texto).toContain("Opções mostradas: AFF 12 R (Conjunto redondo)");
+    expect(enviados[1].mensagens[2].texto).toBe("Prefiro Conjunto redondo (AFF 12 R)");
   });
 
   test("exemplo clicável envia direto", async ({ page }) => {

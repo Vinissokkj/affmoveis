@@ -53,24 +53,25 @@ flowchart LR
 | Entender o pedido e escolher os modelos | IA | O texto é livre e cada escola escreve de um jeito |
 | Calcular a quantidade | Código: `Math.ceil(pessoas / lugares)` | A conta é exata e coberta por testes |
 | Conferir se o produto existe | Código | Um código fora do catálogo nunca vira item |
-| Decidir o que pedir | Pessoa | Toda sugestão pode ser editada ou removida antes de entrar na lista |
+| Decidir o que pedir | Pessoa | O assistente indica um modelo e mostra outras opções do catálogo. Toda sugestão pode ser editada ou removida antes de entrar na lista |
 
 O assistente não informa preço, frete nem prazo: isso vem na proposta da fábrica.
 
 ### Avaliação
 
-O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples, vários ambientes, informação faltando, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Dez casos ficam separados dos usados no ajuste do prompt.
+O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples e genéricos (em que vale mais de um produto), vários ambientes, informação faltando, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Treze casos ficam separados dos usados no ajuste do prompt.
 
 Rodada de 22/12/2026:
 
 | | Haiku 5.5, casos de ajuste | Haiku 5.5, casos separados | Opus 5.6, casos separados |
 |---|---|---|---|
-| Casos | 25 | 10 | 10 |
+| Casos | 31 | 13 | 13 |
 | Itens certos (produto e quantidade) | 100% | 100% | 100% |
 | Produtos inventados | 0 | 0 | 0 |
 | Perguntou só quando devia | 100% | 100% | 100% |
 | Identificou o que a fábrica não vende | 100% | 100% | 100% |
-| Tempo médio de resposta | 2,5 s | 2,6 s | 2,2 s |
+| Ofereceu opções em pedidos genéricos | 100% | 100% | 100% |
+| Tempo médio de resposta | 3,0 s | 2,7 s | 1,8 s |
 
 O site usa o Haiku 5.5: nesta amostra ele acertou tanto quanto o Opus 5.6, que é um modelo mais caro.
 

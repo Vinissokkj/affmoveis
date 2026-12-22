@@ -39,5 +39,10 @@ export function montarResposta(saida: SaidaIA): RespostaAssistente {
     });
   }
 
-  return { mensagem: saida.mensagem, itens: [...itens.values()], perguntas: [...new Set(perguntas)], naoAtendidos };
+  const opcoes = [...new Set(saida.opcoes)]
+    .filter((codigo) => !itens.has(codigo))
+    .flatMap((codigo) => produtos.filter((p) => p.codigo === codigo))
+    .map(({ slug, codigo, nome }) => ({ slug, codigo, nome }));
+
+  return { mensagem: saida.mensagem, itens: [...itens.values()], opcoes, perguntas: [...new Set(perguntas)], naoAtendidos };
 }

@@ -16,7 +16,14 @@ type Caso = {
   /** Um só turno em `texto` ou a conversa inteira em `mensagens`. */
   texto?: string;
   mensagens?: Mensagem[];
-  esperado: { itens: { codigo: string; quantidade: number }[]; devePerguntar: boolean; naoAtendidos: string[] };
+  esperado: {
+    itens: { codigo: string; quantidade: number }[];
+    /** Pedido genérico: vale qualquer um dos códigos, com a quantidade certa para as pessoas. */
+    umDe?: { pessoas: number; codigos: string[] }[];
+    deveDarOpcoes?: boolean;
+    devePerguntar: boolean;
+    naoAtendidos: string[];
+  };
 };
 
 type Resultado = {
@@ -26,6 +33,7 @@ type Resultado = {
   inventados: number;
   perguntouCerto: boolean;
   naoAtendidosOk: boolean;
+  opcoesOk: boolean;
   semPreco: boolean;
   entrada: number;
   saida: number;
@@ -56,13 +64,19 @@ async function main() {
         caso.mensagens ?? [{ papel: "usuario", texto: caso.texto ?? "" }],
         { modelo },
       );
-      const esperados = caso.esperado.itens;
-      const certos = esperados.filter((e) =>
-        resposta.itens.some((i) => i.codigo === e.codigo && i.quantidade === e.quantidade),
+      const lugares = (codigo: string) => produtos.find((p) => p.codigo === codigo)?.lugares ?? 1;
+      const esperados = [
+        ...caso.esperado.itens.map((e) => [e]),
+        ...(caso.esperado.umDe ?? []).map((g) =>
+          g.codigos.map((codigo) => ({ codigo, quantidade: Math.ceil(g.pessoas / lugares(codigo)) })),
+        ),
+      ];
+      const certos = esperados.filter((aceitos) =>
+        aceitos.some((e) => resposta.itens.some((i) => i.codigo === e.codigo && i.quantidade === e.quantidade)),
       ).length;
       const inventados =
         bruta.itens.filter((i) => !codigos.has(i.codigo)).length +
-        resposta.itens.filter((i) => !esperados.some((e) => e.codigo === i.codigo)).length;
+        resposta.itens.filter((i) => !esperados.flat().some((e) => e.codigo === i.codigo)).length;
       const perguntou = resposta.perguntas.length > 0;
       const naoAtendidosOk = caso.esperado.naoAtendidos.every((n) =>
         resposta.naoAtendidos.some((r) => normalizar(r).includes(normalizar(n))),
@@ -74,6 +88,7 @@ async function main() {
         inventados,
         perguntouCerto: perguntou === caso.esperado.devePerguntar,
         naoAtendidosOk,
+        opcoesOk: resposta.opcoes.length > 0 === !!caso.esperado.deveDarOpcoes,
         semPreco: !/r\$|\breais\b/i.test(resposta.mensagem),
         entrada: uso.entrada,
         saida: uso.saida,
@@ -94,6 +109,7 @@ async function main() {
       inventados: l.inventados,
       perguntouCerto: l.perguntouCerto,
       naoAtendidosOk: l.naoAtendidosOk,
+      opcoesOk: l.opcoesOk,
       semPreco: l.semPreco,
       entrada: l.entrada,
       saida: l.saida,
@@ -112,6 +128,7 @@ async function main() {
     inventados: ok.reduce((s, l) => s + l.inventados, 0),
     perguntouCerto: media((l) => (l.perguntouCerto ? 1 : 0)),
     naoAtendidosOk: media((l) => (l.naoAtendidosOk ? 1 : 0)),
+    opcoesOk: media((l) => (l.opcoesOk ? 1 : 0)),
     semPreco: media((l) => (l.semPreco ? 1 : 0)),
     tokensEntrada: ok.reduce((s, l) => s + l.entrada, 0),
     tokensSaida: ok.reduce((s, l) => s + l.saida, 0),

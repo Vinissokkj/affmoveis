@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { calcularQuantidade, montarResposta } from "@/lib/assistente/calculo";
 import { esquemaPedido, esquemaSaidaIA } from "@/lib/assistente/esquema";
 
-const vazio = { mensagem: "Certo!", perguntas: [], naoAtendidos: [] };
+const vazio = { mensagem: "Certo!", opcoes: [], perguntas: [], naoAtendidos: [] };
 
 describe("calcularQuantidade", () => {
   it("arredonda para cima", () => {
@@ -25,7 +25,9 @@ describe("montarResposta", () => {
   });
 
   it("lugares 1 vira uma unidade por pessoa", () => {
-    const r = montarResposta({ ...vazio, itens: [{ codigo: "AFF 05", pessoas: 30 }] });
+    const r = montarResposta({ ...vazio, itens: [{ codigo: "AFF 05", pessoas: 30 }], opcoes: ["AFF 05", "AFF 07", "AFF 999", "AFF 07"] });
+    // Opções: sem repetir, sem o que já está na lista e sem código inventado.
+    expect(r.opcoes.map((o) => o.codigo)).toEqual(["AFF 07"]);
     expect(r.itens[0].quantidade).toBe(30);
   });
 

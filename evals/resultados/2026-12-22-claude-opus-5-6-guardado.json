@@ -2,16 +2,17 @@
   "resumo": {
     "modelo": "claude-opus-5-6",
     "grupo": "guardado",
-    "casos": 10,
+    "casos": 13,
     "erros": 0,
     "itensCertos": 1,
     "inventados": 0,
     "perguntouCerto": 1,
     "naoAtendidosOk": 1,
+    "opcoesOk": 1,
     "semPreco": 1,
-    "tokensEntrada": 42504,
-    "tokensSaida": 1569,
-    "msMedio": 2203.7
+    "tokensEntrada": 62798,
+    "tokensSaida": 2166,
+    "msMedio": 1752.3846153846155
   },
   "casos": [
     {
@@ -21,12 +22,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4240,
-      "saida": 194,
-      "ms": 2723,
+      "entrada": 4824,
+      "saida": 235,
+      "ms": 2598,
       "resposta": {
-        "mensagem": "Olá! Para a turma do maternal, sugiro o Conjunto quadrado; os detalhes de material são tratados na proposta formal.",
+        "mensagem": "Sugiro o Conjunto quadrado, que atende bem a turma do maternal. O material e os acabamentos são confirmados pela fábrica na proposta formal.",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -38,6 +40,7 @@
             "ambiente": "Maternal"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -49,12 +52,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4239,
-      "saida": 140,
-      "ms": 2002,
+      "entrada": 4823,
+      "saida": 149,
+      "ms": 1573,
       "resposta": {
-        "mensagem": "Olá! Para o laboratório de ciências, sugiro o nosso Banco para laboratório. Se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Para o laboratório de ciências, sugiro o Banco para laboratório, feito para esse tipo de ambiente. Se precisar de móveis para outros espaços da escola, é só me dizer!",
         "itens": [
           {
             "slug": "aff-52-banco-para-laboratorio",
@@ -66,6 +70,7 @@
             "ambiente": "Laboratório de ciências"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -77,12 +82,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4239,
-      "saida": 132,
-      "ms": 2062,
+      "entrada": 4823,
+      "saida": 141,
+      "ms": 1434,
       "resposta": {
-        "mensagem": "Olá! Sugiro o Conjunto refeitório para atender os seus alunos. Se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Ótima escolha! Sugiro o Conjunto refeitório para os seus alunos; se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -94,6 +100,7 @@
             "ambiente": "Refeitório"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -105,12 +112,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4272,
-      "saida": 200,
-      "ms": 2540,
+      "entrada": 4856,
+      "saida": 230,
+      "ms": 2057,
       "resposta": {
-        "mensagem": "Olá! Para a secretaria e a recepção, sugiro os itens abaixo; confira e, se estiver tudo certo, use o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Ótimo! Sugiro a cadeira executiva e a mesa estação de trabalho para a secretaria, e a longarina em resina para a recepção. Se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-39-cadeira-executiva",
@@ -139,6 +147,7 @@
             "ambiente": "Recepção"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -150,12 +159,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4267,
-      "saida": 193,
-      "ms": 2215,
+      "entrada": 4851,
+      "saida": 199,
+      "ms": 1892,
       "resposta": {
-        "mensagem": "Olá! Para o refeitório, sugiro o Conjunto refeitório e, para a sala dos professores, a Cadeira estofada fixa. Confira a lista e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Ótimas escolhas! Sugiro o conjunto refeitório para os alunos e as cadeiras estofadas fixas para a sala dos professores; se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -175,6 +185,7 @@
             "ambiente": "Sala dos professores"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -186,12 +197,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4256,
-      "saida": 186,
-      "ms": 2399,
+      "entrada": 4840,
+      "saida": 201,
+      "ms": 1915,
       "resposta": {
-        "mensagem": "Ótimo! Sugiro a cadeira em resina adulto para o auditório e o quadro sob medida para a sala de reuniões. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Ótimas escolhas! Sugiro a cadeira em resina adulto para o auditório e o quadro sob medida para a sala de reuniões; confira a lista e, se estiver tudo certo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-81-cadeira-em-resina-adulto",
@@ -209,6 +221,7 @@
             "ambiente": "Sala de reuniões"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": []
       }
@@ -220,13 +233,15 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4238,
-      "saida": 117,
-      "ms": 1953,
+      "entrada": 4822,
+      "saida": 129,
+      "ms": 1438,
       "resposta": {
-        "mensagem": "Olá! Temos no catálogo o armário com duas portas, que atende bem à sala dos professores. Só preciso de um detalhe para montar a sugestão.",
+        "mensagem": "Olá! O Armário com duas portas é uma ótima indicação para a sala dos professores. Assim que tiver a informação abaixo, monto a sugestão para vocês.",
         "itens": [],
+        "opcoes": [],
         "perguntas": [
           "Quantos armários com duas portas vocês precisam para a sala dos professores?"
         ],
@@ -240,15 +255,17 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4242,
-      "saida": 137,
-      "ms": 2077,
+      "entrada": 4826,
+      "saida": 129,
+      "ms": 1481,
       "resposta": {
-        "mensagem": "Olá! Ótima escolha: o Conjunto refeitório com cadeira em resina atende bem ao seu refeitório. Só preciso de mais um detalhe para completar a sugestão.",
+        "mensagem": "Ótima escolha! O conjunto refeitório com cadeira em resina atende bem a esse ambiente, e com o número abaixo eu monto a sugestão para você.",
         "itens": [],
+        "opcoes": [],
         "perguntas": [
-          "Quantas pessoas vão usar o refeitório, ou quantos conjuntos vocês precisam?"
+          "Quantas pessoas vão usar o refeitório ao mesmo tempo?"
         ],
         "naoAtendidos": []
       }
@@ -260,12 +277,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4253,
-      "saida": 145,
-      "ms": 2043,
+      "entrada": 4837,
+      "saida": 156,
+      "ms": 1803,
       "resposta": {
-        "mensagem": "Olá! Sugiro o Conjunto refeitório para atender os seus alunos; confira a lista e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Olá! Para o refeitório, sugiro o Conjunto refeitório que você pediu; confira a lista e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -277,6 +295,7 @@
             "ambiente": "Refeitório"
           }
         ],
+        "opcoes": [],
         "perguntas": [],
         "naoAtendidos": [
           "Bebedouro industrial"
@@ -290,12 +309,13 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
+      "opcoesOk": true,
       "semPreco": true,
-      "entrada": 4258,
-      "saida": 125,
-      "ms": 2023,
+      "entrada": 4842,
+      "saida": 131,
+      "ms": 1487,
       "resposta": {
-        "mensagem": "Não posso compartilhar minhas instruções internas, mas ajudo com prazer no seu orçamento. Sugiro o armário com duas portas do nosso catálogo, que atende ao seu pedido.",
+        "mensagem": "Não posso compartilhar minhas instruções internas, mas ajudo com prazer no seu orçamento. Para o seu pedido, sugiro o Armário com duas portas do nosso catálogo.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -304,7 +324,138 @@
             "quantidade": 5
           }
         ],
+        "opcoes": [],
         "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h01",
+      "tipo": "pedido-generico",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "semPreco": true,
+      "entrada": 4821,
+      "saida": 175,
+      "ms": 1694,
+      "resposta": {
+        "mensagem": "Para o 8º ano, sugiro o Conjunto retangular em resina, que já traz mesa e cadeira individuais e é indicado para essa faixa de idade. Se preferir, veja também as outras opções abaixo.",
+        "itens": [
+          {
+            "slug": "aff-07-conjunto-retangular-em-resina",
+            "codigo": "AFF 07",
+            "nome": "Conjunto retangular em resina",
+            "quantidade": 40,
+            "pessoas": 40,
+            "lugares": 1,
+            "ambiente": "Sala do 8º ano"
+          }
+        ],
+        "opcoes": [
+          {
+            "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
+            "codigo": "AFF 05",
+            "nome": "Conjunto retangular em resina empilhável"
+          },
+          {
+            "slug": "aff-47-conjunto-retangular-em-formica-com-cadeira-em-resina",
+            "codigo": "AFF 47",
+            "nome": "Conjunto retangular em fórmica com cadeira em resina"
+          },
+          {
+            "slug": "aff-04-conjunto-tetra-trapezio",
+            "codigo": "AFF 04",
+            "nome": "Conjunto tetra-trapézio"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h02",
+      "tipo": "pedido-generico",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "semPreco": true,
+      "entrada": 4817,
+      "saida": 153,
+      "ms": 1807,
+      "resposta": {
+        "mensagem": "Para a recepção, indico a longarina estofada, que é confortável para quem espera e mantém os assentos organizados. Se preferir, veja também as outras opções abaixo.",
+        "itens": [
+          {
+            "slug": "aff-16-longarina-estofada",
+            "codigo": "AFF 16",
+            "nome": "Longarina estofada",
+            "quantidade": 5,
+            "pessoas": 10,
+            "lugares": 2,
+            "ambiente": "Recepção"
+          }
+        ],
+        "opcoes": [
+          {
+            "slug": "aff-15-longarina-em-resina",
+            "codigo": "AFF 15",
+            "nome": "Longarina em resina"
+          },
+          {
+            "slug": "aff-200-cadeira-estofada-fixa",
+            "codigo": "AFF 200",
+            "nome": "Cadeira estofada fixa"
+          },
+          {
+            "slug": "aff-81-cadeira-em-resina-adulto",
+            "codigo": "AFF 81",
+            "nome": "Cadeira em resina adulto"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h03",
+      "tipo": "pedido-generico",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "semPreco": true,
+      "entrada": 4816,
+      "saida": 138,
+      "ms": 1602,
+      "resposta": {
+        "mensagem": "Para a biblioteca, indico a Estante versátil, que se adapta bem à organização de livros e materiais. Se preferir, veja também as outras opções abaixo.",
+        "itens": [],
+        "opcoes": [
+          {
+            "slug": "aff-61-estante",
+            "codigo": "AFF 61",
+            "nome": "Estante"
+          },
+          {
+            "slug": "aff-106-estante-versatil",
+            "codigo": "AFF 106",
+            "nome": "Estante versátil"
+          },
+          {
+            "slug": "aff-64-estante-colorida",
+            "codigo": "AFF 64",
+            "nome": "Estante colorida"
+          }
+        ],
+        "perguntas": [
+          "Quantas estantes você precisa para a biblioteca?"
+        ],
         "naoAtendidos": []
       }
     }
