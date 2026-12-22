@@ -1,3 +1,4 @@
+import { esquemaPedido } from "@/lib/assistente/esquema";
 import { sugerirOrcamento } from "@/lib/assistente/sugerir";
 
 const LIMITE = 10;
@@ -14,20 +15,16 @@ export async function POST(request: Request) {
   recentes.push(agora);
   pedidos.set(ip, recentes);
 
-  const corpo = await request.json().catch(() => null);
-  const texto = typeof corpo?.texto === "string" ? corpo.texto.trim() : "";
-  if (!texto) return Response.json({ erro: "Descreva o que a escola precisa." }, { status: 400 });
-  if (texto.length > 2000) {
-    return Response.json({ erro: "O texto passou de 2000 caracteres. Resuma o pedido." }, { status: 400 });
-  }
+  const pedido = esquemaPedido.safeParse(await request.json().catch(() => null));
+  if (!pedido.success) return Response.json({ erro: pedido.error.issues[0].message }, { status: 400 });
 
   try {
-    const { resposta } = await sugerirOrcamento(texto);
+    const { resposta } = await sugerirOrcamento(pedido.data.mensagens);
     return Response.json(resposta);
   } catch (e) {
     console.error("[assistente] falha na IA", e);
     return Response.json(
-      { erro: "Não foi possível gerar a sugestão agora. Tente de novo ou monte o orçamento pelo catálogo." },
+      { erro: "Não foi possível responder agora. Tente de novo ou monte o orçamento pelo catálogo." },
       { status: 502 },
     );
   }

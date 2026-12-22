@@ -1,109 +1,163 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const RESPOSTA = {
-  itens: [
-    {
-      slug: "aff-22-conjunto-hexagonal-em-formica",
-      codigo: "AFF 22",
-      nome: "Conjunto hexagonal em fórmica",
-      quantidade: 5,
-      pessoas: 30,
-      lugares: 6,
-    },
-    { slug: "aff-62-armario-com-duas-portas", codigo: "AFF 62", nome: "Armário com duas portas", quantidade: 2 },
-  ],
-  perguntas: ["Qual a faixa etária dos alunos?"],
+const HEXAGONAL = {
+  slug: "aff-22-conjunto-hexagonal-em-formica",
+  codigo: "AFF 22",
+  nome: "Conjunto hexagonal em fórmica",
+  quantidade: 5,
+  pessoas: 30,
+  lugares: 6,
+};
+const ARMARIO = { slug: "aff-62-armario-com-duas-portas", codigo: "AFF 62", nome: "Armário com duas portas", quantidade: 2 };
+
+const TURNO_1 = {
+  mensagem: "Ótima escolha para trabalho em grupo.",
+  itens: [HEXAGONAL],
+  perguntas: ["Quantos armários você precisa?"],
   naoAtendidos: ["Quadro branco"],
 };
+const TURNO_2 = { mensagem: "Incluí os armários.", itens: [HEXAGONAL, ARMARIO], perguntas: [], naoAtendidos: [] };
 
-const TEXTO = "Uma sala com 30 crianças, mesas em grupo e dois armários. Também um quadro branco.";
+type Resposta = { status?: number; corpo: unknown };
 
-// A API é simulada: o teste não depende do serviço de IA.
-async function simularApi(page: Page, status = 200, corpo: unknown = RESPOSTA) {
-  await page.route("**/api/assistente", (rota) =>
-    rota.fulfill({ status, contentType: "application/json", body: JSON.stringify(corpo) }),
-  );
+// A API é simulada: o teste não depende do serviço de IA. Devolve as respostas em ordem e guarda o que foi enviado.
+async function simularApi(page: Page, respostas: Resposta[]) {
+  const enviados: { mensagens: { papel: string; texto: string }[] }[] = [];
+  await page.route("**/api/assistente", (rota) => {
+    enviados.push(rota.request().postDataJSON());
+    const { status = 200, corpo } = respostas[enviados.length - 1];
+    return rota.fulfill({ status, contentType: "application/json", body: JSON.stringify(corpo) });
+  });
+  return enviados;
+}
+
+const campo = (page: Page) => page.getByLabel("Sua mensagem");
+const conversa = (page: Page) => page.getByRole("log", { name: "Conversa com o assistente" });
+const resumo = (page: Page) => page.getByRole("complementary", { name: "Resumo dos itens do orçamento" });
+
+async function enviar(page: Page, texto: string) {
+  await campo(page).fill(texto);
+  await page.getByRole("button", { name: "Enviar", exact: true }).click();
 }
 
 test.describe("assistente de orçamento", () => {
-  test("sugere itens, permite editar e adiciona ao orçamento", async ({ page }) => {
-    await simularApi(page);
+  test("conversa em dois turnos, edita, adiciona e recomeça o histórico", async ({ page }) => {
+    const enviados = await simularApi(page, [{ corpo: TURNO_1 }, { corpo: TURNO_2 }, { corpo: TURNO_1 }]);
     await page.goto("/orcamento");
 
-    await page.getByLabel("O que você precisa mobiliar").fill(TEXTO);
-    await expect(page.getByText(`${TEXTO.length}/2000 caracteres`)).toBeVisible();
-    await page.getByRole("button", { name: "Sugerir itens" }).click();
+    await enviar(page, "Sala com 30 crianças, mesas em grupo, armários e quadro branco");
+    await expect(conversa(page).getByText("para 30 pessoas, 6 por unidade")).toBeVisible();
+    await expect(conversa(page).getByText("Quantos armários você precisa?")).toBeVisible();
+    await expect(conversa(page).getByText("Quadro branco", { exact: true })).toBeVisible();
+    await expect(campo(page)).toBeFocused();
 
-    const assistente = page.getByRole("region", { name: "Descreva o que sua escola precisa" });
-    await expect(assistente.getByText("Conjunto hexagonal em fórmica")).toBeVisible();
-    await expect(assistente.getByText("para 30 pessoas, 6 por unidade")).toBeVisible();
-    await expect(assistente.getByText("Armário com duas portas")).toBeVisible();
-    await expect(assistente.getByText("Qual a faixa etária dos alunos?")).toBeVisible();
-    await expect(assistente.getByText("Quadro branco", { exact: true })).toBeVisible();
-
-    const qtd = assistente.getByLabel("Quantidade de Conjunto hexagonal em fórmica");
+    const qtd = conversa(page).getByLabel("Quantidade de Conjunto hexagonal em fórmica");
     await qtd.fill("7");
     await qtd.blur();
-    await expect(qtd).toHaveValue("7");
+    await enviar(page, "2 armários");
+    await expect(conversa(page).getByText("Incluí os armários.")).toBeVisible();
 
-    await assistente.getByRole("button", { name: "Adicionar ao orçamento" }).click();
-    await expect(assistente.getByText("2 itens adicionados ao orçamento.")).toBeVisible();
+    expect(enviados[0]).toEqual({
+      mensagens: [{ papel: "usuario", texto: "Sala com 30 crianças, mesas em grupo, armários e quadro branco" }],
+    });
+    expect(enviados[1]).toEqual({
+      mensagens: [
+        enviados[0].mensagens[0],
+        {
+          papel: "assistente",
+          texto:
+            "Ótima escolha para trabalho em grupo.\nQuantos armários você precisa?\nLista atual (quantidades finais): AFF 22 (Conjunto hexagonal em fórmica): 7 un.",
+        },
+        { papel: "usuario", texto: "2 armários" },
+      ],
+    });
 
-    const resumo = page.getByRole("complementary", { name: "Resumo dos itens do orçamento" });
-    await expect(resumo.getByLabel("Quantidade de Conjunto hexagonal em fórmica")).toHaveValue("7");
-    await expect(resumo.getByLabel("Quantidade de Armário com duas portas")).toHaveValue("2");
+    // Só a resposta mais recente tem itens editáveis.
+    await expect(qtd).toHaveCount(1);
+    await qtd.fill("8");
+    await qtd.blur();
+    await conversa(page).getByRole("button", { name: "Adicionar ao orçamento" }).click();
+    await expect(conversa(page).getByText("2 itens adicionados ao orçamento.")).toBeVisible();
+    await expect(conversa(page).getByRole("button", { name: "Adicionar ao orçamento" })).toHaveCount(0);
+    await expect(resumo(page).getByLabel("Quantidade de Conjunto hexagonal em fórmica")).toHaveValue("8");
+    await expect(resumo(page).getByLabel("Quantidade de Armário com duas portas")).toHaveValue("2");
+
+    await enviar(page, "Agora outra sala");
+    await expect(conversa(page).getByRole("button", { name: "Adicionar ao orçamento" })).toBeVisible();
+    expect(enviados[2]).toEqual({ mensagens: [{ papel: "usuario", texto: "Agora outra sala" }] });
+
+    await page.getByRole("button", { name: "Nova conversa" }).click();
+    await expect(conversa(page).getByText("Agora outra sala")).toHaveCount(0);
+    await expect(conversa(page).getByRole("button", { name: "Refeitório para 120 alunos" })).toBeVisible();
+  });
+
+  test("exemplo clicável envia direto", async ({ page }) => {
+    const enviados = await simularApi(page, [{ corpo: TURNO_2 }]);
+    await page.goto("/orcamento");
+    await page.getByRole("button", { name: "Refeitório para 120 alunos" }).click();
+    await expect(conversa(page).getByText("Incluí os armários.")).toBeVisible();
+    expect(enviados[0]).toEqual({ mensagens: [{ papel: "usuario", texto: "Refeitório para 120 alunos" }] });
   });
 
   test("funciona só com o teclado", async ({ page }) => {
-    await simularApi(page);
+    const enviados = await simularApi(page, [{ corpo: TURNO_2 }]);
     await page.goto("/orcamento");
+    await expect(campo(page)).toBeVisible();
+    await expect(campo(page)).not.toBeFocused();
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
-    const campo = page.getByLabel("O que você precisa mobiliar");
-    await campo.focus();
-    await page.keyboard.type(TEXTO);
-    // Tab passa pelo link de privacidade e chega ao botão de envio.
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Tab");
-    await expect(page.getByRole("button", { name: "Sugerir itens" })).toBeFocused();
+    await campo(page).focus();
+    await page.keyboard.type("Uma sala");
+    await page.keyboard.press("Shift+Enter");
+    await page.keyboard.type("com 30 crianças");
     await page.keyboard.press("Enter");
 
     const remover = page.getByRole("button", { name: "Remover Armário com duas portas da sugestão" });
     await expect(remover).toBeVisible();
+    expect(enviados[0].mensagens[0].texto).toBe("Uma sala\ncom 30 crianças");
+    await expect(campo(page)).toBeFocused();
+    await expect(campo(page)).toHaveValue("");
+
     await remover.focus();
     await page.keyboard.press("Enter");
     await expect(remover).toHaveCount(0);
 
-    const adicionar = page.getByRole("button", { name: "Adicionar ao orçamento" });
-    await adicionar.focus();
+    await conversa(page).getByRole("button", { name: "Adicionar ao orçamento" }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByText("1 item adicionado ao orçamento.")).toBeVisible();
-
-    const resumo = page.getByRole("complementary", { name: "Resumo dos itens do orçamento" });
-    await expect(resumo.getByLabel("Quantidade de Conjunto hexagonal em fórmica")).toHaveValue("5");
+    await expect(resumo(page).getByLabel("Quantidade de Conjunto hexagonal em fórmica")).toHaveValue("5");
   });
 
   test("cabe na tela do celular", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 740 });
-    await simularApi(page);
+    await simularApi(page, [{ corpo: { ...TURNO_2, perguntas: TURNO_1.perguntas, naoAtendidos: TURNO_1.naoAtendidos } }]);
     await page.goto("/orcamento");
 
-    await page.getByLabel("O que você precisa mobiliar").fill(TEXTO);
-    await page.getByRole("button", { name: "Sugerir itens" }).click();
-    await expect(page.getByRole("button", { name: "Adicionar ao orçamento" })).toBeVisible();
+    await enviar(page, "x".repeat(200));
+    await expect(conversa(page).getByRole("button", { name: "Adicionar ao orçamento" })).toBeVisible();
 
-    const larguraPagina = await page.evaluate(() => document.documentElement.scrollWidth);
-    expect(larguraPagina).toBeLessThanOrEqual(375);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    expect(await conversa(page).evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
   });
 
-  test("mostra a mensagem de erro da API", async ({ page }) => {
-    await simularApi(page, 502, { erro: "O assistente está indisponível agora. Tente de novo em instantes." });
+  test("mostra o erro da API e tenta de novo sem perder a mensagem", async ({ page }) => {
+    const erro = "O assistente está indisponível agora. Tente de novo em instantes.";
+    const enviados = await simularApi(page, [{ corpo: TURNO_1 }, { status: 502, corpo: { erro } }, { corpo: TURNO_2 }]);
     await page.goto("/orcamento");
 
-    await page.getByLabel("O que você precisa mobiliar").fill(TEXTO);
-    await page.getByRole("button", { name: "Sugerir itens" }).click();
+    await enviar(page, "Uma sala com 30 crianças");
+    await expect(conversa(page).getByText(TURNO_1.mensagem)).toBeVisible();
+    await enviar(page, "2 armários");
+    const alerta = page.getByRole("alert").filter({ hasText: erro });
+    await expect(alerta).toBeVisible();
+    await expect(conversa(page).getByText("2 armários", { exact: true })).toBeVisible();
 
-    await expect(
-      page.getByRole("alert").filter({ hasText: "O assistente está indisponível agora. Tente de novo em instantes." }),
-    ).toBeVisible();
+    // Adicionar com a mensagem pendente: a nova tentativa leva só ela.
+    await conversa(page).getByRole("button", { name: "Adicionar ao orçamento" }).click();
+    await page.getByRole("button", { name: "Tentar de novo" }).click();
+    await expect(conversa(page).getByText(TURNO_2.mensagem)).toBeVisible();
+    await expect(alerta).toHaveCount(0);
+    expect(enviados[1].mensagens).toHaveLength(3);
+    expect(enviados[2]).toEqual({ mensagens: [{ papel: "usuario", texto: "2 armários" }] });
   });
 });

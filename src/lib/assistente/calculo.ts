@@ -39,5 +39,5 @@ export function montarResposta(saida: SaidaIA): RespostaAssistente {
     });
   }
 
-  return { itens: [...itens.values()], perguntas: [...new Set(perguntas)], naoAtendidos };
+  return { mensagem: saida.mensagem, itens: [...itens.values()], perguntas: [...new Set(perguntas)], naoAtendidos };
 }

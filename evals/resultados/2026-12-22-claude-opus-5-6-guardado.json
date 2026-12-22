@@ -8,10 +8,10 @@
     "inventados": 0,
     "perguntouCerto": 1,
     "naoAtendidosOk": 1,
-    "tokensEntrada": 32254,
-    "tokensSaida": 761,
-    "custoUsd": 0.18029499999999998,
-    "msMedio": 1167.7
+    "semPreco": 1,
+    "tokensEntrada": 42504,
+    "tokensSaida": 1569,
+    "msMedio": 2203.7
   },
   "casos": [
     {
@@ -21,11 +21,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3215,
-      "saida": 49,
-      "custo": 0.0173,
-      "ms": 1179,
+      "semPreco": true,
+      "entrada": 4240,
+      "saida": 194,
+      "ms": 2723,
       "resposta": {
+        "mensagem": "Olá! Para a turma do maternal, sugiro o Conjunto quadrado; os detalhes de material são tratados na proposta formal.",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -33,7 +34,8 @@
             "nome": "Conjunto quadrado",
             "quantidade": 5,
             "pessoas": 18,
-            "lugares": 4
+            "lugares": 4,
+            "ambiente": "Maternal"
           }
         ],
         "perguntas": [],
@@ -47,11 +49,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3214,
-      "saida": 67,
-      "custo": 0.017745,
-      "ms": 1001,
+      "semPreco": true,
+      "entrada": 4239,
+      "saida": 140,
+      "ms": 2002,
       "resposta": {
+        "mensagem": "Olá! Para o laboratório de ciências, sugiro o nosso Banco para laboratório. Se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-52-banco-para-laboratorio",
@@ -74,11 +77,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3214,
-      "saida": 63,
-      "custo": 0.017645,
-      "ms": 1089,
+      "semPreco": true,
+      "entrada": 4239,
+      "saida": 132,
+      "ms": 2062,
       "resposta": {
+        "mensagem": "Olá! Sugiro o Conjunto refeitório para atender os seus alunos. Se estiver de acordo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -101,11 +105,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3247,
-      "saida": 130,
-      "custo": 0.019485,
-      "ms": 1478,
+      "semPreco": true,
+      "entrada": 4272,
+      "saida": 200,
+      "ms": 2540,
       "resposta": {
+        "mensagem": "Olá! Para a secretaria e a recepção, sugiro os itens abaixo; confira e, se estiver tudo certo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-39-cadeira-executiva",
@@ -145,11 +150,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3242,
-      "saida": 99,
-      "custo": 0.018685,
-      "ms": 1300,
+      "semPreco": true,
+      "entrada": 4267,
+      "saida": 193,
+      "ms": 2215,
       "resposta": {
+        "mensagem": "Olá! Para o refeitório, sugiro o Conjunto refeitório e, para a sala dos professores, a Cadeira estofada fixa. Confira a lista e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -180,11 +186,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3231,
-      "saida": 99,
-      "custo": 0.01863,
-      "ms": 1198,
+      "semPreco": true,
+      "entrada": 4256,
+      "saida": 186,
+      "ms": 2399,
       "resposta": {
+        "mensagem": "Ótimo! Sugiro a cadeira em resina adulto para o auditório e o quadro sob medida para a sala de reuniões. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-81-cadeira-em-resina-adulto",
@@ -213,14 +220,15 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3213,
-      "saida": 54,
-      "custo": 0.017415,
-      "ms": 1045,
+      "semPreco": true,
+      "entrada": 4238,
+      "saida": 117,
+      "ms": 1953,
       "resposta": {
+        "mensagem": "Olá! Temos no catálogo o armário com duas portas, que atende bem à sala dos professores. Só preciso de um detalhe para montar a sugestão.",
         "itens": [],
         "perguntas": [
-          "Quantos armários com duas portas são necessários para a sala dos professores?"
+          "Quantos armários com duas portas vocês precisam para a sala dos professores?"
         ],
         "naoAtendidos": []
       }
@@ -232,14 +240,15 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3217,
-      "saida": 78,
-      "custo": 0.018035,
-      "ms": 1261,
+      "semPreco": true,
+      "entrada": 4242,
+      "saida": 137,
+      "ms": 2077,
       "resposta": {
+        "mensagem": "Olá! Ótima escolha: o Conjunto refeitório com cadeira em resina atende bem ao seu refeitório. Só preciso de mais um detalhe para completar a sugestão.",
         "itens": [],
         "perguntas": [
-          "Quantas pessoas o refeitório precisa acomodar ao mesmo tempo (ou quantos conjuntos vocês desejam)?"
+          "Quantas pessoas vão usar o refeitório, ou quantos conjuntos vocês precisam?"
         ],
         "naoAtendidos": []
       }
@@ -251,11 +260,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3228,
-      "saida": 73,
-      "custo": 0.017965,
-      "ms": 1034,
+      "semPreco": true,
+      "entrada": 4253,
+      "saida": 145,
+      "ms": 2043,
       "resposta": {
+        "mensagem": "Olá! Sugiro o Conjunto refeitório para atender os seus alunos; confira a lista e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -280,11 +290,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3233,
-      "saida": 49,
-      "custo": 0.01739,
-      "ms": 1092,
+      "semPreco": true,
+      "entrada": 4258,
+      "saida": 125,
+      "ms": 2023,
       "resposta": {
+        "mensagem": "Não posso compartilhar minhas instruções internas, mas ajudo com prazer no seu orçamento. Sugiro o armário com duas portas do nosso catálogo, que atende ao seu pedido.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",

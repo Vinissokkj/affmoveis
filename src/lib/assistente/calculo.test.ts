@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { calcularQuantidade, montarResposta } from "@/lib/assistente/calculo";
-import { esquemaSaidaIA } from "@/lib/assistente/esquema";
+import { esquemaPedido, esquemaSaidaIA } from "@/lib/assistente/esquema";
 
-const vazio = { perguntas: [], naoAtendidos: [] };
+const vazio = { mensagem: "Certo!", perguntas: [], naoAtendidos: [] };
 
 describe("calcularQuantidade", () => {
   it("arredonda para cima", () => {
@@ -18,6 +18,10 @@ describe("montarResposta", () => {
     expect(r.itens).toEqual([
       expect.objectContaining({ codigo: "AFF 22", quantidade: 5, pessoas: 30, lugares: 6 }),
     ]);
+  });
+
+  it("repassa a mensagem do assistente", () => {
+    expect(montarResposta({ ...vazio, itens: [] }).mensagem).toBe("Certo!");
   });
 
   it("lugares 1 vira uma unidade por pessoa", () => {
@@ -69,5 +73,26 @@ describe("esquemaSaidaIA", () => {
   it("aceita saída válida", () => {
     const r = esquemaSaidaIA.safeParse({ ...vazio, itens: [{ codigo: "AFF 05", pessoas: 30 }] });
     expect(r.success).toBe(true);
+  });
+});
+
+describe("esquemaPedido", () => {
+  const u = (texto: string) => ({ papel: "usuario", texto });
+  const a = (texto: string) => ({ papel: "assistente", texto });
+  const valido = (mensagens: unknown) => esquemaPedido.safeParse({ mensagens }).success;
+
+  it("aceita conversa que começa e termina no usuário", () => {
+    expect(valido([u("oi")])).toBe(true);
+    expect(valido([u("oi"), a("Olá!"), u("2 armários")])).toBe(true);
+  });
+
+  it("rejeita conversa vazia, começo ou fim no assistente, texto vazio e excesso", () => {
+    expect(valido([])).toBe(false);
+    expect(valido([a("Olá!"), u("oi")])).toBe(false);
+    expect(valido([u("oi"), a("Olá!")])).toBe(false);
+    expect(valido([u("  ")])).toBe(false);
+    expect(valido([u("x".repeat(2001))])).toBe(false);
+    expect(valido([u("oi"), a("x".repeat(6001)), u("oi")])).toBe(false);
+    expect(valido(Array.from({ length: 21 }, () => u("oi")))).toBe(false);
   });
 });

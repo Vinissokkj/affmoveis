@@ -117,10 +117,11 @@ export default function PrivacidadePage() {
 
             <Bloco id="assistente" titulo="7. Assistente de orçamento">
               <p>
-                O assistente da página Meu Orçamento envia o texto que você digita à Anthropic, provedora do modelo de IA
-                Claude, somente para gerar a sugestão de itens. O site não guarda esse texto.
+                O assistente da página Meu Orçamento é uma conversa: a cada mensagem, o site envia o texto da
+                conversa e os itens sugeridos à Anthropic, provedora do modelo de IA Claude, somente para gerar a resposta. O
+                site não guarda a conversa: ela existe só na página aberta e some quando você a fecha ou recarrega.
               </p>
-              <p>Não inclua dados pessoais (nomes, CPF, telefones, e-mails) no texto do assistente.</p>
+              <p>Não inclua dados pessoais (nomes, CPF, telefones, e-mails) na conversa com o assistente.</p>
             </Bloco>
 
             <Bloco id="direitos" titulo="8. Seus direitos">

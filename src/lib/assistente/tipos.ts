@@ -9,7 +9,15 @@ export type ItemSugerido = {
   ambiente?: string;
 };
 
+export type Mensagem = { papel: "usuario" | "assistente"; texto: string };
+
+export const MAX_MENSAGENS = 20;
+export const MAX_TEXTO_USUARIO = 2000;
+export const MAX_TEXTO_ASSISTENTE = 3000;
+
+/** Cada resposta traz a lista completa e atualizada da conversa, não só o que mudou. */
 export type RespostaAssistente = {
+  mensagem: string;
   itens: ItemSugerido[];
   perguntas: string[];
   naoAtendidos: string[];
