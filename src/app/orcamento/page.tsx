@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { OrcamentoView, type SugestaoOrcamento } from "@/components/quote/OrcamentoView";
+import type { CoresProduto } from "@/components/assistente/AssistenteOrcamento";
 import type { MiniaturaProduto } from "@/components/quote/QuoteItemsTable";
 import { coresEstrutura, coresTampo, getProduto, produtos } from "@/content/products";
 
@@ -21,7 +22,13 @@ const SUGESTOES_SLUGS = [
  */
 export default function OrcamentoPage() {
   const imagensPorSlug: Record<string, MiniaturaProduto> = {};
+  // Primeira cor de cada produto, como no catálogo: o item do assistente fica igual ao adicionado pela página do produto.
+  const coresPorSlug: Record<string, CoresProduto> = {};
   for (const p of produtos) {
+    coresPorSlug[p.slug] = {
+      corEstrutura: coresEstrutura.find((c) => c.slug === p.coresEstrutura[0])?.nome,
+      corTampo: coresTampo.find((c) => c.slug === p.coresTampo[0])?.nome,
+    };
     if (p.imagem) {
       imagensPorSlug[p.slug] = { src: p.imagem.src, alt: p.imagem.alt };
     }
@@ -44,5 +51,5 @@ export default function OrcamentoPage() {
     ];
   });
 
-  return <OrcamentoView sugestoes={sugestoes} imagensPorSlug={imagensPorSlug} />;
+  return <OrcamentoView sugestoes={sugestoes} imagensPorSlug={imagensPorSlug} coresPorSlug={coresPorSlug} />;
 }

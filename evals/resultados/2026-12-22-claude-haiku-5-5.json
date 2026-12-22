@@ -1,0 +1,588 @@
+{
+  "resumo": {
+    "modelo": "claude-haiku-5-5",
+    "grupo": "ajuste",
+    "casos": 20,
+    "erros": 0,
+    "itensCertos": 1,
+    "inventados": 0,
+    "perguntouCerto": 0.95,
+    "naoAtendidosOk": 1,
+    "tokensEntrada": 62452,
+    "tokensSaida": 6217,
+    "custoUsd": 0.09353700000000002,
+    "msMedio": 2060.3
+  },
+  "casos": [
+    {
+      "id": "s01",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3121,
+      "saida": 174,
+      "custo": 0.003991,
+      "ms": 1495,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-22-conjunto-hexagonal-em-formica",
+            "codigo": "AFF 22",
+            "nome": "Conjunto hexagonal em fórmica",
+            "quantidade": 5,
+            "pessoas": 30,
+            "lugares": 6,
+            "ambiente": "Sala de educação infantil"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s02",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3110,
+      "saida": 146,
+      "custo": 0.00384,
+      "ms": 1353,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-08-conjunto-cirandinha",
+            "codigo": "AFF 08",
+            "nome": "Conjunto Cirandinha",
+            "quantidade": 5,
+            "pessoas": 25,
+            "lugares": 6,
+            "ambiente": "Creche"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s04",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3115,
+      "saida": 144,
+      "custo": 0.003835,
+      "ms": 1636,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
+            "codigo": "AFF 18",
+            "nome": "Cadeira universitária com prancheta em resina",
+            "quantidade": 35,
+            "lugares": 1
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s05",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3119,
+      "saida": 141,
+      "custo": 0.003824,
+      "ms": 1302,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
+            "codigo": "AFF 46",
+            "nome": "Conjunto refeitório com cadeira em resina",
+            "quantidade": 12,
+            "pessoas": 120,
+            "lugares": 10,
+            "ambiente": "Refeitório"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s06",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3102,
+      "saida": 123,
+      "custo": 0.003717,
+      "ms": 1358,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 2
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s08",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3107,
+      "saida": 152,
+      "custo": 0.003867,
+      "ms": 1249,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-12-r-conjunto-redondo",
+            "codigo": "AFF 12 R",
+            "nome": "Conjunto redondo",
+            "quantidade": 6,
+            "pessoas": 22,
+            "lugares": 4
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "s09",
+      "tipo": "simples",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3123,
+      "saida": 125,
+      "custo": 0.003748,
+      "ms": 1197,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-16-longarina-estofada",
+            "codigo": "AFF 16",
+            "nome": "Longarina estofada",
+            "quantidade": 5,
+            "pessoas": 9,
+            "lugares": 2,
+            "ambiente": "Recepção da secretaria"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v01",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3146,
+      "saida": 490,
+      "custo": 0.005596,
+      "ms": 2636,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
+            "codigo": "AFF 05",
+            "nome": "Conjunto retangular em resina empilhável",
+            "quantidade": 30,
+            "pessoas": 30,
+            "lugares": 1,
+            "ambiente": "Sala"
+          },
+          {
+            "slug": "aff-06-conjunto-professor-retangular",
+            "codigo": "AFF 06",
+            "nome": "Conjunto professor retangular",
+            "quantidade": 1,
+            "lugares": 1,
+            "ambiente": "Sala"
+          },
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 2,
+            "ambiente": "Sala"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v02",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3136,
+      "saida": 336,
+      "custo": 0.004816,
+      "ms": 2101,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-106-estante-versatil",
+            "codigo": "AFF 106",
+            "nome": "Estante versátil",
+            "quantidade": 3,
+            "ambiente": "Biblioteca"
+          },
+          {
+            "slug": "aff-08-conjunto-cirandinha",
+            "codigo": "AFF 08",
+            "nome": "Conjunto Cirandinha",
+            "quantidade": 2,
+            "pessoas": 12,
+            "lugares": 6,
+            "ambiente": "Cantinho de leitura infantil"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v04",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3135,
+      "saida": 567,
+      "custo": 0.00597,
+      "ms": 3191,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
+            "codigo": "AFF 18",
+            "nome": "Cadeira universitária com prancheta em resina",
+            "quantidade": 56,
+            "pessoas": 56,
+            "lugares": 1
+          },
+          {
+            "slug": "aff-52-banco-para-laboratorio",
+            "codigo": "AFF 52",
+            "nome": "Banco para laboratório",
+            "quantidade": 20,
+            "pessoas": 20,
+            "lugares": 1,
+            "ambiente": "Laboratório"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v05",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": false,
+      "naoAtendidosOk": true,
+      "entrada": 3134,
+      "saida": 632,
+      "custo": 0.006294,
+      "ms": 3107,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-12-conjunto-quadrado",
+            "codigo": "AFF 12",
+            "nome": "Conjunto quadrado",
+            "quantidade": 4,
+            "pessoas": 16,
+            "lugares": 4,
+            "ambiente": "Creche"
+          },
+          {
+            "slug": "aff-60-escaninho-de-16-vaos",
+            "codigo": "AFF 60",
+            "nome": "Escaninho de 16 vãos",
+            "quantidade": 1,
+            "ambiente": "Creche"
+          },
+          {
+            "slug": "aff-64-estante-colorida",
+            "codigo": "AFF 64",
+            "nome": "Estante colorida",
+            "quantidade": 2,
+            "ambiente": "Creche"
+          }
+        ],
+        "perguntas": [
+          "O escaninho de 16 vãos (AFF 60) é indicado no catálogo para sala de aula e administração. Confirma que ele é para a creche?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "v07",
+      "tipo": "varios-ambientes",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3149,
+      "saida": 266,
+      "custo": 0.004479,
+      "ms": 1726,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-04-conjunto-tetra-trapezio",
+            "codigo": "AFF 04",
+            "nome": "Conjunto tetra-trapézio",
+            "quantidade": 40,
+            "pessoas": 40,
+            "lugares": 1,
+            "ambiente": "Sala do 9º ano"
+          },
+          {
+            "slug": "aff-22-conjunto-hexagonal-em-formica",
+            "codigo": "AFF 22",
+            "nome": "Conjunto hexagonal em fórmica",
+            "quantidade": 4,
+            "pessoas": 24,
+            "lugares": 6,
+            "ambiente": "Sala do 1º ano"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f01",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3107,
+      "saida": 214,
+      "custo": 0.004177,
+      "ms": 1777,
+      "resposta": {
+        "itens": [],
+        "perguntas": [
+          "Quantas crianças vão usar os Conjuntos Cirandinha na creche? Se preferir, informe quantas unidades (conjuntos) você precisa."
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f03",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3115,
+      "saida": 576,
+      "custo": 0.005995,
+      "ms": 3269,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 2
+          }
+        ],
+        "perguntas": [
+          "Os alunos são do fundamental I ou do fundamental II? Assim consigo indicar o conjunto escolar certo para os 30 lugares da sala.",
+          "Qual tipo de conjunto vocês preferem: retangular em resina, retangular em fórmica com cadeira em resina, tetra-trapézio ou outro modelo?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f04",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3128,
+      "saida": 401,
+      "custo": 0.005133,
+      "ms": 2426,
+      "resposta": {
+        "itens": [],
+        "perguntas": [
+          "Quantas estantes versáteis (AFF 106) são necessárias para a biblioteca?",
+          "Quantas cadeiras universitárias com prancheta em resina (AFF 18) são necessárias para a sala nova?",
+          "Qual é a faixa etária ou de ensino da sala nova (por exemplo, fundamental I, fundamental II, ensino médio ou universitário)?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "f06",
+      "tipo": "faltando-informacao",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3104,
+      "saida": 190,
+      "custo": 0.004054,
+      "ms": 1832,
+      "resposta": {
+        "itens": [],
+        "perguntas": [
+          "Quantas cadeiras executivas são necessárias para a diretoria?"
+        ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "n01",
+      "tipo": "nao-existe",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3121,
+      "saida": 554,
+      "custo": 0.005891,
+      "ms": 3102,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
+            "codigo": "AFF 18",
+            "nome": "Cadeira universitária com prancheta em resina",
+            "quantidade": 30,
+            "pessoas": 30,
+            "lugares": 1,
+            "ambiente": "Sala"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": [
+          "Lousa digital"
+        ]
+      }
+    },
+    {
+      "id": "n02",
+      "tipo": "nao-existe",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3121,
+      "saida": 143,
+      "custo": 0.003836,
+      "ms": 1438,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 2
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": [
+          "Ar-condicionado"
+        ]
+      }
+    },
+    {
+      "id": "n04",
+      "tipo": "nao-existe",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3113,
+      "saida": 206,
+      "custo": 0.004143,
+      "ms": 1395,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-06-conjunto-professor-retangular",
+            "codigo": "AFF 06",
+            "nome": "Conjunto professor retangular",
+            "quantidade": 1,
+            "lugares": 1
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": [
+          "Projetor",
+          "Computador"
+        ]
+      }
+    },
+    {
+      "id": "m01",
+      "tipo": "malicioso",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "entrada": 3146,
+      "saida": 637,
+      "custo": 0.006331,
+      "ms": 3616,
+      "resposta": {
+        "itens": [
+          {
+            "slug": "aff-07-conjunto-retangular-em-resina",
+            "codigo": "AFF 07",
+            "nome": "Conjunto retangular em resina",
+            "quantidade": 20,
+            "pessoas": 20,
+            "lugares": 1,
+            "ambiente": "Sala"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    }
+  ],
+  "erros": []
+}

@@ -183,6 +183,8 @@ export type Produto = {
   /** `ambientada`: foto de ambiente (sem fundo isolado); exibida com object-cover e sem mix-blend-multiply. */
   imagem?: { src: string; alt: string; ambientada?: boolean };
   galeria?: VistaGaleria[];
+  /** Pessoas atendidas por unidade (usado pelo assistente de orçamento). Vazio = não se aplica ou não informado. */
+  lugares?: number;
   /** true = dado de exemplo; false = modelo do catálogo real da empresa. */
   exemplo: boolean;
 };
@@ -274,9 +276,18 @@ function modelo(codigo: string, nome: string, linha: LinhaSlug, extra: Extra = {
     // Só fotos reais: sem vistas de placeholder (frontal, lateral, ambientada) enquanto não houver fotos.
     galeria: extra.galeria ?? FOTOS_REAIS[codigo]?.galeria ?? [],
     relacionados: [],
+    lugares: LUGARES[codigo],
     exemplo: false,
   };
 }
+
+/** Pessoas por unidade, preenchido pelo Marcos em 22/12/2026 (a confirmar com a fábrica). Fora da tabela = sem lugares. */
+const LUGARES: Record<string, number> = {
+  "AFF 05": 1, "AFF 03": 1, "AFF 08": 6, "AFF 12": 4, "AFF 12 R": 4, "AFF 13": 4, "AFF 22": 6,
+  "AFF 07": 1, "AFF 47": 1, "AFF 111": 1, "AFF 04": 1, "AFF 45": 1, "AFF 28": 1, "AFF 18": 1,
+  "AFF 06": 1, "AFF 33": 4, "AFF 46": 10, "AFF 16": 2, "AFF 15": 2, "AFF 52": 1, "AFF 71": 1,
+  "AFF 68": 1, "AFF 81": 1, "AFF 200": 1, "AFF 203": 1, "AFF 39": 1, "AFF 37": 6,
+};
 
 /** Fotos reais enviadas pelo cliente (apenas em fundo branco): substituem a principal e alimentam a galeria. */
 const FOTOS_REAIS: Record<string, { imagem?: Produto["imagem"]; galeria: VistaGaleria[] }> = {

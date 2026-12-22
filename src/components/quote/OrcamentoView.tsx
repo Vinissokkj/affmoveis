@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { AssistenteOrcamento, type CoresProduto } from "@/components/assistente/AssistenteOrcamento";
 import { QuoteForm } from "@/components/quote/QuoteForm";
 import { QuoteItemsTable, type MiniaturaProduto } from "@/components/quote/QuoteItemsTable";
 import { Container } from "@/components/ui/Container";
@@ -20,6 +21,7 @@ export type SugestaoOrcamento = {
 export type OrcamentoViewProps = {
   sugestoes: SugestaoOrcamento[];
   imagensPorSlug: Record<string, MiniaturaProduto>;
+  coresPorSlug: Record<string, CoresProduto>;
 };
 
 /**
@@ -30,7 +32,7 @@ export type OrcamentoViewProps = {
  */
 const semAssinatura = () => () => {};
 
-export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps) {
+export function OrcamentoView({ sugestoes, imagensPorSlug, coresPorSlug }: OrcamentoViewProps) {
   const itens = useItensOrcamento();
   const hidratado = useSyncExternalStore(semAssinatura, () => true, () => false);
 
@@ -78,6 +80,8 @@ export function OrcamentoView({ sugestoes, imagensPorSlug }: OrcamentoViewProps)
                   </p>
                 </div>
               </div>
+
+              <AssistenteOrcamento coresPorSlug={coresPorSlug} imagensPorSlug={imagensPorSlug} />
 
               {vazio ? (
                 /* Estado sem itens: segue o exato desenho da tabela Description | Quantity da imagem Pattern */
