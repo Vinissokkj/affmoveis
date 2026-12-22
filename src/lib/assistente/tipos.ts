@@ -9,6 +9,9 @@ export type ItemSugerido = {
   ambiente?: string;
 };
 
+/** Alternativa do catálogo para a pessoa trocar ou escolher. */
+export type OpcaoCatalogo = { slug: string; codigo: string; nome: string };
+
 export type Mensagem = { papel: "usuario" | "assistente"; texto: string };
 
 export const MAX_MENSAGENS = 20;
@@ -19,6 +22,7 @@ export const MAX_TEXTO_ASSISTENTE = 3000;
 export type RespostaAssistente = {
   mensagem: string;
   itens: ItemSugerido[];
+  opcoes: OpcaoCatalogo[];
   perguntas: string[];
   naoAtendidos: string[];
 };

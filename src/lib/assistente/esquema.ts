@@ -44,6 +44,8 @@ export const esquemaSaidaIA = z.object({
       ambiente: z.string().optional(),
     }),
   ),
+  /** Códigos de outros produtos do catálogo que também servem. */
+  opcoes: z.array(z.string()),
   perguntas: z.array(z.string()),
   naoAtendidos: z.array(z.string()),
   mensagem: z.string(),

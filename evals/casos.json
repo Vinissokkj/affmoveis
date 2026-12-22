@@ -358,7 +358,7 @@
     {
       "id": "f03",
       "grupo": "ajuste",
-      "tipo": "faltando-informacao",
+      "tipo": "pedido-generico",
       "texto": "Sala para 30 alunos do fundamental e 2 armários com duas portas.",
       "esperado": {
         "itens": [
@@ -367,7 +367,25 @@
             "quantidade": 2
           }
         ],
-        "devePerguntar": true,
+        "umDe": [
+          {
+            "pessoas": 30,
+            "codigos": [
+              "AFF 05",
+              "AFF 07",
+              "AFF 47",
+              "AFF 111",
+              "AFF 04",
+              "AFF 08",
+              "AFF 12",
+              "AFF 12 R",
+              "AFF 13",
+              "AFF 22"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
         "naoAtendidos": []
       }
     },
@@ -656,6 +674,214 @@
           {
             "codigo": "AFF 22",
             "quantidade": 7
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g01",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Tenho 80 alunos de 10 a 12 anos nas salas de aula e uma sala de professores."
+        },
+        {
+          "papel": "assistente",
+          "texto": "Obrigado! Para montar a sugestão, preciso saber o tipo de móvel de cada ambiente.\nQue tipo de móvel vocês precisam para as salas de aula?\nQue tipo de móvel vocês precisam para a sala de professores?\nLista atual (quantidades finais): vazia"
+        },
+        {
+          "papel": "usuario",
+          "texto": "cadeiras e mesas"
+        }
+      ],
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 80,
+            "codigos": [
+              "AFF 05",
+              "AFF 07",
+              "AFF 47",
+              "AFF 111",
+              "AFF 04"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g02",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Refeitório para 120 alunos.",
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 120,
+            "codigos": [
+              "AFF 33",
+              "AFF 46"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g03",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Cadeiras e mesas para 35 alunos do ensino médio.",
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 35,
+            "codigos": [
+              "AFF 05",
+              "AFF 07",
+              "AFF 47",
+              "AFF 111",
+              "AFF 04"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g04",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Móveis para uma turma de creche com 24 crianças de 4 anos.",
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 24,
+            "codigos": [
+              "AFF 08",
+              "AFF 12",
+              "AFF 12 R",
+              "AFF 13",
+              "AFF 22"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g05",
+      "grupo": "ajuste",
+      "tipo": "pedido-generico",
+      "texto": "Cadeiras e mesas para a sala dos professores.",
+      "esperado": {
+        "itens": [],
+        "umDe": [],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h01",
+      "grupo": "guardado",
+      "tipo": "pedido-generico",
+      "texto": "Carteiras para o 8º ano, são 40 alunos.",
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 40,
+            "codigos": [
+              "AFF 05",
+              "AFF 07",
+              "AFF 47",
+              "AFF 111",
+              "AFF 04"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h02",
+      "grupo": "guardado",
+      "tipo": "pedido-generico",
+      "texto": "Assentos para 10 pessoas na recepção.",
+      "esperado": {
+        "itens": [],
+        "umDe": [
+          {
+            "pessoas": 10,
+            "codigos": [
+              "AFF 16",
+              "AFF 15",
+              "AFF 200",
+              "AFF 81"
+            ]
+          }
+        ],
+        "deveDarOpcoes": true,
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "h03",
+      "grupo": "guardado",
+      "tipo": "pedido-generico",
+      "texto": "Preciso de estantes para a biblioteca.",
+      "esperado": {
+        "itens": [],
+        "umDe": [],
+        "deveDarOpcoes": true,
+        "devePerguntar": true,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "g06",
+      "grupo": "ajuste",
+      "tipo": "conversa",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Mesas e cadeiras para 30 crianças da educação infantil."
+        },
+        {
+          "papel": "assistente",
+          "texto": "Indico o Conjunto hexagonal, bom para atividades em grupo.\nOpções mostradas: AFF 08 (Conjunto Cirandinha); AFF 12 (Conjunto quadrado)\nLista atual (quantidades finais): AFF 22 (Conjunto hexagonal em fórmica): 5 un."
+        },
+        {
+          "papel": "usuario",
+          "texto": "Prefiro Conjunto quadrado (AFF 12)"
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 12",
+            "quantidade": 8
           }
         ],
         "devePerguntar": false,
