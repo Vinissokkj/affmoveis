@@ -37,12 +37,13 @@ Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis
 ```mermaid
 flowchart LR
     A[Conversa da escola] --> B["POST /api/assistente<br/>valida tamanho e limite por IP"]
-    B --> C["Claude Haiku 5.5<br/>catálogo no prompt"]
+    B --> C["Claude Haiku 5.5<br/>dados do site no prompt"]
     C --> D["Zod<br/>valida o formato"]
     D --> E["Código<br/>confere o catálogo e calcula"]
     E --> F[Itens editáveis]
     E --> G[Perguntas]
     E --> H[Não fabricamos]
+    E --> J[Dúvida para o WhatsApp]
     F --> I[Lista de orçamento]
 ```
 
@@ -52,28 +53,31 @@ flowchart LR
 |---|---|---|
 | Entender o pedido e escolher os modelos | IA | O texto é livre e cada escola escreve de um jeito |
 | Calcular a quantidade | Código: `Math.ceil(pessoas / lugares)` | A conta é exata e coberta por testes |
-| Conferir se o produto existe | Código | Um código fora do catálogo nunca vira item |
+| Conferir se o produto e a cor existem | Código | Um código ou uma cor fora do catálogo nunca entra no item |
+| Tirar dúvidas | IA, com os dados do site no prompt | Cores, alturas, descritivo, garantia e entrega vêm dos mesmos arquivos que geram as páginas. O que o site não informa vai para o WhatsApp, com a pergunta já escrita |
 | Decidir o que pedir | Pessoa | O assistente indica um modelo e mostra outras opções do catálogo. Toda sugestão pode ser editada ou removida antes de entrar na lista |
 
 O assistente não informa preço, frete nem prazo: isso vem na proposta da fábrica.
 
 ### Avaliação
 
-O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples e genéricos (em que vale mais de um produto), vários ambientes, informação faltando, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Quatorze casos ficam separados dos usados no ajuste do prompt.
+O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples e genéricos (em que vale mais de um produto), vários ambientes, informação faltando, dúvidas sobre produtos e entrega, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Dezoito casos ficam separados dos usados no ajuste do prompt.
 
 Rodada de 22/12/2026:
 
 | | Haiku 5.5, casos de ajuste | Haiku 5.5, casos separados | Opus 5.6, casos separados |
 |---|---|---|---|
-| Casos | 33 | 14 | 14 |
+| Casos | 41 | 18 | 18 |
 | Itens certos (produto e quantidade) | 100% | 100% | 100% |
 | Produtos inventados | 0 | 0 | 0 |
-| Perguntou só quando devia | 100% | 93% | 100% |
+| Respondeu a dúvida com o dado do site | 100% | 100% | 100% |
+| Encaminhou ao WhatsApp só quando devia | 98% | 100% | 100% |
+| Perguntou só quando devia | 100% | 94% | 100% |
+| Ofereceu opções só quando devia | 98% | 100% | 94% |
 | Identificou o que a fábrica não vende | 100% | 100% | 100% |
-| Ofereceu opções só em pedidos genéricos | 100% | 100% | 86% |
-| Tempo médio de resposta | 2,9 s | 2,8 s | 1,8 s |
+| Tempo médio de resposta | 3,3 s | 3,3 s | 1,7 s |
 
-O site usa o Haiku 5.5: nesta amostra ele acertou os itens tanto quanto o Opus 5.6, que é um modelo mais caro. Os desvios foram leves: em um caso o Haiku mostrou as opções sem perguntar a quantidade, e em dois o Opus mostrou como opção o produto que a escola já tinha pedido.
+O site usa o Haiku 5.5: nesta amostra ele acertou os itens e as dúvidas tanto quanto o Opus 5.6, que é um modelo mais caro. Os desvios foram leves, como mostrar as opções sem perguntar a quantidade ou oferecer o WhatsApp em uma pergunta de preço.
 
 Os arquivos completos estão em [`evals/resultados`](evals/resultados).
 
@@ -86,7 +90,7 @@ Os arquivos completos estão em [`evals/resultados`](evals/resultados).
 
 ### Por que não usei agente nem banco vetorial
 
-- **Sem banco vetorial:** o catálogo tem 33 produtos e cabe inteiro no prompt. Uma busca vetorial traria mais uma peça para manter e o risco de não recuperar o produto certo.
+- **Sem banco vetorial:** o catálogo tem 33 produtos e cabe inteiro no prompt, junto com os textos do site (cerca de 15 mil tokens, com cache de prompt para reduzir o custo). Uma busca vetorial traria mais uma peça para manter e o risco de não recuperar o produto certo.
 - **Sem agente:** cada mensagem precisa de uma única chamada, com saída em formato fixo. Um laço de ferramentas aumentaria tempo e custo sem resolver nada a mais.
 - **Sem guardar conversas:** o histórico vive no navegador e é enviado a cada mensagem. O site não mantém banco de dados com o que a escola escreveu.
 

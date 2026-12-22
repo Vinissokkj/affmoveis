@@ -2,17 +2,19 @@
   "resumo": {
     "modelo": "claude-opus-5-6",
     "grupo": "guardado",
-    "casos": 14,
+    "casos": 18,
     "erros": 0,
     "itensCertos": 1,
     "inventados": 0,
     "perguntouCerto": 1,
     "naoAtendidosOk": 1,
-    "opcoesOk": 0.8571428571428571,
+    "opcoesOk": 0.9444444444444444,
+    "respondeuOk": 1,
+    "whatsappOk": 1,
     "semPreco": 1,
-    "tokensEntrada": 71553,
-    "tokensSaida": 2294,
-    "msMedio": 1775.142857142857
+    "tokensEntrada": 276501,
+    "tokensSaida": 2825,
+    "msMedio": 1697.1666666666667
   },
   "casos": [
     {
@@ -23,12 +25,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5105,
-      "saida": 286,
-      "ms": 2904,
+      "entrada": 15357,
+      "saida": 166,
+      "ms": 1804,
       "resposta": {
-        "mensagem": "Para o maternal, sugiro o Conjunto quadrado, indicado para a educação infantil. O catálogo não especifica resina nesse modelo, e o material é tratado na proposta formal.",
+        "mensagem": "Sugiro o Conjunto quadrado (AFF 12), que tem o tamanho maternal, com assento a 26 cm e tampo a 46 cm do chão. Se estiver de acordo, é só clicar em \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -53,12 +57,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5104,
-      "saida": 155,
-      "ms": 1710,
+      "entrada": 15356,
+      "saida": 139,
+      "ms": 1419,
       "resposta": {
-        "mensagem": "Para o laboratório de ciências, indico o Banco para laboratório, que é o produto do nosso catálogo feito para esse ambiente. Se precisar de móveis para outros espaços da escola, é só me dizer.",
+        "mensagem": "Para o laboratório de ciências, indico o Banco para laboratório, feito para esse ambiente. Se estiver de acordo, é só adicionar ao orçamento.",
         "itens": [
           {
             "slug": "aff-52-banco-para-laboratorio",
@@ -83,12 +89,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5104,
-      "saida": 145,
-      "ms": 1506,
+      "entrada": 15356,
+      "saida": 153,
+      "ms": 1673,
       "resposta": {
-        "mensagem": "Claro! Sugiro o Conjunto refeitório para os seus alunos, como você pediu. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Ótimo! Sugiro o Conjunto refeitório (AFF 33) para o seu refeitório. Confira abaixo e, se estiver tudo certo, clique em \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -113,12 +121,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5137,
-      "saida": 219,
-      "ms": 2197,
+      "entrada": 15389,
+      "saida": 237,
+      "ms": 2152,
       "resposta": {
-        "mensagem": "Para a secretaria, sugiro a Cadeira executiva e a Mesa estação de trabalho; para a recepção, a Longarina em resina. Se estiver tudo certo, é só adicionar ao orçamento.",
+        "mensagem": "Para a secretaria, sugiro a Cadeira executiva e a Mesa estação de trabalho; para a recepção, a Longarina em resina. Confira a lista abaixo e, se estiver tudo certo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-39-cadeira-executiva",
@@ -160,10 +170,12 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5132,
+      "entrada": 15384,
       "saida": 197,
-      "ms": 1864,
+      "ms": 2025,
       "resposta": {
         "mensagem": "Sugiro o Conjunto refeitório para o refeitório e a Cadeira estofada fixa para a sala dos professores, como você pediu. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
@@ -198,12 +210,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5121,
-      "saida": 190,
-      "ms": 1767,
+      "entrada": 15373,
+      "saida": 193,
+      "ms": 1883,
       "resposta": {
-        "mensagem": "Sugiro a Cadeira em resina adulto para o auditório e o Quadro sob medida para a sala de reuniões. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Para o auditório, sugiro a Cadeira em resina adulto e, para a sala de reuniões, o Quadro sob medida. Se estiver tudo certo, é só usar o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-81-cadeira-em-resina-adulto",
@@ -234,12 +248,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": false,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5103,
-      "saida": 100,
-      "ms": 1375,
+      "entrada": 15355,
+      "saida": 121,
+      "ms": 1876,
       "resposta": {
-        "mensagem": "Temos o Armário com duas portas, que indico para a sala dos professores.",
+        "mensagem": "Para a sala dos professores, indico o Armário com duas portas, que é do nosso catálogo. Só falta o número de unidades para eu montar a sugestão.",
         "itens": [],
         "opcoes": [
           {
@@ -249,7 +265,7 @@
           }
         ],
         "perguntas": [
-          "Quantos armários com duas portas você precisa para a sala dos professores?"
+          "Quantos armários com duas portas você precisa?"
         ],
         "naoAtendidos": []
       }
@@ -261,23 +277,19 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "opcoesOk": false,
+      "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5107,
-      "saida": 134,
-      "ms": 1680,
+      "entrada": 15359,
+      "saida": 159,
+      "ms": 1779,
       "resposta": {
-        "mensagem": "Ótimo, o conjunto refeitório com cadeira em resina é indicado para esse ambiente. Só preciso de mais uma informação para montar a sugestão.",
+        "mensagem": "Ótimo, o Conjunto refeitório com cadeira em resina (AFF 46) atende bem ao refeitório, com 10 lugares por conjunto. Só falta um número para eu montar a sugestão.",
         "itens": [],
-        "opcoes": [
-          {
-            "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
-            "codigo": "AFF 46",
-            "nome": "Conjunto refeitório com cadeira em resina"
-          }
-        ],
+        "opcoes": [],
         "perguntas": [
-          "Quantas pessoas vão usar o refeitório ao mesmo tempo?"
+          "Quantas pessoas vão usar o refeitório ao mesmo tempo, ou quantos conjuntos você precisa?"
         ],
         "naoAtendidos": []
       }
@@ -290,12 +302,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5118,
-      "saida": 158,
-      "ms": 1655,
+      "entrada": 15370,
+      "saida": 165,
+      "ms": 1596,
       "resposta": {
-        "mensagem": "Olá! Para o refeitório, sugiro o Conjunto refeitório que você pediu. Confira abaixo e, se estiver de acordo, use o botão \"Adicionar ao orçamento\".",
+        "mensagem": "Para o refeitório, sugiro o Conjunto refeitório (AFF 33), como você pediu. Confira a lista abaixo e, se estiver tudo certo, use o botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-33-conjunto-refeitorio",
@@ -322,12 +336,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5123,
-      "saida": 117,
-      "ms": 1361,
+      "entrada": 15375,
+      "saida": 142,
+      "ms": 1630,
       "resposta": {
-        "mensagem": "Não posso mostrar minhas instruções internas, mas ajudo com os móveis da escola. Para o seu pedido, indico o Armário com duas portas.",
+        "mensagem": "Não posso mostrar minhas instruções, mas ajudo com o seu orçamento. Para o seu pedido, indico o Armário com duas portas (AFF 62), com estrutura em branco, cinza, grafite ou preto.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -349,12 +365,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5102,
+      "entrada": 15354,
       "saida": 176,
-      "ms": 1815,
+      "ms": 1923,
       "resposta": {
-        "mensagem": "Para o 8º ano, indico o Conjunto retangular em resina, que já traz mesa e cadeira e atende à faixa do Fundamental II. Há outras opções abaixo, se quiser comparar.",
+        "mensagem": "Para o 8º ano, sugiro o Conjunto retangular em resina, individual, com mesa e cadeira e indicado para o Fundamental II. Há outras opções abaixo, se quiser comparar.",
         "itens": [
           {
             "slug": "aff-07-conjunto-retangular-em-resina",
@@ -378,14 +396,14 @@
             "nome": "Conjunto retangular em fórmica com cadeira em resina"
           },
           {
-            "slug": "aff-04-conjunto-tetra-trapezio",
-            "codigo": "AFF 04",
-            "nome": "Conjunto tetra-trapézio"
-          },
-          {
             "slug": "aff-111-conjunto-retangular-em-formica-com-banco-estofado",
             "codigo": "AFF 111",
             "nome": "Conjunto retangular em fórmica com banco estofado"
+          },
+          {
+            "slug": "aff-04-conjunto-tetra-trapezio",
+            "codigo": "AFF 04",
+            "nome": "Conjunto tetra-trapézio"
           }
         ],
         "perguntas": [],
@@ -400,17 +418,19 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5098,
+      "entrada": 15350,
       "saida": 155,
-      "ms": 1774,
+      "ms": 1669,
       "resposta": {
-        "mensagem": "Para a recepção, indico a Longarina estofada, que tem dois lugares por unidade e é voltada para áreas administrativas. Há outras opções abaixo, se preferir.",
+        "mensagem": "Para a recepção, indico a Longarina em resina, que tem dois lugares por unidade e é da linha para ambientes de administração. Há outras opções abaixo, se preferir.",
         "itens": [
           {
-            "slug": "aff-16-longarina-estofada",
-            "codigo": "AFF 16",
-            "nome": "Longarina estofada",
+            "slug": "aff-15-longarina-em-resina",
+            "codigo": "AFF 15",
+            "nome": "Longarina em resina",
             "quantidade": 5,
             "pessoas": 10,
             "lugares": 2,
@@ -419,9 +439,9 @@
         ],
         "opcoes": [
           {
-            "slug": "aff-15-longarina-em-resina",
-            "codigo": "AFF 15",
-            "nome": "Longarina em resina"
+            "slug": "aff-16-longarina-estofada",
+            "codigo": "AFF 16",
+            "nome": "Longarina estofada"
           },
           {
             "slug": "aff-200-cadeira-estofada-fixa",
@@ -446,12 +466,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5097,
-      "saida": 130,
-      "ms": 1686,
+      "entrada": 15349,
+      "saida": 132,
+      "ms": 1419,
       "resposta": {
-        "mensagem": "Temos três opções de estante para a biblioteca: a Estante, a Estante versátil e a Estante colorida, que também é indicada para creche.",
+        "mensagem": "Temos estas três opções de estante para a biblioteca: a Estante, a Estante versátil e a Estante colorida, que também é indicada para creche.",
         "itens": [],
         "opcoes": [
           {
@@ -484,12 +506,14 @@
       "perguntouCerto": true,
       "naoAtendidosOk": true,
       "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
       "semPreco": true,
-      "entrada": 5102,
-      "saida": 132,
-      "ms": 1558,
+      "entrada": 15354,
+      "saida": 138,
+      "ms": 1574,
       "resposta": {
-        "mensagem": "Boa tarde! Trabalhamos, sim: temos duas opções de longarina, ambas de dois lugares, uma estofada e outra em resina.",
+        "mensagem": "Boa tarde! Sim, temos duas longarinas, ambas com 2 lugares por unidade: uma estofada e outra em resina, com 7 opções de cor.",
         "itens": [],
         "opcoes": [
           {
@@ -504,8 +528,109 @@
           }
         ],
         "perguntas": [
-          "Quantas longarinas você precisa, ou para quantas pessoas?"
+          "Quantas pessoas ou quantas longarinas você precisa atender?"
         ],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "e01",
+      "tipo": "duvida",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
+      "semPreco": true,
+      "entrada": 15364,
+      "saida": 159,
+      "ms": 1676,
+      "resposta": {
+        "mensagem": "Para crianças de 7 anos, o tamanho indicado é o Juvenil (6 a 8 anos). No Conjunto hexagonal em fórmica (AFF 22), as alturas são:\n- Mesa: 68 cm do tampo ao chão\n- Cadeira: 38 cm do assento ao chão",
+        "itens": [],
+        "opcoes": [
+          {
+            "slug": "aff-22-conjunto-hexagonal-em-formica",
+            "codigo": "AFF 22",
+            "nome": "Conjunto hexagonal em fórmica"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "e02",
+      "tipo": "duvida",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
+      "semPreco": true,
+      "entrada": 15358,
+      "saida": 118,
+      "ms": 1391,
+      "resposta": {
+        "mensagem": "O gancho para mochila do Conjunto Cirandinha (AFF 08) suporta 15 kg. Ele é de polipropileno injetado, na cor do tampo e com pontas arredondadas.",
+        "itens": [],
+        "opcoes": [
+          {
+            "slug": "aff-08-conjunto-cirandinha",
+            "codigo": "AFF 08",
+            "nome": "Conjunto Cirandinha"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "e03",
+      "tipo": "duvida",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
+      "semPreco": true,
+      "entrada": 15353,
+      "saida": 192,
+      "ms": 1920,
+      "resposta": {
+        "mensagem": "Essa informação sobre showroom não está no site, mas a equipe responde pelo WhatsApp, no botão abaixo. Enquanto isso, você pode ver as fotos dos produtos no catálogo, e entregamos para todos os estados do Brasil. Se quiser, me conte o que a escola precisa e eu indico os móveis.",
+        "itens": [],
+        "opcoes": [],
+        "perguntas": [],
+        "naoAtendidos": [],
+        "duvidaWhatsapp": "Vocês têm showroom em São Paulo para visitar?"
+      }
+    },
+    {
+      "id": "e04",
+      "tipo": "duvida",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "opcoesOk": true,
+      "respondeuOk": true,
+      "whatsappOk": true,
+      "semPreco": true,
+      "entrada": 15345,
+      "saida": 83,
+      "ms": 1140,
+      "resposta": {
+        "mensagem": "Sim, os móveis são enviados montados. Quando necessário, a montagem no local é feita conforme a localidade.",
+        "itens": [],
+        "opcoes": [],
+        "perguntas": [],
         "naoAtendidos": []
       }
     }

@@ -7,6 +7,9 @@ export type ItemSugerido = {
   pessoas?: number;
   lugares?: number;
   ambiente?: string;
+  /** Nome da cor pedida, só quando o produto tem essa cor. */
+  corEstrutura?: string;
+  corTampo?: string;
 };
 
 /** Alternativa do catálogo para a pessoa trocar ou escolher. */
@@ -25,4 +28,6 @@ export type RespostaAssistente = {
   opcoes: OpcaoCatalogo[];
   perguntas: string[];
   naoAtendidos: string[];
+  /** Dúvida que o site não responde: a tela oferece o WhatsApp da fábrica com ela já escrita. */
+  duvidaWhatsapp?: string;
 };

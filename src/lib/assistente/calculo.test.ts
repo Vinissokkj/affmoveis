@@ -5,6 +5,19 @@ import { esquemaPedido, esquemaSaidaIA } from "@/lib/assistente/esquema";
 const vazio = { mensagem: "Certo!", opcoes: [], perguntas: [], naoAtendidos: [] };
 
 describe("calcularQuantidade", () => {
+  it("mantém só cores que o produto tem e separa a lista por cor", () => {
+    const r = montarResposta({
+      ...vazio,
+      itens: [
+        { codigo: "AFF 13", quantidade: 2, corEstrutura: "preto", corTampo: "Azul real" },
+        { codigo: "AFF 13", quantidade: 3, corEstrutura: "Roxo" },
+      ],
+    });
+    expect(r.itens).toHaveLength(2);
+    expect(r.itens[0]).toMatchObject({ quantidade: 2, corEstrutura: "Preto", corTampo: "Azul real" });
+    expect(r.itens[1].corEstrutura).toBeUndefined();
+  });
+
   it("arredonda para cima", () => {
     expect(calcularQuantidade(30, 6)).toBe(5);
     expect(calcularQuantidade(30, 4)).toBe(8);

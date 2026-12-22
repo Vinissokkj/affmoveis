@@ -42,6 +42,8 @@ export const esquemaSaidaIA = z.object({
       pessoas: z.int().positive().optional(),
       quantidade: z.int().positive().optional(),
       ambiente: z.string().optional(),
+      corEstrutura: z.string().optional(),
+      corTampo: z.string().optional(),
     }),
   ),
   /** Códigos de outros produtos do catálogo que também servem. */
@@ -49,6 +51,7 @@ export const esquemaSaidaIA = z.object({
   perguntas: z.array(z.string()),
   naoAtendidos: z.array(z.string()),
   mensagem: z.string(),
+  duvidaWhatsapp: z.string().optional(),
 });
 
 export type SaidaIA = z.infer<typeof esquemaSaidaIA>;
