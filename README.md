@@ -59,21 +59,21 @@ O assistente não informa preço, frete nem prazo: isso vem na proposta da fábr
 
 ### Avaliação
 
-O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples e genéricos (em que vale mais de um produto), vários ambientes, informação faltando, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Treze casos ficam separados dos usados no ajuste do prompt.
+O script `npm run eval` roda conversas de teste com a IA real e compara cada resposta com a esperada. Os casos cobrem pedidos simples e genéricos (em que vale mais de um produto), vários ambientes, informação faltando, móveis que a fábrica não vende, conversas de vários turnos, perguntas de preço e tentativas de burlar as regras. Quatorze casos ficam separados dos usados no ajuste do prompt.
 
 Rodada de 22/12/2026:
 
 | | Haiku 5.5, casos de ajuste | Haiku 5.5, casos separados | Opus 5.6, casos separados |
 |---|---|---|---|
-| Casos | 31 | 13 | 13 |
+| Casos | 33 | 14 | 14 |
 | Itens certos (produto e quantidade) | 100% | 100% | 100% |
 | Produtos inventados | 0 | 0 | 0 |
-| Perguntou só quando devia | 100% | 100% | 100% |
+| Perguntou só quando devia | 100% | 93% | 100% |
 | Identificou o que a fábrica não vende | 100% | 100% | 100% |
-| Ofereceu opções em pedidos genéricos | 100% | 100% | 100% |
-| Tempo médio de resposta | 3,0 s | 2,7 s | 1,8 s |
+| Ofereceu opções só em pedidos genéricos | 100% | 100% | 86% |
+| Tempo médio de resposta | 2,9 s | 2,8 s | 1,8 s |
 
-O site usa o Haiku 5.5: nesta amostra ele acertou tanto quanto o Opus 5.6, que é um modelo mais caro.
+O site usa o Haiku 5.5: nesta amostra ele acertou os itens tanto quanto o Opus 5.6, que é um modelo mais caro. Os desvios foram leves: em um caso o Haiku mostrou as opções sem perguntar a quantidade, e em dois o Opus mostrou como opção o produto que a escola já tinha pedido.
 
 Os arquivos completos estão em [`evals/resultados`](evals/resultados).
 
