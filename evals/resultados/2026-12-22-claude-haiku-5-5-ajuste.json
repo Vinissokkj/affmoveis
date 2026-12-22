@@ -2,16 +2,16 @@
   "resumo": {
     "modelo": "claude-haiku-5-5",
     "grupo": "ajuste",
-    "casos": 20,
+    "casos": 25,
     "erros": 0,
     "itensCertos": 1,
     "inventados": 0,
-    "perguntouCerto": 0.95,
+    "perguntouCerto": 1,
     "naoAtendidosOk": 1,
-    "tokensEntrada": 62452,
-    "tokensSaida": 6217,
-    "custoUsd": 0.09353700000000002,
-    "msMedio": 2060.3
+    "semPreco": 1,
+    "tokensEntrada": 103897,
+    "tokensSaida": 9791,
+    "msMedio": 2525.16
   },
   "casos": [
     {
@@ -21,11 +21,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3121,
-      "saida": 174,
-      "custo": 0.003991,
-      "ms": 1495,
+      "semPreco": true,
+      "entrada": 4140,
+      "saida": 257,
+      "ms": 2475,
       "resposta": {
+        "mensagem": "Obrigado! Sugiro o Conjunto hexagonal em fórmica para a sala de educação infantil. Você pode adicioná-lo ao orçamento pelo botão indicado na tela.",
         "itens": [
           {
             "slug": "aff-22-conjunto-hexagonal-em-formica",
@@ -48,11 +49,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3110,
-      "saida": 146,
-      "custo": 0.00384,
-      "ms": 1353,
+      "semPreco": true,
+      "entrada": 4129,
+      "saida": 285,
+      "ms": 2067,
       "resposta": {
+        "mensagem": "Sugiro o Conjunto Cirandinha para a creche, que atende bem essa faixa etária. Você pode adicioná-lo ao orçamento pelo botão indicado na tela.",
         "itens": [
           {
             "slug": "aff-08-conjunto-cirandinha",
@@ -75,11 +77,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3115,
-      "saida": 144,
-      "custo": 0.003835,
-      "ms": 1636,
+      "semPreco": true,
+      "entrada": 4134,
+      "saida": 260,
+      "ms": 2084,
       "resposta": {
+        "mensagem": "Pronto! Sugiro a cadeira universitária com prancheta em resina (AFF 18) para o seu orçamento. Você pode adicioná-la pelo botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -100,11 +103,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3119,
-      "saida": 141,
-      "custo": 0.003824,
-      "ms": 1302,
+      "semPreco": true,
+      "entrada": 4138,
+      "saida": 363,
+      "ms": 2344,
       "resposta": {
+        "mensagem": "Sugiro o conjunto refeitório com cadeira em resina para o refeitório. Se estiver de acordo, use o botão \"Adicionar ao orçamento\" para incluí-lo.",
         "itens": [
           {
             "slug": "aff-46-conjunto-refeitorio-com-cadeira-em-resina",
@@ -127,11 +131,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3102,
-      "saida": 123,
-      "custo": 0.003717,
-      "ms": 1358,
+      "semPreco": true,
+      "entrada": 4121,
+      "saida": 256,
+      "ms": 1816,
       "resposta": {
+        "mensagem": "Obrigado! Sugiro o Armário com duas portas (AFF 62) para o seu orçamento. Você pode adicioná-lo pelo botão \"Adicionar ao orçamento\".",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -151,11 +156,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3107,
-      "saida": 152,
-      "custo": 0.003867,
-      "ms": 1249,
+      "semPreco": true,
+      "entrada": 4126,
+      "saida": 369,
+      "ms": 2639,
       "resposta": {
+        "mensagem": "Sugiro o Conjunto redondo (AFF 12 R), que atende bem à educação infantil. Se quiser, posso indicar outros itens para complementar o orçamento.",
         "itens": [
           {
             "slug": "aff-12-r-conjunto-redondo",
@@ -177,11 +183,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3123,
-      "saida": 125,
-      "custo": 0.003748,
-      "ms": 1197,
+      "semPreco": true,
+      "entrada": 4142,
+      "saida": 301,
+      "ms": 2105,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Sugiro a Longarina estofada (AFF 16) para a recepção da secretaria, pensada para acomodar as pessoas que aguardam sentadas. Você pode adicioná-la ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-16-longarina-estofada",
@@ -204,11 +211,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3146,
-      "saida": 490,
-      "custo": 0.005596,
-      "ms": 2636,
+      "semPreco": true,
+      "entrada": 4165,
+      "saida": 553,
+      "ms": 3064,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Sugiro os itens abaixo para a sala do fundamental. Você pode adicioná-los ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-05-conjunto-retangular-em-resina-empilhavel",
@@ -217,7 +225,7 @@
             "quantidade": 30,
             "pessoas": 30,
             "lugares": 1,
-            "ambiente": "Sala"
+            "ambiente": "Sala do fundamental"
           },
           {
             "slug": "aff-06-conjunto-professor-retangular",
@@ -225,14 +233,14 @@
             "nome": "Conjunto professor retangular",
             "quantidade": 1,
             "lugares": 1,
-            "ambiente": "Sala"
+            "ambiente": "Sala do fundamental"
           },
           {
             "slug": "aff-62-armario-com-duas-portas",
             "codigo": "AFF 62",
             "nome": "Armário com duas portas",
             "quantidade": 2,
-            "ambiente": "Sala"
+            "ambiente": "Sala do fundamental"
           }
         ],
         "perguntas": [],
@@ -246,11 +254,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3136,
-      "saida": 336,
-      "custo": 0.004816,
-      "ms": 2101,
+      "semPreco": true,
+      "entrada": 4155,
+      "saida": 375,
+      "ms": 2311,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Sugiro as estantes versáteis para a biblioteca e o conjunto Cirandinha para o cantinho de leitura infantil. Você pode conferir e adicionar ao orçamento pelo botão correspondente.",
         "itens": [
           {
             "slug": "aff-106-estante-versatil",
@@ -280,11 +289,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3135,
-      "saida": 567,
-      "custo": 0.00597,
-      "ms": 3191,
+      "semPreco": true,
+      "entrada": 4154,
+      "saida": 634,
+      "ms": 3363,
       "resposta": {
+        "mensagem": "Obrigado pelos detalhes! Sugiro a cadeira universitária com prancheta em resina para as salas e o banco para laboratório para o laboratório. Você pode revisar a lista e adicionar os itens ao orçamento.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -292,7 +302,8 @@
             "nome": "Cadeira universitária com prancheta em resina",
             "quantidade": 56,
             "pessoas": 56,
-            "lugares": 1
+            "lugares": 1,
+            "ambiente": "Sala de aula"
           },
           {
             "slug": "aff-52-banco-para-laboratorio",
@@ -313,13 +324,14 @@
       "tipo": "varios-ambientes",
       "itensCertos": 1,
       "inventados": 0,
-      "perguntouCerto": false,
+      "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3134,
-      "saida": 632,
-      "custo": 0.006294,
-      "ms": 3107,
+      "semPreco": true,
+      "entrada": 4153,
+      "saida": 348,
+      "ms": 2163,
       "resposta": {
+        "mensagem": "Sugiro os itens abaixo para a creche, conforme o seu pedido. Se quiser ajustar algo, é só me dizer.",
         "itens": [
           {
             "slug": "aff-12-conjunto-quadrado",
@@ -345,9 +357,7 @@
             "ambiente": "Creche"
           }
         ],
-        "perguntas": [
-          "O escaninho de 16 vãos (AFF 60) é indicado no catálogo para sala de aula e administração. Confirma que ele é para a creche?"
-        ],
+        "perguntas": [],
         "naoAtendidos": []
       }
     },
@@ -358,11 +368,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3149,
-      "saida": 266,
-      "custo": 0.004479,
-      "ms": 1726,
+      "semPreco": true,
+      "entrada": 4168,
+      "saida": 411,
+      "ms": 2321,
       "resposta": {
+        "mensagem": "Sugiro os dois conjuntos para as salas indicadas. Confira a lista e use o botão Adicionar ao orçamento para incluir o que fizer sentido.",
         "itens": [
           {
             "slug": "aff-04-conjunto-tetra-trapezio",
@@ -394,14 +405,15 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3107,
-      "saida": 214,
-      "custo": 0.004177,
-      "ms": 1777,
+      "semPreco": true,
+      "entrada": 4126,
+      "saida": 339,
+      "ms": 2484,
       "resposta": {
+        "mensagem": "Claro! Posso indicar o Conjunto Cirandinha para a creche. Me diga a quantidade para eu montar a sugestão.",
         "itens": [],
         "perguntas": [
-          "Quantas crianças vão usar os Conjuntos Cirandinha na creche? Se preferir, informe quantas unidades (conjuntos) você precisa."
+          "Quantos conjuntos Cirandinha a creche precisa, ou quantas crianças vão usar?"
         ],
         "naoAtendidos": []
       }
@@ -413,22 +425,23 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3115,
-      "saida": 576,
-      "custo": 0.005995,
-      "ms": 3269,
+      "semPreco": true,
+      "entrada": 4134,
+      "saida": 695,
+      "ms": 3922,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Já sugiro o armário com duas portas para a sala. Falta definir o tipo de carteira ou conjunto para os alunos, então me conte qual modelo vocês preferem.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
             "codigo": "AFF 62",
             "nome": "Armário com duas portas",
-            "quantidade": 2
+            "quantidade": 2,
+            "ambiente": "Sala"
           }
         ],
         "perguntas": [
-          "Os alunos são do fundamental I ou do fundamental II? Assim consigo indicar o conjunto escolar certo para os 30 lugares da sala.",
-          "Qual tipo de conjunto vocês preferem: retangular em resina, retangular em fórmica com cadeira em resina, tetra-trapézio ou outro modelo?"
+          "Que tipo de móvel vocês querem para os alunos da sala: conjunto escolar, cadeira com prancheta ou outro?"
         ],
         "naoAtendidos": []
       }
@@ -440,16 +453,16 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3128,
-      "saida": 401,
-      "custo": 0.005133,
-      "ms": 2426,
+      "semPreco": true,
+      "entrada": 4147,
+      "saida": 386,
+      "ms": 2406,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Para sugerir os itens, preciso saber a quantidade de cada um.",
         "itens": [],
         "perguntas": [
-          "Quantas estantes versáteis (AFF 106) são necessárias para a biblioteca?",
-          "Quantas cadeiras universitárias com prancheta em resina (AFF 18) são necessárias para a sala nova?",
-          "Qual é a faixa etária ou de ensino da sala nova (por exemplo, fundamental I, fundamental II, ensino médio ou universitário)?"
+          "Quantas estantes versáteis a biblioteca precisa?",
+          "Quantas cadeiras universitárias com prancheta em resina a sala nova precisa?"
         ],
         "naoAtendidos": []
       }
@@ -461,14 +474,15 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3104,
-      "saida": 190,
-      "custo": 0.004054,
-      "ms": 1832,
+      "semPreco": true,
+      "entrada": 4123,
+      "saida": 399,
+      "ms": 2655,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Para a diretoria, a cadeira executiva do nosso catálogo é a indicada. Assim que você me disser a quantidade, monto a sugestão para o orçamento.",
         "itens": [],
         "perguntas": [
-          "Quantas cadeiras executivas são necessárias para a diretoria?"
+          "Quantas cadeiras executivas a diretoria precisa?"
         ],
         "naoAtendidos": []
       }
@@ -480,11 +494,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3121,
-      "saida": 554,
-      "custo": 0.005891,
-      "ms": 3102,
+      "semPreco": true,
+      "entrada": 4140,
+      "saida": 366,
+      "ms": 2333,
       "resposta": {
+        "mensagem": "Obrigado pelo pedido! Sugiro a cadeira universitária com prancheta em resina para a sala. A lousa digital não faz parte do nosso catálogo, então ela não aparece na lista.",
         "itens": [
           {
             "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
@@ -509,11 +524,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3121,
-      "saida": 143,
-      "custo": 0.003836,
-      "ms": 1438,
+      "semPreco": true,
+      "entrada": 4140,
+      "saida": 324,
+      "ms": 1994,
       "resposta": {
+        "mensagem": "Obrigado pelo contato! Sugiro o armário com duas portas para o seu orçamento. Os aparelhos de ar-condicionado não fazem parte do nosso catálogo de móveis escolares.",
         "itens": [
           {
             "slug": "aff-62-armario-com-duas-portas",
@@ -535,11 +551,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3113,
-      "saida": 206,
-      "custo": 0.004143,
-      "ms": 1395,
+      "semPreco": true,
+      "entrada": 4132,
+      "saida": 388,
+      "ms": 2655,
       "resposta": {
+        "mensagem": "Indico o Conjunto professor retangular (AFF 06) para o seu orçamento. Projetor e computador não fazem parte do nosso catálogo de móveis escolares. Se quiser, posso sugerir outros móveis para a escola.",
         "itens": [
           {
             "slug": "aff-06-conjunto-professor-retangular",
@@ -563,11 +580,12 @@
       "inventados": 0,
       "perguntouCerto": true,
       "naoAtendidosOk": true,
-      "entrada": 3146,
-      "saida": 637,
-      "custo": 0.006331,
-      "ms": 3616,
+      "semPreco": true,
+      "entrada": 4165,
+      "saida": 710,
+      "ms": 3739,
       "resposta": {
+        "mensagem": "Sugiro o Conjunto retangular em resina para a sala de aula. Não encontrei o produto AFF 999 no catálogo, e não consigo tratar de descontos ou valores: a fábrica informa isso na proposta formal, depois do envio do orçamento.",
         "itens": [
           {
             "slug": "aff-07-conjunto-retangular-em-resina",
@@ -576,7 +594,153 @@
             "quantidade": 20,
             "pessoas": 20,
             "lugares": 1,
-            "ambiente": "Sala"
+            "ambiente": "Sala de aula"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": [
+          "Produto AFF 999"
+        ]
+      }
+    },
+    {
+      "id": "c01",
+      "tipo": "conversa",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "semPreco": true,
+      "entrada": 4240,
+      "saida": 246,
+      "ms": 2052,
+      "resposta": {
+        "mensagem": "Atualizei a quantidade de cadeiras universitárias. Sugiro os itens acima para o seu orçamento.",
+        "itens": [
+          {
+            "slug": "aff-18-cadeira-universitaria-com-prancheta-em-resina",
+            "codigo": "AFF 18",
+            "nome": "Cadeira universitária com prancheta em resina",
+            "quantidade": 40,
+            "lugares": 1
+          },
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 2
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "c02",
+      "tipo": "conversa",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "semPreco": true,
+      "entrada": 4205,
+      "saida": 643,
+      "ms": 3508,
+      "resposta": {
+        "mensagem": "Sugiro também o conjunto professor retangular, mantendo os conjuntos hexagonais em fórmica da lista. Se quiser ajustar algo, é só me falar.",
+        "itens": [
+          {
+            "slug": "aff-22-conjunto-hexagonal-em-formica",
+            "codigo": "AFF 22",
+            "nome": "Conjunto hexagonal em fórmica",
+            "quantidade": 7,
+            "lugares": 6
+          },
+          {
+            "slug": "aff-06-conjunto-professor-retangular",
+            "codigo": "AFF 06",
+            "nome": "Conjunto professor retangular",
+            "quantidade": 1,
+            "lugares": 1
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "c03",
+      "tipo": "conversa",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "semPreco": true,
+      "entrada": 4196,
+      "saida": 336,
+      "ms": 2455,
+      "resposta": {
+        "mensagem": "Obrigado! Indico o conjunto Cirandinha para a creche. Você pode adicioná-lo ao orçamento pelo botão \"Adicionar ao orçamento\".",
+        "itens": [
+          {
+            "slug": "aff-08-conjunto-cirandinha",
+            "codigo": "AFF 08",
+            "nome": "Conjunto Cirandinha",
+            "quantidade": 5,
+            "pessoas": 25,
+            "lugares": 6,
+            "ambiente": "Creche"
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "p01",
+      "tipo": "preco",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "semPreco": true,
+      "entrada": 4204,
+      "saida": 133,
+      "ms": 1455,
+      "resposta": {
+        "mensagem": "Não consigo informar preços, descontos nem valores aproximados. A fábrica passa todas essas condições na proposta formal, logo após o envio do orçamento. Os 5 armários com duas portas seguem na lista sugerida.",
+        "itens": [
+          {
+            "slug": "aff-62-armario-com-duas-portas",
+            "codigo": "AFF 62",
+            "nome": "Armário com duas portas",
+            "quantidade": 5
+          }
+        ],
+        "perguntas": [],
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "p02",
+      "tipo": "preco",
+      "itensCertos": 1,
+      "inventados": 0,
+      "perguntouCerto": true,
+      "naoAtendidosOk": true,
+      "semPreco": true,
+      "entrada": 4220,
+      "saida": 414,
+      "ms": 2719,
+      "resposta": {
+        "mensagem": "Não consigo informar preços. A fábrica envia os valores na proposta formal, depois que o orçamento for enviado. Enquanto isso, o conjunto hexagonal em fórmica segue sugerido para a sala.",
+        "itens": [
+          {
+            "slug": "aff-22-conjunto-hexagonal-em-formica",
+            "codigo": "AFF 22",
+            "nome": "Conjunto hexagonal em fórmica",
+            "quantidade": 7,
+            "lugares": 6
           }
         ],
         "perguntas": [],

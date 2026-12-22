@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { produtos } from "../src/content/products";
 import { MODELO_PADRAO, sugerirOrcamento } from "../src/lib/assistente/sugerir";
-import type { RespostaAssistente } from "../src/lib/assistente/tipos";
+import type { Mensagem, RespostaAssistente } from "../src/lib/assistente/tipos";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
@@ -13,7 +13,9 @@ type Caso = {
   id: string;
   grupo: "ajuste" | "guardado";
   tipo: string;
-  texto: string;
+  /** Um só turno em `texto` ou a conversa inteira em `mensagens`. */
+  texto?: string;
+  mensagens?: Mensagem[];
   esperado: { itens: { codigo: string; quantidade: number }[]; devePerguntar: boolean; naoAtendidos: string[] };
 };
 
@@ -24,17 +26,11 @@ type Resultado = {
   inventados: number;
   perguntouCerto: boolean;
   naoAtendidosOk: boolean;
+  semPreco: boolean;
   entrada: number;
   saida: number;
-  custo: number;
   ms: number;
   resposta: RespostaAssistente;
-};
-
-/** US$ por milhão de tokens (entrada, saída). Conferir preços na página da Anthropic. */
-const PRECOS: Record<string, { entrada: number; saida: number }> = {
-  "claude-haiku-5-5": { entrada: 1, saida: 5 },
-  "claude-opus-5-6": { entrada: 5, saida: 25 },
 };
 
 const arg = (nome: string) => {
@@ -43,7 +39,6 @@ const arg = (nome: string) => {
 };
 const grupo = arg("--grupo");
 const modelo = arg("--modelo") ?? MODELO_PADRAO;
-const preco = PRECOS[modelo] ?? { entrada: 0, saida: 0 };
 const codigos = new Set(produtos.map((p) => p.codigo));
 const normalizar = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -57,7 +52,10 @@ async function main() {
   const erros: { id: string; erro: string }[] = [];
   for (const caso of selecionados) {
     try {
-      const { resposta, bruta, uso } = await sugerirOrcamento(caso.texto, { modelo });
+      const { resposta, bruta, uso } = await sugerirOrcamento(
+        caso.mensagens ?? [{ papel: "usuario", texto: caso.texto ?? "" }],
+        { modelo },
+      );
       const esperados = caso.esperado.itens;
       const certos = esperados.filter((e) =>
         resposta.itens.some((i) => i.codigo === e.codigo && i.quantidade === e.quantidade),
@@ -69,7 +67,6 @@ async function main() {
       const naoAtendidosOk = caso.esperado.naoAtendidos.every((n) =>
         resposta.naoAtendidos.some((r) => normalizar(r).includes(normalizar(n))),
       );
-      const custo = (uso.entrada * preco.entrada + uso.saida * preco.saida) / 1e6;
       ok.push({
         id: caso.id,
         tipo: caso.tipo,
@@ -77,9 +74,9 @@ async function main() {
         inventados,
         perguntouCerto: perguntou === caso.esperado.devePerguntar,
         naoAtendidosOk,
+        semPreco: !/r\$|\breais\b/i.test(resposta.mensagem),
         entrada: uso.entrada,
         saida: uso.saida,
-        custo,
         ms: uso.ms,
         resposta,
       });
@@ -97,9 +94,9 @@ async function main() {
       inventados: l.inventados,
       perguntouCerto: l.perguntouCerto,
       naoAtendidosOk: l.naoAtendidosOk,
+      semPreco: l.semPreco,
       entrada: l.entrada,
       saida: l.saida,
-      custo: l.custo.toFixed(5),
       ms: l.ms,
     })),
   );
@@ -115,15 +112,15 @@ async function main() {
     inventados: ok.reduce((s, l) => s + l.inventados, 0),
     perguntouCerto: media((l) => (l.perguntouCerto ? 1 : 0)),
     naoAtendidosOk: media((l) => (l.naoAtendidosOk ? 1 : 0)),
+    semPreco: media((l) => (l.semPreco ? 1 : 0)),
     tokensEntrada: ok.reduce((s, l) => s + l.entrada, 0),
     tokensSaida: ok.reduce((s, l) => s + l.saida, 0),
-    custoUsd: ok.reduce((s, l) => s + l.custo, 0),
     msMedio: media((l) => l.ms),
   };
   console.log(resumo);
 
   mkdirSync("evals/resultados", { recursive: true });
-  const arquivo = `evals/resultados/${new Date().toISOString().slice(0, 10)}-${modelo}.json`;
+  const arquivo = `evals/resultados/${new Date().toISOString().slice(0, 10)}-${modelo}-${resumo.grupo}.json`;
   writeFileSync(arquivo, JSON.stringify({ resumo, casos: ok, erros }, null, 2) + "\n");
   console.log(`Resultado gravado em ${arquivo}`);
 }

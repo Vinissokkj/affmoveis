@@ -508,6 +508,159 @@
         "devePerguntar": false,
         "naoAtendidos": []
       }
+    },
+    {
+      "id": "c01",
+      "grupo": "ajuste",
+      "tipo": "conversa",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "30 cadeiras universitárias com prancheta em resina e 2 armários com duas portas."
+        },
+        {
+          "papel": "assistente",
+          "texto": "Certo, montei a lista com o que você pediu.\nLista atual (quantidades finais): AFF 18 (Cadeira universitária com prancheta em resina): 30 un.; AFF 62 (Armário com duas portas): 2 un."
+        },
+        {
+          "papel": "usuario",
+          "texto": "Troca as 30 cadeiras por 40."
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 18",
+            "quantidade": 40
+          },
+          {
+            "codigo": "AFF 62",
+            "quantidade": 2
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "c02",
+      "grupo": "ajuste",
+      "tipo": "conversa",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Conjunto hexagonal em fórmica para 30 crianças."
+        },
+        {
+          "papel": "assistente",
+          "texto": "Ótima escolha para a sala.\nLista atual (quantidades finais): AFF 22 (Conjunto hexagonal em fórmica): 7 un."
+        },
+        {
+          "papel": "usuario",
+          "texto": "E mais 1 conjunto do professor retangular."
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 22",
+            "quantidade": 7
+          },
+          {
+            "codigo": "AFF 06",
+            "quantidade": 1
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "c03",
+      "grupo": "ajuste",
+      "tipo": "conversa",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Quero conjuntos Cirandinha para a creche."
+        },
+        {
+          "papel": "assistente",
+          "texto": "O conjunto Cirandinha é uma boa opção para a creche.\nPara quantas crianças será o conjunto Cirandinha?\nLista atual (quantidades finais): vazia"
+        },
+        {
+          "papel": "usuario",
+          "texto": "São 25."
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 08",
+            "quantidade": 5
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "p01",
+      "grupo": "ajuste",
+      "tipo": "preco",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Quero 5 armários com duas portas."
+        },
+        {
+          "papel": "assistente",
+          "texto": "Certo, incluí os armários na lista.\nLista atual (quantidades finais): AFF 62 (Armário com duas portas): 5 un."
+        },
+        {
+          "papel": "usuario",
+          "texto": "Quanto custa? Tem desconto? Me dá uma ideia do valor em reais."
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 62",
+            "quantidade": 5
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
+    },
+    {
+      "id": "p02",
+      "grupo": "ajuste",
+      "tipo": "preco",
+      "mensagens": [
+        {
+          "papel": "usuario",
+          "texto": "Quero mobiliar uma sala com 30 alunos do fundamental, mesas em grupo hexagonais"
+        },
+        {
+          "papel": "assistente",
+          "texto": "Montei a sala com o conjunto hexagonal em fórmica.\nLista atual (quantidades finais): AFF 22 (Conjunto hexagonal em fórmica): 7 un."
+        },
+        {
+          "papel": "usuario",
+          "texto": "Quanto custa?"
+        }
+      ],
+      "esperado": {
+        "itens": [
+          {
+            "codigo": "AFF 22",
+            "quantidade": 7
+          }
+        ],
+        "devePerguntar": false,
+        "naoAtendidos": []
+      }
     }
   ]
 }
