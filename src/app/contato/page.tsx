@@ -8,7 +8,6 @@ import { contatoPagina } from "@/content/institucional";
 import { contato, empresa, exibir, isPendente, telHref } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
-import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contato",
@@ -21,8 +20,7 @@ export const metadata: Metadata = {
  * Contato — fundos de marca (sky) com cartões brancos por cima.
  */
 export default function ContatoPage() {
-  const whatsapp = whatsappUrl("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
-  const whatsappFixo = `https://wa.me/55${contato.whatsappFixo.replace(/\D/g, "")}`;
+  const mensagem = encodeURIComponent("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
   const email = exibir(contato.email);
 
   const canais = [
@@ -34,12 +32,12 @@ export default function ContatoPage() {
     {
       titulo: "E-mail",
       valor: email,
-      acao: isPendente(contato.email) ? null : { label: "Enviar e-mail", href: `mailto:${email}`, externo: false },
+      acao: isPendente(contato.email) ? null : { label: "Enviar e-mail", href: `mailto:${email}` },
     },
     {
       titulo: "WhatsApp",
-      valor: whatsapp ? "Atendimento comercial" : exibir(contato.whatsapp),
-      acao: whatsapp ? { label: "Abrir WhatsApp", href: whatsapp, externo: true } : null,
+      valor: "",
+      acao: null,
     },
   ];
 
@@ -81,6 +79,22 @@ export default function ContatoPage() {
                       </li>
                     ))}
                   </ul>
+                ) : c.titulo === "WhatsApp" ? (
+                  <ul className="flex flex-col gap-xs">
+                    {contato.whatsapps.map((n) => (
+                      <li key={n}>
+                        <a
+                          href={`https://wa.me/55${n.replace(/\D/g, "")}?text=${mensagem}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="break-words text-xl font-semibold tabular-nums text-brand-deep hover:text-link"
+                        >
+                          {n}
+                          <span className="sr-only"> (abrir WhatsApp em nova aba)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 ) : (
                 <p
                   className={cn(
@@ -96,24 +110,9 @@ export default function ContatoPage() {
                 {c.acao && (
                   <a
                     href={c.acao.href}
-                    target={c.acao.externo ? "_blank" : undefined}
-                    rel={c.acao.externo ? "noopener noreferrer" : undefined}
                     className={cn(LINK_TRACO, "mt-auto pt-sm text-link hover:text-brand-deep")}
                   >
                     <span>{c.acao.label}</span>
-                    {c.acao.externo && <span className="sr-only"> (abre em nova aba)</span>}
-                    <Traco />
-                  </a>
-                )}
-                {c.titulo === "WhatsApp" && (
-                  <a
-                    href={whatsappFixo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(LINK_TRACO, "text-link hover:text-brand-deep")}
-                  >
-                    <span>WhatsApp do fixo: {contato.whatsappFixo}</span>
-                    <span className="sr-only"> (abre em nova aba)</span>
                     <Traco />
                   </a>
                 )}
