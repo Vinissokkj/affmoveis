@@ -22,6 +22,7 @@ export const metadata: Metadata = {
  */
 export default function ContatoPage() {
   const whatsapp = whatsappUrl("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
+  const whatsappFixo = `https://wa.me/55${contato.whatsappFixo.replace(/\D/g, "")}`;
   const email = exibir(contato.email);
 
   const canais = [
@@ -101,6 +102,18 @@ export default function ContatoPage() {
                   >
                     <span>{c.acao.label}</span>
                     {c.acao.externo && <span className="sr-only"> (abre em nova aba)</span>}
+                    <Traco />
+                  </a>
+                )}
+                {c.titulo === "WhatsApp" && (
+                  <a
+                    href={whatsappFixo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(LINK_TRACO, "text-link hover:text-brand-deep")}
+                  >
+                    <span>WhatsApp do fixo: {contato.whatsappFixo}</span>
+                    <span className="sr-only"> (abre em nova aba)</span>
                     <Traco />
                   </a>
                 )}
