@@ -80,16 +80,17 @@ export default function ContatoPage() {
                     ))}
                   </ul>
                 ) : c.titulo === "WhatsApp" ? (
-                  <ul className="flex flex-col gap-xs">
-                    {contato.whatsapps.map((n) => (
-                      <li key={n}>
+                  <ul className="flex flex-col gap-sm">
+                    {contato.whatsapps.map(({ nome, numero }) => (
+                      <li key={numero}>
                         <a
-                          href={`https://wa.me/55${n.replace(/\D/g, "")}?text=${mensagem}`}
+                          href={`https://wa.me/55${numero.replace(/\D/g, "")}?text=${mensagem}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="break-words text-xl font-semibold tabular-nums text-brand-deep hover:text-link"
+                          className="flex flex-col text-brand-deep hover:text-link"
                         >
-                          {n}
+                          <span className="text-sm font-semibold text-link">{nome}</span>
+                          <span className="text-xl font-semibold tabular-nums">{numero}</span>
                           <span className="sr-only"> (abrir WhatsApp em nova aba)</span>
                         </a>
                       </li>

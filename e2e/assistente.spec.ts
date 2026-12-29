@@ -162,6 +162,19 @@ test.describe("assistente de orçamento", () => {
     expect(await conversa(page).evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
   });
 
+  test("no limite diário oferece o WhatsApp em vez de tentar de novo", async ({ page }) => {
+    const erro = "Você chegou ao limite de 20 mensagens por dia.";
+    await simularApi(page, [{ status: 429, corpo: { erro, limite: true } }]);
+    await page.goto("/orcamento");
+
+    await enviar(page, "Uma sala com 30 crianças");
+    await expect(page.getByRole("alert").filter({ hasText: erro })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Tentar de novo" })).toHaveCount(0);
+    await expect(
+      page.getByRole("region", { name: "Assistente de orçamento" }).getByRole("link", { name: "Falar no WhatsApp" }),
+    ).toHaveAttribute("href", /wa\.me/);
+  });
+
   test("mostra o erro da API e tenta de novo sem perder a mensagem", async ({ page }) => {
     const erro = "O assistente está indisponível agora. Tente de novo em instantes.";
     const enviados = await simularApi(page, [{ corpo: TURNO_1 }, { status: 502, corpo: { erro } }, { corpo: TURNO_2 }]);

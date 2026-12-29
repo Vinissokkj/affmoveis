@@ -36,7 +36,7 @@ Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis
 
 ```mermaid
 flowchart LR
-    A[Conversa da escola] --> B["POST /api/assistente<br/>valida tamanho e limite por IP"]
+    A[Conversa da escola] --> B["POST /api/assistente<br/>valida tamanho e limites de uso"]
     B --> C["Claude Haiku 5.5<br/>dados do site no prompt"]
     C --> D["Zod<br/>valida o formato"]
     D --> E["Código<br/>confere o catálogo e calcula"]
@@ -86,6 +86,7 @@ Os arquivos completos estão em [`evals/resultados`](evals/resultados).
 - A amostra é pequena, e cada caso roda uma vez. O resultado indica a qualidade, mas não garante acerto em todo pedido.
 - Os casos separados não são um teste totalmente cego: em uma rodada anterior, o Haiku fez perguntas desnecessárias em dois deles, e isso ajudou a orientar o ajuste do prompt.
 - As respostas esperadas foram redigidas com apoio de IA e ainda passam por conferência manual. A capacidade de cada conjunto também está sendo confirmada com a fábrica.
+- O limite de 20 mensagens por dia é contado em um cookie: serve para o uso comum, mas recomeça em uma aba anônima ou se a pessoa apagar os cookies.
 - O limite de pedidos por IP fica na memória de cada instância do servidor. Ele contém o uso excessivo comum, mas não um ataque distribuído.
 
 ### Por que não usei agente nem banco vetorial

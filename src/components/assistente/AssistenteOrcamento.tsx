@@ -102,6 +102,7 @@ export function AssistenteOrcamento({
   const [texto, setTexto] = useState("");
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState("");
+  const [limite, setLimite] = useState(false);
   const conversaRef = useRef<HTMLDivElement>(null);
   const campoRef = useRef<HTMLTextAreaElement>(null);
 
@@ -119,6 +120,7 @@ export function AssistenteOrcamento({
   const responder = async (conversa: Fala[]) => {
     setCarregando(true);
     setErro("");
+    setLimite(false);
     // No envio, e não na resposta: quem foi preencher o formulário enquanto espera não perde o foco.
     focarCampo();
     try {
@@ -129,7 +131,10 @@ export function AssistenteOrcamento({
       });
       const dados = await r.json();
       if (r.ok) setFalas([...conversa, { papel: "assistente", resposta: dados }]);
-      else setErro(dados.erro || ERRO_PADRAO);
+      else {
+        setErro(dados.erro || ERRO_PADRAO);
+        setLimite(!!dados.limite);
+      }
     } catch {
       setErro(ERRO_PADRAO);
     } finally {
@@ -382,13 +387,24 @@ export function AssistenteOrcamento({
           <p role="alert" className="type-body-sm text-error">
             {erro}
           </p>
-          <button
-            type="button"
-            onClick={() => responder(falas)}
-            className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-sky px-md type-body-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky"
-          >
-            Tentar de novo
-          </button>
+          {limite ? (
+            <a
+              href={whatsappUrl("Olá! Vim pelo site e gostaria de continuar meu orçamento.") ?? "/contato"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-md border border-brand px-md type-body-sm font-semibold text-link transition-colors hover:bg-sky"
+            >
+              Falar no WhatsApp
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => responder(falas)}
+              className="inline-flex min-h-11 cursor-pointer items-center rounded-md border border-sky px-md type-body-sm font-semibold text-link transition-colors hover:border-brand hover:bg-sky"
+            >
+              Tentar de novo
+            </button>
+          )}
         </div>
       )}
 
