@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { privacidade } from "@/content/institucional";
 import { contato, empresa, exibir } from "@/content/site";
+import { MENSAGENS_POR_DIA } from "@/lib/assistente/tipos";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
 
@@ -120,6 +121,10 @@ export default function PrivacidadePage() {
                 O assistente da página Meu Orçamento é uma conversa: a cada mensagem, o site envia o texto da
                 conversa e os itens sugeridos à Anthropic, provedora do modelo de IA Claude, somente para gerar a resposta. O
                 site não guarda a conversa: ela existe só na página aberta e some quando você a fecha ou recarrega.
+              </p>
+              <p>
+                Para limitar o uso a {MENSAGENS_POR_DIA} mensagens por dia, um cookie no seu navegador guarda só a data e
+                quantas mensagens você enviou. Ele expira em até 24 horas após a última mensagem.
               </p>
               <p>Não inclua dados pessoais (nomes, CPF, telefones, e-mails) na conversa com o assistente.</p>
             </Bloco>

@@ -17,6 +17,8 @@ export type OpcaoCatalogo = { slug: string; codigo: string; nome: string };
 
 export type Mensagem = { papel: "usuario" | "assistente"; texto: string };
 
+/** Mensagens que cada visitante pode enviar por dia (contadas em cookie). */
+export const MENSAGENS_POR_DIA = 20;
 export const MAX_MENSAGENS = 20;
 export const MAX_TEXTO_USUARIO = 2000;
 export const MAX_TEXTO_ASSISTENTE = 3000;

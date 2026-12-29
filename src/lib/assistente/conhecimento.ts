@@ -32,7 +32,7 @@ export const informacoes = [
   ...sustentabilidade.itens.map((i) => `${i.titulo}: ${i.texto}`),
   `Tamanhos por idade: ${tamanhos.colunas.map((c, i) => `${c}, ${tamanhos.idades[i]}`).join("; ")}.`,
   garantia.texto,
-  `Telefones (ligação): ${contato.telefones.join(", ")}. WhatsApp: ${contato.whatsapps.join(" e ")}. E-mail: ${exibir(contato.email)}. Instagram: ${empresa.instagram}. Atendimento: ${exibir(contato.horario)}. CNPJ: ${exibir(empresa.cnpj)}.`,
+  `Telefones (ligação): ${contato.telefones.join(", ")}. ${contato.whatsapps.map((w) => `${w.nome}: ${w.numero}`).join("; ")}. E-mail: ${exibir(contato.email)}. Instagram: ${empresa.instagram}. Atendimento: ${exibir(contato.horario)}. CNPJ: ${exibir(empresa.cnpj)}.`,
   "Catálogo em PDF: na aba Downloads de cada produto e no rodapé do site. O descritivo técnico completo, para edital, fica na página dos produtos que têm descritivo.",
   ...faq.grupos.flatMap((g) => g.perguntas.map((p) => `P: ${p.pergunta} R: ${semPlaceholders(p.resposta.join(" "))}`)),
 ].join("\n");
