@@ -48,8 +48,8 @@ export const contato = {
   /** Só dígitos, com DDI (ex.: 5521999999999). */
   // Sem a variável de ambiente, usa o WhatsApp do Linktree oficial (linktr.ee/affmoveis): (21) 99807-3193.
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP?.trim() || "5521998073193") as Dado,
-  /** O telefone fixo também atende por WhatsApp (informado pelo cliente em 29/12/2026). */
-  whatsappFixo: "(21) 2617-1709",
+  /** Números exibidos como WhatsApp; o fixo foi informado pelo cliente em 29/12/2026. */
+  whatsapps: ["(21) 99807-3193", "(21) 2617-1709"],
   site: "affmoveis.center",
 } as const;
 
@@ -98,7 +98,7 @@ export const rodape: FooterColumn[] = [
     titulo: "Contato",
     itens: [
       { label: contato.telefones.join(" · ") },
-      { label: `WhatsApp: ${contato.whatsappFixo}` },
+      ...contato.whatsapps.map((n) => ({ label: `WhatsApp: ${n}` })),
       { label: exibir(contato.email) },
       { label: empresa.instagram },
     ],
