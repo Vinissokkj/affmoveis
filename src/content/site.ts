@@ -108,7 +108,6 @@ export const rodape: FooterColumn[] = [
         .filter((n) => !contato.whatsapps.some((w) => w === n))
         .map((n) => ({ label: `Telefone: ${n}` })),
       { label: exibir(contato.email) },
-      { label: empresa.instagram },
     ],
   },
 ];
