@@ -2,11 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { CAPS } from "@/components/home/EditorialTitle";
 import { Container } from "@/components/ui/Container";
-import { empresa, exibir, rodape } from "@/content/site";
+import { empresa, exibir, redesSociais, rodape } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const LINK =
   "underline-offset-4 transition-colors hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
+/** Símbolos das redes sociais (24x24), na cor do texto. */
+const ICONE_REDE = {
+  Instagram: (
+    <g fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none" />
+    </g>
+  ),
+  Facebook: (
+    <path
+      fill="currentColor"
+      d="M13.5 22v-8.5h2.9l.5-3.5h-3.4V7.8c0-1 .5-1.9 2-1.9H17V2.9S15.6 2.6 14.3 2.6c-2.8 0-4.6 1.7-4.6 4.7V10H6.6v3.5h3.1V22z"
+    />
+  ),
+};
 
 /**
  * Footer — banda em degradê escuro com topo diagonal e lâmina amarela fina.
@@ -88,6 +105,28 @@ export function Footer() {
                     </li>
                   ))}
                 </ul>
+                {idx === 0 && (
+                  <div className="flex flex-col gap-sm pt-md">
+                    <h3 className="font-sans text-xl font-bold text-on-brand">Conecte-se conosco</h3>
+                    <ul className="flex gap-sm">
+                      {redesSociais.map((rede) => (
+                        <li key={rede.nome}>
+                          <a
+                            href={rede.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex size-12 items-center justify-center rounded-full bg-page text-brand-deep transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                          >
+                            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
+                              {ICONE_REDE[rede.nome]}
+                            </svg>
+                            <span className="sr-only">{rede.nome} (abre em nova aba)</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             ))}
           </div>
