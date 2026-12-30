@@ -4,16 +4,6 @@
 
 export const soDigitos = (v: string) => v.replace(/\D/g, "");
 
-/** 00.000.000/0000-00 (formata enquanto digita). */
-export function mascararCnpj(v: string): string {
-  const d = soDigitos(v).slice(0, 14);
-  return d
-    .replace(/^(\d{2})(\d)/, "$1.$2")
-    .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
-    .replace(/\.(\d{3})(\d)/, ".$1/$2")
-    .replace(/(\d{4})(\d)/, "$1-$2");
-}
-
 /** (00) 0000-0000 ou (00) 00000-0000. */
 export function mascararTelefone(v: string): string {
   const d = soDigitos(v).slice(0, 11);
@@ -23,82 +13,49 @@ export function mascararTelefone(v: string): string {
   return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
 }
 
-/** Confere os dígitos verificadores do CNPJ. */
-export function cnpjValido(v: string): boolean {
-  const d = soDigitos(v);
-  if (d.length !== 14 || /^(\d)\1{13}$/.test(d)) return false;
-  const calc = (base: string) => {
-    let pesoInicial = base.length - 7;
-    let soma = 0;
-    for (let i = 0; i < base.length; i++) {
-      soma += Number(base[i]) * pesoInicial--;
-      if (pesoInicial < 2) pesoInicial = 9;
-    }
-    const resto = soma % 11;
-    return resto < 2 ? 0 : 11 - resto;
-  };
-  const dv1 = calc(d.slice(0, 12));
-  const dv2 = calc(d.slice(0, 12) + dv1);
-  return dv1 === Number(d[12]) && dv2 === Number(d[13]);
-}
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export type TipoCliente = "orgao-publico" | "escola-particular" | "empresa";
-
-export const tiposCliente: { valor: TipoCliente; rotulo: string }[] = [
-  { valor: "orgao-publico", rotulo: "Órgão público" },
-  { valor: "escola-particular", rotulo: "Escola particular" },
-  { valor: "empresa", rotulo: "Empresa" },
-];
+export const segmentos = ["Escola", "Universidade", "Igreja", "Pessoa física", "Revenda", "Outros"] as const;
+export type Segmento = (typeof segmentos)[number];
 
 export type DadosCliente = {
-  tipo: TipoCliente;
-  nome: string;
-  orgao: string;
-  cnpj: string;
-  cidade: string;
-  email: string;
+  empresa: string;
   telefone: string;
-  ata: string;
+  email: string;
+  nome: string;
+  segmento: Segmento | "";
+  mensagem: string;
   lgpd: boolean;
 };
 
-export type CampoValidado = Exclude<keyof DadosCliente, "tipo" | "ata">;
+export type CampoValidado = Exclude<keyof DadosCliente, "mensagem">;
 export type Erros = Partial<Record<CampoValidado, string>>;
 
 export const dadosIniciais: DadosCliente = {
-  tipo: "orgao-publico",
-  nome: "",
-  orgao: "",
-  cnpj: "",
-  cidade: "",
-  email: "",
+  empresa: "",
   telefone: "",
-  ata: "",
+  email: "",
+  nome: "",
+  segmento: "",
+  mensagem: "",
   lgpd: false,
 };
 
 /** Ordem em que os campos aparecem (para focar o primeiro com erro). */
-export const ordemCampos: CampoValidado[] = ["nome", "orgao", "cnpj", "cidade", "email", "telefone", "lgpd"];
+export const ordemCampos: CampoValidado[] = ["empresa", "telefone", "email", "nome", "segmento", "lgpd"];
 
 export function validarCampo(campo: CampoValidado, d: DadosCliente): string | undefined {
   switch (campo) {
+    case "empresa":
+      // Pessoa física não tem empresa.
+      return d.segmento !== "Pessoa física" && d.empresa.trim().length < 2 ? "Informe a empresa ou escola." : undefined;
     case "nome":
-      return d.nome.trim().length < 3 ? "Informe seu nome e cargo." : undefined;
-    case "orgao":
-      return d.orgao.trim().length < 2 ? "Informe o órgão ou a razão social." : undefined;
-    case "cnpj": {
-      const n = soDigitos(d.cnpj).length;
-      if (n === 0) return "Informe o CNPJ.";
-      if (n !== 14) return `O CNPJ precisa ter 14 dígitos (você digitou ${n}).`;
-      return cnpjValido(d.cnpj) ? undefined : "CNPJ inválido. Confira os números.";
-    }
-    case "cidade":
-      return d.cidade.trim().length < 2 ? "Informe a cidade e a UF." : undefined;
+      return d.nome.trim().length < 3 ? "Informe o nome para contato." : undefined;
+    case "segmento":
+      return d.segmento ? undefined : "Escolha o seu segmento.";
     case "email":
       if (!d.email.trim()) return "Informe o e-mail.";
-      return EMAIL_RE.test(d.email.trim()) ? undefined : "E-mail inválido. Exemplo: nome@orgao.gov.br";
+      return EMAIL_RE.test(d.email.trim()) ? undefined : "E-mail inválido. Exemplo: nome@email.com";
     case "telefone": {
       const n = soDigitos(d.telefone).length;
       if (n === 0) return "Informe o telefone ou WhatsApp.";

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Vinissokkj/affmoveis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vinissokkj/affmoveis/actions/workflows/ci.yml)
 
-Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis escolares do Rio de Janeiro. O visitante navega pelo catálogo, monta uma lista de orçamento com os modelos, cores e quantidades que precisa e envia o pedido para a fábrica por WhatsApp ou e-mail. Um **assistente com IA** monta essa lista a partir de uma conversa: a escola descreve o que precisa e recebe os produtos e as quantidades.
+Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis escolares do Rio de Janeiro. O visitante navega pelo catálogo, monta uma lista de orçamento com os modelos, cores e quantidades que precisa e envia o pedido para a fábrica pelo WhatsApp. Um **assistente com IA** monta essa lista a partir de uma conversa: a escola descreve o que precisa e recebe os produtos e as quantidades.
 
 **Em produção:** [www.affmoveis.center](https://www.affmoveis.center) · [Assistente de orçamento](#assistente-de-orçamento-com-ia) · [Decisões técnicas](#decisões-técnicas) · [Como rodar](#como-rodar)
 
@@ -22,8 +22,8 @@ Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis
 - **Catálogo com filtros** por faixa etária, ambiente e linha. O estado dos filtros fica na URL, então a busca pode ser compartilhada.
 - **Página de produto** com galeria, escolha de cores, quantidade e abas técnicas (descritivo e tabela de alturas por tamanho).
 - **Lista de orçamento** que persiste no navegador e fica sincronizada entre abas abertas.
-- **Formulário de orçamento** com máscaras, validação de CNPJ pelos dígitos verificadores, mensagens de erro por campo e foco no primeiro campo inválido.
-- **Envio por WhatsApp ou e-mail** com número do pedido e página de confirmação com o resumo.
+- **Formulário de orçamento** curto, com máscara de telefone, mensagens de erro por campo e foco no primeiro campo inválido.
+- **Envio pelo WhatsApp** com número do pedido e página de confirmação com o resumo.
 - **SEO:** metadados por página, `sitemap.xml`, `robots.txt`, dados estruturados (JSON-LD) e imagem de compartilhamento.
 - **Acessibilidade:** foco visível, link "Pular para o conteúdo", alvos de toque de 44 px e estados que não dependem só de cor.
 - **Layout responsivo** do celular ao desktop, com animações de entrada e rolagem suave na página inicial.
@@ -151,7 +151,7 @@ npm run dev                  # http://localhost:3000
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Domínio público (sitemap, robots, links canônicos, dados estruturados) |
 | `NEXT_PUBLIC_WHATSAPP` | WhatsApp comercial, só dígitos, com 55 + DDD |
-| `NEXT_PUBLIC_EMAIL_COMERCIAL` | E-mail que recebe os pedidos de orçamento |
+| `NEXT_PUBLIC_EMAIL_COMERCIAL` | E-mail comercial exibido no site |
 | `ANTHROPIC_API_KEY` | Chave da API da Anthropic, usada só no servidor pelo assistente |
 
 Sem essas variáveis o site funciona, mostra os dados de contato como pendentes e avisa que o envio ainda não está disponível. Sem a chave da Anthropic, só o assistente fica indisponível.
@@ -175,13 +175,13 @@ O registro completo está em [`docs/decisoes.md`](docs/decisoes.md). As principa
 - **Tipografia como utilitários `type-*`.** Cada estilo de texto aplica família, tamanho, altura de linha e peso juntos, em `rem` para respeitar o zoom do navegador.
 - **Filtros do catálogo na URL.** A página é pré-renderizada com o catálogo completo, e os filtros são aplicados no navegador com `useSearchParams`, sem recarregar a página nem poluir o histórico.
 - **Lista de orçamento como store externa.** Em vez de Context com `useEffect`, a lista é uma store lida com `useSyncExternalStore` e salva no `localStorage`. Isso evita erro de hidratação (no servidor a lista começa vazia) e mantém abas abertas sincronizadas pelo evento `storage`. Os dados lidos do `localStorage` são validados antes do uso.
-- **Envio do orçamento sem back-end.** O pedido sai pronto por WhatsApp ou e-mail; a única rota de servidor é a do assistente. Assim o site não armazena dados pessoais em servidor, o que simplifica a adequação à LGPD. Os dados do formulário não são salvos no navegador.
+- **Envio do orçamento sem back-end.** O pedido sai pronto pelo WhatsApp; a única rota de servidor é a do assistente. Assim o site não armazena dados pessoais em servidor, o que simplifica a adequação à LGPD. Os dados do formulário não são salvos no navegador.
 - **Acessibilidade além do design.** Estados que o design não previa (erro em campo, foco, chip ativo, opção marcada) foram criados sem depender só de cor, e as áreas de toque têm no mínimo 44 px.
 
 ## Qualidade
 
 - **Integração contínua:** a cada push na `main` e a cada pull request, o GitHub Actions roda lint, verificação de tipos, testes, build de produção e os testes ponta a ponta.
-- **Testes unitários e de componentes:** validação do formulário (CNPJ, telefone, campos obrigatórios), o botão "Adicionar ao orçamento" e o cálculo de quantidades do assistente.
+- **Testes unitários e de componentes:** validação do formulário (telefone, campos obrigatórios), o botão "Adicionar ao orçamento" e o cálculo de quantidades do assistente.
 - **Teste ponta a ponta do orçamento**, no desktop e no celular: adiciona um produto, tenta enviar o formulário vazio, preenche os dados e confere a mensagem enviada ao WhatsApp e a página de confirmação.
 
 ## Padrões do repositório

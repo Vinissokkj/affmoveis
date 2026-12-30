@@ -65,10 +65,10 @@ export default function PrivacidadePage() {
                 O site só coleta dados pessoais no formulário do <Link href="/orcamento" className="text-link underline hover:text-brand">Meu Orçamento</Link>, e apenas quando você decide enviar a solicitação:
               </p>
               <ul>
-                <li>tipo de cliente, nome e cargo;</li>
-                <li>órgão ou razão social e CNPJ;</li>
-                <li>cidade/UF, e-mail e telefone/WhatsApp;</li>
-                <li>número da ata ou do edital (opcional);</li>
+                <li>empresa e nome para contato;</li>
+                <li>telefone e e-mail;</li>
+                <li>seu segmento (escola, universidade, revenda etc.);</li>
+                <li>a mensagem que você escrever (opcional);</li>
                 <li>os itens, as cores e as quantidades do orçamento.</li>
               </ul>
               <p>Não usamos cookies de publicidade nem ferramentas de rastreamento ou estatística de navegação.</p>
@@ -84,9 +84,8 @@ export default function PrivacidadePage() {
 
             <Bloco id="envio" titulo="4. Como os dados chegam até nós">
               <p>
-                O site não guarda os dados do formulário em servidor. Ao enviar, você escolhe o canal: o WhatsApp ou o seu
-                programa de e-mail é aberto com a mensagem pronta, e o envio acontece por esse serviço, sujeito também às
-                políticas de privacidade dele.
+                O site não guarda os dados do formulário em servidor. Ao enviar, o WhatsApp é aberto com a mensagem pronta, e o
+                envio acontece por esse serviço, sujeito também às políticas de privacidade dele.
               </p>
               <p>
                 No seu navegador ficam guardados apenas os itens do orçamento e o resumo do último pedido (número, data, canal
@@ -97,8 +96,8 @@ export default function PrivacidadePage() {
 
             <Bloco id="armazenamento" titulo="5. Armazenamento e prazo de guarda">
               <p>
-                O site não armazena os dados do seu pedido de orçamento. Ao enviar, a mensagem segue pelo WhatsApp ou pelo
-                e-mail comercial da {empresa.nome}, e é nesses canais que ela fica guardada. No seu navegador ficam apenas os
+                O site não armazena os dados do seu pedido de orçamento. Ao enviar, a mensagem segue para o WhatsApp comercial
+                da {empresa.nome}, e é nele que ela fica guardada. No seu navegador ficam apenas os
                 itens do orçamento, sem dados pessoais; os dados de contato ficam só enquanto a aba estiver aberta.
               </p>
               <p>
