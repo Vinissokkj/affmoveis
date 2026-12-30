@@ -64,6 +64,12 @@ export const navPrincipal: NavLink[] = [
   { label: "Contato", href: "/contato" },
 ];
 
+/** Redes sociais oficiais (rodapé). */
+export const redesSociais = [
+  { nome: "Instagram", href: `https://www.instagram.com/${empresa.instagram.slice(1)}/` },
+  { nome: "Facebook", href: empresa.facebook },
+] as const;
+
 export type FooterItem = { label: string; href?: string };
 export type FooterColumn = { titulo: string; itens: FooterItem[] };
 
