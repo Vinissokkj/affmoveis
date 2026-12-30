@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { FinalCta } from "@/components/FinalCta";
 import { JsonLd } from "@/components/JsonLd";
 import { CatalogoHeroCompacto } from "@/components/catalog/CatalogoHero";
 import { ProductCard } from "@/components/ProductCard";
 import { Container } from "@/components/ui/Container";
+import { homeEditorial } from "@/content/home";
 import { getDestaques, destaquesTexto as t } from "@/content/destaques";
 import { produtoHref } from "@/content/products";
 import { openGraphBase, siteUrl } from "@/lib/seo";
@@ -64,12 +64,13 @@ export default function DestaquesPage() {
             </ul>
           )}
 
-          <Link
-            href="/produtos"
+          {/* <a> comum: recarrega a lista sem filtros e para nela, mesmo já estando em /produtos. */}
+          <a
+            href={homeEditorial.encerramento.ctaCatalogo.href}
             className="hm-btn inline-flex min-h-11 items-center self-start rounded-full border border-brand bg-page px-lg py-sm text-sm font-semibold text-primary"
           >
             Ver catálogo completo
-          </Link>
+          </a>
         </Container>
       </section>
 

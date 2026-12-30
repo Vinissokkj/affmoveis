@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
-import { CatalogoHero, CatalogoHeroCompacto } from "@/components/catalog/CatalogoHero";
+import { BotaoPdf, CatalogoHero, CatalogoHeroCompacto } from "@/components/catalog/CatalogoHero";
 import { DestaquesCarrossel } from "@/components/catalog/DestaquesCarrossel";
 import { LinhasCards } from "@/components/catalog/LinhasCards";
 import { TituloContraste } from "@/components/catalog/TituloContraste";
@@ -204,13 +204,16 @@ function CatalogoView({
           {compacto ? (
             <h2 className="sr-only">Resultados</h2>
           ) : (
-            <div className="flex flex-col gap-xs">
-              <TituloContraste
-                as="h2"
-                pequeno={linha ? "a linha" : "todos os"}
-                grande={linha ? linha.nome : "Modelos"}
-              />
-              {linha && <p className="max-w-[640px] type-body text-secondary">{linha.descricao}</p>}
+            <div className="flex flex-wrap items-end justify-between gap-md">
+              <div className="flex flex-col gap-xs">
+                <TituloContraste
+                  as="h2"
+                  pequeno={linha ? "a linha" : "todos os"}
+                  grande={linha ? linha.nome : "Modelos"}
+                />
+                {linha && <p className="max-w-[640px] type-body text-secondary">{linha.descricao}</p>}
+              </div>
+              <BotaoPdf />
             </div>
           )}
 
