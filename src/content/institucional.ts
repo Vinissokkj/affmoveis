@@ -138,7 +138,7 @@ export const faq = {
         {
           pergunta: "Como solicito um orçamento?",
           resposta: [
-            "No catálogo, abra o modelo que você quer, escolha as cores e clique em “Pedir orçamento no WhatsApp”. A mensagem já vai com o produto escolhido; informe também a quantidade e a cidade de entrega.",
+            "No catálogo, veja os modelos e as cores e clique em “Pedir orçamento no WhatsApp”. Na conversa, informe o modelo, a cor, a quantidade e a cidade de entrega.",
             "Se preferir, fale com o time comercial pelo telefone ou e-mail informados na página de contato.",
           ],
         },
