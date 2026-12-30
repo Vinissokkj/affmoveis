@@ -85,7 +85,7 @@ export function MainNav({ links }: MainNavProps) {
       </nav>
 
       <a
-        href={whatsappUrl("Olá! Vim pelo site e gostaria de um orçamento.") ?? "/contato"}
+        href={whatsappUrl() ?? "/contato"}
         target="_blank"
         rel="noopener noreferrer"
         className="site-whatsapp-btn inline-flex min-h-11 shrink-0 items-center gap-xs rounded-md py-2xs text-brand-deep hover:text-link"

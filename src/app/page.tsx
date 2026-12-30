@@ -47,7 +47,7 @@ const BOTAO_ESCURO_CONTORNO =
 
 export default function HomePage() {
   const { sequencia, sala, faixa, apresentacao, encerramento } = homeEditorial;
-  const whatsappHref = whatsappUrl("Olá! Gostaria de solicitar um orçamento de mobiliário escolar.");
+  const whatsappHref = whatsappUrl();
 
   return (
     <div className="relative overflow-x-clip text-primary">
