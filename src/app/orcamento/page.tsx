@@ -6,7 +6,7 @@ import { coresEstrutura, coresTampo, getProduto, produtos } from "@/content/prod
 
 export const metadata: Metadata = {
   title: "Meu Orçamento",
-  description: "Revise os itens, informe seus dados e envie a solicitação de orçamento por WhatsApp ou e-mail.",
+  description: "Revise os itens, informe seus dados e envie a solicitação de orçamento pelo WhatsApp.",
   robots: { index: false, follow: true },
 };
 

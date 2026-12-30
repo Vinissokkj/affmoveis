@@ -3,17 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Checkbox } from "@/components/ui/Checkbox";
-import { chipClasses } from "@/components/ui/FilterChip";
 import { InputField } from "@/components/ui/InputField";
-import { contato, isPendente } from "@/content/site";
-import { mailtoUrl, montarMensagem } from "@/lib/mensagem-orcamento";
+import { montarMensagem } from "@/lib/mensagem-orcamento";
 import { gerarNumero, orcamento, salvarEnvio, type ItemOrcamento } from "@/lib/orcamento";
 import {
   dadosIniciais,
-  mascararCnpj,
   mascararTelefone,
   ordemCampos,
-  tiposCliente,
+  segmentos,
   validar,
   validarCampo,
   type CampoValidado,
@@ -23,33 +20,31 @@ import {
 import { whatsappUrl } from "@/lib/whatsapp";
 
 const ROTULOS_CAMPOS: Record<CampoValidado, string> = {
-  nome: "Nome e cargo",
-  orgao: "Órgão, escola ou razão social",
-  cnpj: "CNPJ",
-  cidade: "Cidade / UF",
-  email: "E-mail corporativo ou institucional",
-  telefone: "Telefone / WhatsApp",
+  empresa: "Empresa",
+  telefone: "Telefone",
+  email: "E-mail",
+  nome: "Nome para contato",
+  segmento: "Segmento",
   lgpd: "Concordância LGPD",
 };
 
-/**
- * Formulário "Seus dados" integrado ao layout limpo de checkout (referência Pattern).
- * Campos exatamente os do design (LGPD: nada além disso). Só o nº da ata é opcional.
- */
+/** Formulário "Seus dados": poucos campos, no modelo pedido pelo cliente. Envia o pedido pelo WhatsApp. */
 export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
   const router = useRouter();
   const [dados, setDados] = useState<DadosCliente>(dadosIniciais);
   const [erros, setErros] = useState<Erros>({});
   const [tocados, setTocados] = useState<Partial<Record<CampoValidado, boolean>>>({});
   const [resumoErro, setResumoErro] = useState<string | null>(null);
-  const [aviso, setAviso] = useState<string | null>(null);
 
   const atualizar = <K extends keyof DadosCliente>(campo: K, valor: DadosCliente[K]) => {
     const novo = { ...dados, [campo]: valor };
     setDados(novo);
-    if (campo !== "tipo" && campo !== "ata" && (tocados[campo as CampoValidado] || erros[campo as CampoValidado])) {
-      setErros((e) => ({ ...e, [campo]: validarCampo(campo as CampoValidado, novo) }));
-    }
+    // Revalida só o que já foi tocado ou está com erro (o segmento muda a exigência da empresa).
+    setErros((e) =>
+      Object.fromEntries(
+        ordemCampos.filter((c) => tocados[c] || e[c]).map((c) => [c, validarCampo(c, novo)]),
+      ),
+    );
   };
 
   const sair = (campo: CampoValidado) => {
@@ -57,8 +52,8 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
     setErros((e) => ({ ...e, [campo]: validarCampo(campo, dados) }));
   };
 
-  const enviar = (canal: "whatsapp" | "email") => {
-    setAviso(null);
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
     const encontrados = validar(dados);
     setErros(encontrados);
     const invalidos = ordemCampos.filter((c) => encontrados[c]);
@@ -74,40 +69,15 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
     setResumoErro(null);
 
     const numero = gerarNumero();
-    let url: string | null;
-    if (canal === "whatsapp") {
-      url = whatsappUrl(montarMensagem(numero, itens, dados));
-      if (!url) {
-        setAviso(
-          `O envio por WhatsApp ainda não está disponível: o número comercial não foi configurado.${
-            isPendente(contato.email) ? "" : " Use o envio por e-mail."
-          }`,
-        );
-        return;
-      }
-      window.open(url, "_blank", "noopener,noreferrer");
-    } else {
-      if (isPendente(contato.email)) {
-        setAviso(
-          `O envio por e-mail ainda não está disponível: o e-mail comercial não foi configurado.${
-            whatsappUrl() ? " Use o envio por WhatsApp." : ""
-          }`,
-        );
-        return;
-      }
-      url = mailtoUrl(
-        contato.email,
-        `Solicitação de orçamento nº ${numero}`,
-        montarMensagem(numero, itens, dados, { negrito: false }),
-      );
-      window.location.href = url;
-    }
+    // O número comercial está sempre definido em content/site.
+    const url = whatsappUrl(montarMensagem(numero, itens, dados))!;
+    window.open(url, "_blank", "noopener,noreferrer");
 
     salvarEnvio(
       {
         numero,
         data: new Date().toISOString(),
-        canal,
+        canal: "whatsapp",
         itens: itens.map(({ slug, codigo, nome, corEstrutura, corTampo, quantidade }) => ({
           slug,
           codigo,
@@ -121,11 +91,6 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
     );
     orcamento.limpar();
     router.push("/orcamento/enviado");
-  };
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    enviar("whatsapp");
   };
 
   const campo = (nome: CampoValidado) => ({
@@ -146,7 +111,7 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-xs border-b border-sky pb-sm">
         <h2 id="seus-dados-titulo" className="font-sans text-xl font-extrabold text-brand-deep">
-          Dados para emissão da proposta
+          Seus dados
         </h2>
         <span className="type-caption text-secondary">Campos com * são obrigatórios</span>
       </div>
@@ -178,109 +143,97 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         </div>
       )}
 
-      <fieldset className="flex flex-col gap-xs pt-2xs">
-        <legend className="mb-xs type-body-sm font-medium text-primary">Tipo de comprador</legend>
-        <div className="flex flex-wrap gap-xs">
-          {tiposCliente.map((t) => {
-            const marcado = dados.tipo === t.valor;
-            return (
-              <label key={t.valor} className="relative cursor-pointer">
-                <input
-                  type="radio"
-                  name="tipo"
-                  value={t.valor}
-                  checked={marcado}
-                  onChange={() => atualizar("tipo", t.valor)}
-                  className="peer sr-only"
-                />
-                <span
-                  className={`${chipClasses(marcado)} peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[color:var(--color-border-focus)]`}
-                >
-                  {t.rotulo}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
-
-      <div className="grid gap-md sm:grid-cols-2">
+      <div className="grid gap-md sm:grid-cols-3">
         <InputField
-          {...campo("nome")}
-          id="orc-nome"
+          {...campo("empresa")}
+          required={dados.segmento !== "Pessoa física"}
+          aria-required={dados.segmento !== "Pessoa física"}
+          id="orc-empresa"
           maxLength={120}
-          label="Nome e cargo"
-          placeholder="Seu nome completo"
-          autoComplete="name"
-          value={dados.nome}
-          onChange={(e) => atualizar("nome", e.target.value)}
-        />
-        <InputField
-          {...campo("orgao")}
-          id="orc-orgao"
-          maxLength={120}
-          label="Órgão, escola ou razão social"
-          placeholder="Ex.: Secretaria Municipal de Educação"
+          label="Empresa"
           autoComplete="organization"
-          value={dados.orgao}
-          onChange={(e) => atualizar("orgao", e.target.value)}
-        />
-      </div>
-
-      <div className="grid gap-md sm:grid-cols-2">
-        <InputField
-          {...campo("cnpj")}
-          id="orc-cnpj"
-          label="CNPJ"
-          placeholder="00.000.000/0000-00"
-          inputMode="numeric"
-          value={dados.cnpj}
-          onChange={(e) => atualizar("cnpj", mascararCnpj(e.target.value))}
-        />
-        <InputField
-          {...campo("cidade")}
-          id="orc-cidade"
-          maxLength={120}
-          label="Cidade / UF"
-          placeholder="Ex.: Cidade / UF"
-          autoComplete="address-level2"
-          value={dados.cidade}
-          onChange={(e) => atualizar("cidade", e.target.value)}
-        />
-      </div>
-
-      <div className="grid gap-md sm:grid-cols-2">
-        <InputField
-          {...campo("email")}
-          id="orc-email"
-          maxLength={254}
-          label="E-mail corporativo ou institucional"
-          type="email"
-          placeholder="voce@orgao.gov.br"
-          autoComplete="email"
-          value={dados.email}
-          onChange={(e) => atualizar("email", e.target.value)}
+          value={dados.empresa}
+          onChange={(e) => atualizar("empresa", e.target.value)}
         />
         <InputField
           {...campo("telefone")}
           id="orc-telefone"
-          label="Telefone / WhatsApp"
+          label="Telefone"
           type="tel"
-          placeholder="(00) 00000-0000"
           autoComplete="tel-national"
           value={dados.telefone}
           onChange={(e) => atualizar("telefone", mascararTelefone(e.target.value))}
         />
+        <InputField
+          {...campo("email")}
+          id="orc-email"
+          maxLength={254}
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          value={dados.email}
+          onChange={(e) => atualizar("email", e.target.value)}
+        />
       </div>
 
       <InputField
-        id="orc-ata"
-        maxLength={80}
-        label="Nº da ata de registro de preços ou edital (opcional)"
-        placeholder="Informe caso a compra seja por adesão ou pregão"
-        value={dados.ata}
-        onChange={(e) => atualizar("ata", e.target.value)}
+        {...campo("nome")}
+        id="orc-nome"
+        maxLength={120}
+        label="Nome para contato"
+        autoComplete="name"
+        value={dados.nome}
+        onChange={(e) => atualizar("nome", e.target.value)}
       />
+
+      <div className="grid gap-md sm:grid-cols-[auto_1fr] sm:gap-xl">
+        <fieldset aria-describedby={erros.segmento ? "orc-segmento-erro" : undefined}>
+          <legend className="type-body-sm text-primary">
+            Qual seu segmento?
+            <span aria-hidden="true" className="text-error">
+              {" "}
+              *
+            </span>
+          </legend>
+          <div className="grid grid-cols-2 gap-x-md sm:grid-cols-1">
+            {segmentos.map((s, i) => (
+              <label key={s} className="flex min-h-11 cursor-pointer items-center gap-xs type-body-sm text-primary sm:min-h-9">
+                <input
+                  id={i === 0 ? "orc-segmento" : undefined}
+                  type="radio"
+                  name="segmento"
+                  value={s}
+                  required
+                  checked={dados.segmento === s}
+                  onChange={() => atualizar("segmento", s)}
+                  className="size-5 shrink-0 cursor-pointer accent-brand"
+                />
+                {s}
+              </label>
+            ))}
+          </div>
+          {erros.segmento && (
+            <p id="orc-segmento-erro" className="type-body-sm text-error">
+              {erros.segmento}
+            </p>
+          )}
+        </fieldset>
+
+        <div className="flex min-w-0 flex-col gap-2xs">
+          <label htmlFor="orc-mensagem" className="type-body-sm text-primary">
+            Mensagem
+          </label>
+          <textarea
+            id="orc-mensagem"
+            maxLength={1000}
+            rows={5}
+            placeholder="Ex.: cidade de entrega, prazo ou dúvidas"
+            value={dados.mensagem}
+            onChange={(e) => atualizar("mensagem", e.target.value)}
+            className="w-full flex-1 rounded-md border border-input bg-page px-md py-sm type-body text-primary placeholder:text-secondary hover:border-brand focus:border-focus"
+          />
+        </div>
+      </div>
 
       <div className="flex flex-col gap-2xs border-t border-sky pt-sm">
         <Checkbox
@@ -307,38 +260,12 @@ export function QuoteForm({ itens }: { itens: ItemOrcamento[] }) {
         )}
       </div>
 
-      {aviso && (
-        <p role="alert" className="rounded-md border border-sky bg-sky p-sm type-body-sm text-primary">
-          {aviso}
-        </p>
-      )}
-
-      {/* Barra de ações estilo botão "Continue" da referência Pattern */}
-      <div className="flex flex-col gap-sm border-t border-sky pt-md sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-xs">
-          <button
-            type="button"
-            onClick={() => enviar("email")}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-semibold text-primary transition-colors hover:border-brand hover:bg-sky"
-          >
-            Enviar por e-mail
-          </button>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-sky bg-page px-md py-xs type-body-sm font-medium text-secondary transition-colors hover:border-brand hover:bg-sky hover:text-primary"
-          >
-            Baixar PDF
-          </button>
-        </div>
-
-        <button
-          type="submit"
-          className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-md bg-action px-xl py-sm type-button text-on-action shadow-xs transition-colors hover:bg-action-hover hover:text-on-action-hover"
-        >
-          Enviar orçamento pelo WhatsApp
-        </button>
-      </div>
+      <button
+        type="submit"
+        className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-md bg-action px-xl py-sm type-button text-on-action shadow-xs transition-colors hover:bg-action-hover hover:text-on-action-hover"
+      >
+        Enviar pelo WhatsApp
+      </button>
 
       <p className="type-caption text-secondary">
         Atendimento direto da fábrica · Respondemos em até 1 hora no horário de atendimento.

@@ -18,19 +18,19 @@ test.describe("fluxo de orçamento", () => {
       resumo.getByRole("button", { name: "Remover Conjunto retangular em resina empilhável do orçamento" }),
     ).toBeVisible();
 
-    const enviar = page.getByRole("button", { name: "Enviar orçamento pelo WhatsApp" });
+    const enviar = page.getByRole("button", { name: "Enviar pelo WhatsApp" });
 
     // Formulário vazio: o envio é bloqueado e os erros aparecem.
     await enviar.click();
-    await expect(page.getByText("Corrija os 7 campos destacados para enviar.")).toBeVisible();
+    await expect(page.getByText("Corrija os 6 campos destacados para enviar.")).toBeVisible();
     await expect(page).toHaveURL(/\/orcamento$/);
 
-    await page.getByLabel("Nome e cargo").fill("Maria Souza, diretora");
-    await page.getByLabel("Órgão, escola ou razão social").fill("Escola Municipal Exemplo");
-    await page.getByLabel("CNPJ").fill("11222333000181");
-    await page.getByLabel("Cidade / UF").fill("Niterói/RJ");
-    await page.getByLabel("E-mail corporativo ou institucional").fill("compras@exemplo.gov.br");
-    await page.getByLabel("Telefone / WhatsApp").fill("21999998888");
+    await page.getByLabel("Empresa").fill("Escola Exemplo");
+    await page.getByLabel("Telefone").fill("21999998888");
+    await page.getByLabel("E-mail").fill("compras@exemplo.com.br");
+    await page.getByLabel("Nome para contato").fill("Maria Souza");
+    await page.getByRole("radio", { name: "Escola" }).check();
+    await page.getByLabel("Mensagem", { exact: true }).fill("Entrega em Niterói");
     await page.getByRole("checkbox", { name: /Concordo com o uso dos meus dados/ }).check();
 
     const abaWhatsApp = context.waitForEvent("page");
@@ -40,7 +40,8 @@ test.describe("fluxo de orçamento", () => {
     const url = decodeURIComponent(whatsapp.url());
     expect(url).toContain("https://wa.me/5521999999999");
     expect(url).toContain("COD. AFF 05");
-    expect(url).toContain("CNPJ: 11.222.333/0001-81");
+    expect(url).toContain("Segmento: Escola");
+    expect(url).toContain("Mensagem: Entrega em Niterói");
 
     await expect(page).toHaveURL(/\/orcamento\/enviado$/);
     await expect(page.getByText("Resumo do pedido enviado")).toBeVisible();

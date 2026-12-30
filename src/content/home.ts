@@ -38,7 +38,7 @@ export const comoFunciona = {
   titulo: "Orçamento em três passos",
   passos: [
     { titulo: "Escolha os itens", texto: "Monte sua lista no catálogo, com quantidades e cores." },
-    { titulo: "Informe seus dados", texto: "Órgão ou empresa, CNPJ, cidade e prazo desejado." },
+    { titulo: "Informe seus dados", texto: "Nome, empresa, telefone e e-mail." },
     { titulo: "Receba a proposta", texto: "Nossa equipe responde em até 1 hora no horário de atendimento." },
   ],
 };
