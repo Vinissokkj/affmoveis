@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { contato, type NavLink } from "@/content/site";
+import type { NavLink } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { EVENTO_IR_AMBIENTE } from "@/lib/eventos";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -88,16 +88,13 @@ export function MainNav({ links }: MainNavProps) {
         href={whatsappUrl("Olá! Vim pelo site e gostaria de um orçamento.") ?? "/contato"}
         target="_blank"
         rel="noopener noreferrer"
-        className="site-whatsapp-btn inline-flex min-h-11 shrink-0 items-center gap-xs rounded-md bg-brand px-sm py-2xs text-on-brand hover:bg-brand-deep sm:gap-sm sm:pr-md"
+        className="site-whatsapp-btn inline-flex min-h-11 shrink-0 items-center gap-xs rounded-md py-2xs text-brand-deep hover:text-link"
       >
-        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-whatsapp sm:size-9">
-          <WhatsAppIcon className="size-4 sm:size-5" />
+        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-whatsapp text-on-brand">
+          <WhatsAppIcon className="size-5" />
         </span>
-        <span className="text-sm font-semibold sm:hidden">WhatsApp</span>
-        <span className="hidden flex-col leading-tight sm:flex">
-          <span className="text-base font-semibold whitespace-nowrap tabular-nums">{contato.whatsapps[0].numero}</span>
-          <span className="text-xs font-medium">Peça seu orçamento</span>
-        </span>
+        {/* No celular o texto quebra em duas linhas para caber ao lado do menu. */}
+        <span className="max-w-20 text-sm leading-tight font-semibold sm:max-w-none">Peça seu orçamento</span>
         <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
       </a>
 
