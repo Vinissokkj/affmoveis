@@ -8,7 +8,7 @@ import { contatoPagina } from "@/content/institucional";
 import { contato, empresa, exibir, isPendente, telHref } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { MENSAGEM_PADRAO, whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contato",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
  * Contato — fundos de marca (sky) com cartões brancos por cima.
  */
 export default function ContatoPage() {
-  const mensagem = encodeURIComponent("Olá! Gostaria de falar com o time comercial da AFFMOVEIS.");
+  const mensagem = encodeURIComponent(MENSAGEM_PADRAO);
   const email = exibir(contato.email);
 
   const canais = [
@@ -158,7 +158,7 @@ export default function ContatoPage() {
               </p>
               <div className="mt-auto flex flex-col gap-sm pt-xs sm:flex-row">
                 <a
-                  href={whatsappUrl("Olá! Vim pelo site e gostaria de um orçamento.") ?? undefined}
+                  href={whatsappUrl() ?? undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"

@@ -15,9 +15,7 @@ const BOTAO =
  */
 export function FinalCta() {
   const { encerramento } = homeEditorial;
-  const whatsapp = whatsappUrl(
-    "Olá! Gostaria de solicitar uma cotação de mobiliário escolar.",
-  );
+  const whatsapp = whatsappUrl();
 
   return (
     <section
