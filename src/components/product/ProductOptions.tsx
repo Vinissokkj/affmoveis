@@ -7,31 +7,19 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export type ProductOptionsProps = {
-  produto: {
-    codigo: string;
-    nome: string;
-  };
   estruturas: readonly SwatchOption[];
   tampos: readonly SwatchOption[];
-  /** Paleta de resina: só informativa (não entra na mensagem). */
+  /** Paleta de resina: só informativa. */
   resinas?: readonly SwatchOption[];
 };
 
 /**
- * Cores do produto e botão do WhatsApp (a mensagem leva o modelo e as cores escolhidas), em cartão branco (.brand-surface) sobre o fundo de página.
+ * Cores do produto e botão do WhatsApp, em cartão branco (.brand-surface) sobre o fundo de página.
  */
-export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: ProductOptionsProps) {
+export function ProductOptions({ estruturas, tampos, resinas = [] }: ProductOptionsProps) {
   const [corEstrutura, setCorEstrutura] = useState<string>(estruturas[0]?.slug ?? "");
   const [corTampo, setCorTampo] = useState<string>(tampos[0]?.slug ?? "");
-
-  const nomeEstrutura = estruturas.find((c) => c.slug === corEstrutura)?.nome;
-  const nomeTampo = tampos.find((c) => c.slug === corTampo)?.nome;
-  const cores = [nomeEstrutura && `estrutura ${nomeEstrutura}`, nomeTampo && `tampo ${nomeTampo}`]
-    .filter(Boolean)
-    .join(", ");
-  const whatsapp = whatsappUrl(
-    `Olá! Vim pelo site e gostaria de um orçamento do produto ${produto.nome} (${produto.codigo})${cores && `, cor: ${cores}`}.`,
-  );
+  const whatsapp = whatsappUrl();
 
   return (
     <div className="brand-surface flex flex-col gap-md p-lg">

@@ -9,10 +9,10 @@ test.describe("pedido pelo WhatsApp", () => {
     await expect(page.locator('a[href^="/orcamento"]')).toHaveCount(0);
   });
 
-  test("página do produto leva o modelo na mensagem", async ({ page }) => {
+  test("página do produto usa a mensagem padrão", async ({ page }) => {
     await page.goto("/produtos/aff-05-conjunto-retangular-em-resina-empilhavel");
     const href = await page.getByRole("link", { name: /Pedir orçamento no WhatsApp/ }).getAttribute("href");
-    expect(decodeURIComponent(href!)).toContain("Conjunto retangular em resina empilhável (AFF 05)");
+    expect(decodeURIComponent(href!)).toContain("Gostaria de conhecer as opções de mobiliário escolar da AFF Móveis.");
   });
 
   test("endereço antigo do orçamento leva ao contato", async ({ page }) => {

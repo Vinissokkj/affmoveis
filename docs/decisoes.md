@@ -318,6 +318,6 @@ A pedido do cliente, a página inicial **deixou de seguir o Figma**. A referênc
 
 A pedido do cliente, o site deixou de ter lista de orçamento, formulário e assistente com IA. O objetivo passou a ser mostrar os produtos.
 - O botão "Orçamento (n)" do topo virou o botão do WhatsApp comercial, com o número visível.
-- Na página do produto, as cores continuam selecionáveis e vão na mensagem do WhatsApp.
+- Na página do produto, as cores continuam selecionáveis. A pedido da cliente, todos os botões de WhatsApp usam a mesma mensagem, sem produto nem cor.
 - `/orcamento` e `/orcamento/enviado` redirecionam para `/contato`.
 - As decisões acima sobre orçamento, envio e PDF valem só para a versão anterior (commit `3d6a166`).

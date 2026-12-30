@@ -176,7 +176,7 @@ function CatalogoView({
     ),
   ];
 
-  const whatsapp = whatsappUrl("Olá! Não encontrei no catálogo o item que procuro. Podem me ajudar?");
+  const whatsapp = whatsappUrl();
 
   return (
     <>

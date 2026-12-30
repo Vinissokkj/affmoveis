@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Vinissokkj/affmoveis/actions/workflows/ci.yml/badge.svg)](https://github.com/Vinissokkj/affmoveis/actions/workflows/ci.yml)
 
-Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis escolares do Rio de Janeiro. O visitante navega pelo catálogo, vê medidas e cores de cada modelo e pede o orçamento pelo WhatsApp da fábrica, com o produto escolhido já escrito na mensagem.
+Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis escolares do Rio de Janeiro. O visitante navega pelo catálogo, vê medidas e cores de cada modelo e pede o orçamento pelo WhatsApp da fábrica.
 
 **Em produção:** [www.affmoveis.center](https://www.affmoveis.center) · [Versão com assistente de IA](#versão-com-assistente-de-ia) · [Decisões técnicas](#decisões-técnicas) · [Como rodar](#como-rodar)
 
@@ -18,7 +18,7 @@ Site institucional e catálogo de produtos da **AFFMOVEIS**, fábrica de móveis
 
 - **Catálogo com filtros** por faixa etária, ambiente e linha. O estado dos filtros fica na URL, então a busca pode ser compartilhada.
 - **Página de produto** com galeria, escolha de cores e abas técnicas (descritivo e tabela de alturas por tamanho).
-- **Pedido pelo WhatsApp:** o número fica no topo de todas as páginas, e o botão do produto abre a conversa com o modelo e as cores escolhidas.
+- **Pedido pelo WhatsApp:** o número fica no topo de todas as páginas, e todos os botões abrem a conversa com a mesma mensagem pronta.
 - **SEO:** metadados por página, `sitemap.xml`, `robots.txt`, dados estruturados (JSON-LD) e imagem de compartilhamento.
 - **Acessibilidade:** foco visível, link "Pular para o conteúdo", alvos de toque de 44 px e estados que não dependem só de cor.
 - **Layout responsivo** do celular ao desktop, com animações de entrada e rolagem suave na página inicial.
@@ -105,7 +105,7 @@ O registro completo está em [`docs/decisoes.md`](docs/decisoes.md). As principa
 ## Qualidade
 
 - **Integração contínua:** a cada push na `main` e a cada pull request, o GitHub Actions roda lint, verificação de tipos, testes, build de produção e os testes ponta a ponta.
-- **Teste de componente:** a mensagem do WhatsApp leva o produto e as cores escolhidas.
+- **Teste de componente:** o botão do produto abre o WhatsApp com a mensagem padrão.
 - **Testes ponta a ponta**, no desktop e no celular: botão do WhatsApp no topo, mensagem da página do produto e redirecionamento do endereço antigo do orçamento.
 
 ## Padrões do repositório

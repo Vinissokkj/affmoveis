@@ -115,9 +115,9 @@ export function Footer() {
                             href={rede.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex size-12 items-center justify-center rounded-full bg-page text-brand-deep transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            className="inline-flex size-9 items-center justify-center rounded-full bg-page text-brand-deep transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
-                            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5">
                               {ICONE_REDE[rede.nome]}
                             </svg>
                             <span className="sr-only">{rede.nome} (abre em nova aba)</span>
