@@ -8,6 +8,7 @@ import { contatoPagina } from "@/content/institucional";
 import { contato, empresa, exibir, isPendente, telHref } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { openGraphBase } from "@/lib/seo";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contato",
@@ -154,20 +155,23 @@ export default function ContatoPage() {
                 Precisa de um orçamento?
               </h2>
               <p className="type-body text-secondary">
-                Monte a lista no catálogo e envie pelo “Meu Orçamento”: o pedido chega com itens, quantidades e cores.
+                Diga no WhatsApp quais modelos, quantidades e cores você precisa. Nossa equipe responde com a proposta.
               </p>
               <div className="mt-auto flex flex-col gap-sm pt-xs sm:flex-row">
-                <Link
-                  href="/produtos"
+                <a
+                  href={whatsappUrl("Olá! Vim pelo site e gostaria de um orçamento.") ?? undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
                 >
-                  Ver produtos
-                </Link>
+                  Falar no WhatsApp
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
                 <Link
-                  href="/orcamento"
+                  href="/produtos"
                   className="hm-btn inline-flex min-h-11 items-center justify-center rounded-md border border-sky bg-page px-xl py-sm text-sm font-semibold text-brand-deep hover:border-brand"
                 >
-                  Meu Orçamento
+                  Ver produtos
                 </Link>
               </div>
             </section>

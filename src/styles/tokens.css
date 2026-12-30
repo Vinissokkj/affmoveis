@@ -77,6 +77,7 @@
   --color-bg-brand-deep: var(--navy-900);
   --color-bg-brand-darker: var(--navy-950);
   --color-bg-info: #e6effc;
+  --color-bg-whatsapp: #1b8f4b;
   --color-bg-action: var(--red-600);
   --color-bg-action-hover: var(--red-700);
   --color-bg-accent: var(--yellow-400);
@@ -126,6 +127,7 @@
   --background-color-brand-deep: var(--color-bg-brand-deep);
   --background-color-brand-darker: var(--color-bg-brand-darker);
   --background-color-info: var(--color-bg-info);
+  --background-color-whatsapp: var(--color-bg-whatsapp);
   --background-color-action: var(--color-bg-action);
   --background-color-action-hover: var(--color-bg-action-hover);
   --background-color-accent: var(--color-bg-accent);

@@ -313,3 +313,11 @@ A pedido do cliente, a página inicial **deixou de seguir o Figma**. A referênc
 - axe-core 4.10.2: **0 violações** no desktop (1440 px) e no celular (375 px).
 - Sem rolagem horizontal no celular; todos os links internos da home respondem.
 - **Não conferido:** a fluidez das animações em tempo real. O navegador de teste roda a cerca de 1 quadro por segundo; só os estados inicial e final foram verificados.
+
+## 2026-12-30 — Site só com o catálogo
+
+A pedido do cliente, o site deixou de ter lista de orçamento, formulário e assistente com IA. O objetivo passou a ser mostrar os produtos.
+- O botão "Orçamento (n)" do topo virou o botão do WhatsApp comercial, com o número visível.
+- Na página do produto, as cores continuam selecionáveis e vão na mensagem do WhatsApp.
+- `/orcamento` e `/orcamento/enviado` redirecionam para `/contato`.
+- As decisões acima sobre orçamento, envio e PDF valem só para a versão anterior (commit `3d6a166`).

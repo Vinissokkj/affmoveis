@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/orgaos-publicos", destination: "/", permanent: true },
+      // O carrinho de orçamento saiu do site em 30/12/2026.
+      { source: "/orcamento/:caminho*", destination: "/contato", permanent: true },
       {
         source: "/produtos/aff-10-conjunto-hexagonal",
         destination: "/produtos/aff-22-conjunto-hexagonal-em-formica",

@@ -219,7 +219,7 @@ async function ProdutoConteudo({ slug }: { slug: string }) {
               </ul>
             )}
             <ProductOptions
-              produto={{ slug: produto.slug, codigo: produto.codigo, nome: produto.nome }}
+              produto={{ codigo: produto.codigo, nome: produto.nome }}
               estruturas={estruturas}
               tampos={tampos}
               resinas={resinas}

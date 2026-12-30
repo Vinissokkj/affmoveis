@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Button — Figma "Components" › Button (nó 2:16).
- * Variantes: primary (ação de orçamento), secondary (contorno) e tertiary (texto).
+ * Variantes: primary (ação principal), secondary (contorno) e tertiary (texto).
  * O estado "Hover" do Figma é aplicado via CSS (:hover).
  *
  * Regra de contraste: o primário usa texto azul-escuro (text-on-action) sobre o laranja;

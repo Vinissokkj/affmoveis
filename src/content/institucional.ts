@@ -53,7 +53,7 @@ export const qualidade = {
   cores: {
     eyebrow: "Cores disponíveis",
     titulo: "Paletas de estrutura, fórmica e resina",
-    nota: "Amostras ilustrativas; pequenas variações podem ocorrer. Indique as cores desejadas no pedido de orçamento.",
+    nota: "Amostras ilustrativas; pequenas variações podem ocorrer. Indique as cores desejadas ao pedir o orçamento.",
   },
   tamanhos: {
     titulo: "Tamanhos disponíveis",
@@ -71,7 +71,7 @@ export const qualidade = {
 
 export const contatoPagina = {
   titulo: "Contato",
-  descricao: "Fale com o time comercial da AFFMOVEIS. Para pedir orçamento, use o “Meu Orçamento”.",
+  descricao: "Fale com o time comercial da AFFMOVEIS. Para pedir orçamento, chame no WhatsApp.",
 };
 
 /**
@@ -106,14 +106,14 @@ export const faq = {
           pergunta: "Vocês entregam para todo o Brasil?",
           resposta: [
             `Sim. A AFFMOVEIS entrega para todos os estados do Brasil.`,
-            "Informe a cidade e o estado de entrega no pedido de orçamento para que o frete e o prazo sejam calculados junto com a proposta.",
+            "Informe a cidade e o estado de entrega ao pedir o orçamento para que o frete e o prazo sejam calculados junto com a proposta.",
           ],
         },
         {
           pergunta: "Qual é o valor dos móveis?",
           resposta: [
             "Os valores são informados somente por orçamento. O preço depende do modelo, do tamanho, das cores, da quantidade e do local de entrega, por isso não publicamos uma tabela de preços.",
-            "Monte a sua lista no catálogo, adicione os itens ao “Meu orçamento” e envie o pedido: o time comercial responde com a proposta.",
+            "Veja os modelos no catálogo e chame no WhatsApp: o time comercial responde com a proposta.",
           ],
         },
         {
@@ -138,8 +138,8 @@ export const faq = {
         {
           pergunta: "Como solicito um orçamento?",
           resposta: [
-            "No catálogo, escolha os modelos, as quantidades e as cores e clique em “Adicionar ao orçamento”. Depois, abra o “Meu orçamento”, preencha seus dados e envie.",
-            "Se preferir, fale com o time comercial pelo WhatsApp, telefone ou e-mail informados na página de contato.",
+            "No catálogo, abra o modelo que você quer, escolha as cores e clique em “Pedir orçamento no WhatsApp”. A mensagem já vai com o produto escolhido; informe também a quantidade e a cidade de entrega.",
+            "Se preferir, fale com o time comercial pelo telefone ou e-mail informados na página de contato.",
           ],
         },
         {
@@ -185,13 +185,13 @@ export const faq = {
         {
           pergunta: "Posso escolher as cores?",
           resposta: [
-            "Sim. A estrutura é pintada em branco, cinza, grafite ou preto. Os tampos em fórmica estão disponíveis em 8 cores: branco, marfim, cinza argila, amarelo cromo, azul real, cerâmica, verde claro e verde bandeira. As peças em resina têm 7 cores na linha adulto (vermelho, laranja, amarelo, bege, cinza, azul e verde) e 6 na linha infantil (vermelho, laranja, amarelo, verde, azul e lilás). Indique as cores desejadas no pedido de orçamento.",
+            "Sim. A estrutura é pintada em branco, cinza, grafite ou preto. Os tampos em fórmica estão disponíveis em 8 cores: branco, marfim, cinza argila, amarelo cromo, azul real, cerâmica, verde claro e verde bandeira. As peças em resina têm 7 cores na linha adulto (vermelho, laranja, amarelo, bege, cinza, azul e verde) e 6 na linha infantil (vermelho, laranja, amarelo, verde, azul e lilás). Indique as cores desejadas ao pedir o orçamento.",
           ],
         },
         {
           pergunta: "Vocês fazem móveis sob medida?",
           resposta: [
-            "Sim, alguns itens, como balcões e quadros, podem ser fabricados sob medida. Descreva a necessidade no pedido de orçamento para que o time comercial avalie. [confirmar quais linhas aceitam medidas especiais]",
+            "Sim, alguns itens, como balcões e quadros, podem ser fabricados sob medida. Descreva a necessidade ao pedir o orçamento para que o time comercial avalie. [confirmar quais linhas aceitam medidas especiais]",
           ],
         },
         {

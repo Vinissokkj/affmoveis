@@ -1,39 +1,36 @@
 "use client";
 
-import { useId, useState } from "react";
-import { AddToQuoteButton } from "@/components/quote/AddToQuoteButton";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { ColorSwatches, type SwatchOption } from "@/components/ui/ColorSwatches";
-import { QuantityStepper } from "@/components/ui/QuantityStepper";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { whatsappUrl } from "@/lib/whatsapp";
-
-/** Quantidade inicial exibida no Figma (nó 7:70). */
-export const QUANTIDADE_INICIAL = 100;
 
 export type ProductOptionsProps = {
   produto: {
-    slug: string;
     codigo: string;
     nome: string;
   };
   estruturas: readonly SwatchOption[];
   tampos: readonly SwatchOption[];
-  /** Paleta de resina: só informativa (não entra no orçamento). */
+  /** Paleta de resina: só informativa (não entra na mensagem). */
   resinas?: readonly SwatchOption[];
 };
 
 /**
- * Opções do produto em cartão branco (.brand-surface) sobre o fundo de página.
+ * Cores do produto e botão do WhatsApp (a mensagem leva o modelo e as cores escolhidas), em cartão branco (.brand-surface) sobre o fundo de página.
  */
 export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: ProductOptionsProps) {
-
   const [corEstrutura, setCorEstrutura] = useState<string>(estruturas[0]?.slug ?? "");
   const [corTampo, setCorTampo] = useState<string>(tampos[0]?.slug ?? "");
-  const [quantidade, setQuantidade] = useState(QUANTIDADE_INICIAL);
-  const qtdId = useId();
 
+  const nomeEstrutura = estruturas.find((c) => c.slug === corEstrutura)?.nome;
+  const nomeTampo = tampos.find((c) => c.slug === corTampo)?.nome;
+  const cores = [nomeEstrutura && `estrutura ${nomeEstrutura}`, nomeTampo && `tampo ${nomeTampo}`]
+    .filter(Boolean)
+    .join(", ");
   const whatsapp = whatsappUrl(
-    `Olá! Tenho uma dúvida sobre o item COD. ${produto.codigo} — ${produto.nome}.`,
+    `Olá! Vim pelo site e gostaria de um orçamento do produto ${produto.nome} (${produto.codigo})${cores && `, cor: ${cores}`}.`,
   );
 
   return (
@@ -77,34 +74,10 @@ export function ProductOptions({ produto, estruturas, tampos, resinas = [] }: Pr
         </div>
       )}
 
-      <div className="flex flex-col gap-xs">
-        <label htmlFor={qtdId} className="type-body-strong text-primary">
-          Quantidade
-        </label>
-        <QuantityStepper
-          id={qtdId}
-          value={quantidade}
-          onChange={setQuantidade}
-          label={`Quantidade de ${produto.nome}`}
-          className="self-start"
-        />
-      </div>
-
-      <div className="flex flex-col gap-xs pt-2xs">
-        <AddToQuoteButton
-          item={{
-            slug: produto.slug,
-            codigo: produto.codigo,
-            nome: produto.nome,
-            corEstrutura: estruturas.find((c) => c.slug === corEstrutura)?.nome,
-            corTampo: tampos.find((c) => c.slug === corTampo)?.nome,
-            quantidade,
-          }}
-        />
-        <Button variant="tertiary" fullWidth href={whatsapp ?? "/contato"}>
-          {whatsapp ? "Dúvida sobre este item? Falar no WhatsApp" : "Dúvida sobre este item? Falar com a equipe"}
-        </Button>
-      </div>
+      <Button fullWidth href={whatsapp ?? "/contato"}>
+        <WhatsAppIcon className="size-5" />
+        Pedir orçamento no WhatsApp
+      </Button>
     </div>
   );
 }
