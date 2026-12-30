@@ -52,6 +52,10 @@ export function SmoothScroll() {
     };
     // Clique em link interno: grava já e congela o registro até a nova rota assumir (evita gravar o 0 do reset).
     const aoClicar = (e: MouseEvent) => {
+      // Âncora: acerta a posição do Lenis com a real antes de ele calcular o destino (senão para no lugar errado).
+      if ((e.target as Element | null)?.closest?.("a[href*='#']")) {
+        lenisRef.current?.scrollTo(window.scrollY, { immediate: true, force: true });
+      }
       if ((e.target as Element | null)?.closest?.("a[href^='/']")) {
         gravar(true);
         travado = true;

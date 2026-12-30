@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CAPS } from "@/components/home/EditorialTitle";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
@@ -78,7 +77,8 @@ export function FinalCta() {
                 </a>
               </Magnetic>
 
-              <Link
+              {/* <a> comum: recarrega a lista sem filtros e para nela, mesmo já estando em /produtos. */}
+              <a
                 href={encerramento.ctaCatalogo.href}
                 className={cn(
                   BOTAO,
@@ -86,7 +86,7 @@ export function FinalCta() {
                 )}
               >
                 {encerramento.ctaCatalogo.label}
-              </Link>
+              </a>
             </div>
           </Reveal>
         </Container>

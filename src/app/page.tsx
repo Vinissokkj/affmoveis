@@ -216,9 +216,10 @@ export default function HomePage() {
                   <span className="sr-only"> (abre em nova aba)</span>
                 </a>
               </Magnetic>
-              <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}>
+              {/* <a> comum: recarrega a lista sem filtros e para nela, mesmo já estando em /produtos. */}
+              <a href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}>
                 {encerramento.ctaCatalogo.label}
-              </Link>
+              </a>
             </div>
           </Reveal>
         </Container>

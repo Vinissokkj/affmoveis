@@ -21,7 +21,7 @@ const MINI_B = { slug: "aff-08-conjunto-cirandinha", recorte: "/images/home/hero
 
 const MICRO = "text-[11px] font-semibold tracking-[0.14em] uppercase text-brand-deep/80";
 
-function BotaoPdf({ className }: { className?: string }) {
+export function BotaoPdf({ className }: { className?: string }) {
   return (
     <a
       href={empresa.catalogoPdf}

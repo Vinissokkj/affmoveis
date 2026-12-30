@@ -210,6 +210,6 @@ export const homeEditorial = {
     eyebrow: "Atendimento e cotações",
     titulo: ctaFinal.titulo,
     texto: "Diga quais modelos você precisa no WhatsApp e receba a proposta da nossa equipe.",
-    ctaCatalogo: { label: "Ver catálogo completo", href: "/produtos" },
+    ctaCatalogo: { label: "Ver catálogo completo", href: "/produtos#catalogo-grade" },
   },
 };
