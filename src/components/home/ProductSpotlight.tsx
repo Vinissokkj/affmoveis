@@ -183,7 +183,7 @@ export function ProductSpotlight({
             </div>
           </div>
 
-          {/* Painel direito: apresentação (h1 da página) e chamadas para orçamento e catálogo */}
+          {/* Painel direito: apresentação (h1 da página) e chamada para o catálogo */}
           <div className="relative flex flex-col justify-center gap-lg overflow-hidden border-t border-dashed border-cream bg-linear-to-b from-sky to-page to-65% py-2xl text-primary lg:border-t-0 lg:py-3xl lg:pl-2xl">
             <p className="relative z-10 flex items-center gap-sm text-xs font-semibold uppercase leading-snug tracking-[0.06em] text-link">
               <span aria-hidden="true" className="block h-1 w-6 shrink-0 bg-accent" />
@@ -207,12 +207,6 @@ export function ProductSpotlight({
             </p>
 
             <div className="relative z-10 flex flex-col items-stretch gap-sm border-t border-dashed border-cream pt-lg sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
-              <Link
-                href={painel.ctaOrcamento.href}
-                className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-transparent bg-action px-xl py-sm text-center text-sm font-semibold text-on-action [--btn-fill:var(--color-bg-action-hover)] [--btn-fill-text:var(--color-text-on-action)]"
-              >
-                {painel.ctaOrcamento.label}
-              </Link>
               <Link
                 href={painel.ctaCatalogo.href}
                 className="hm-btn inline-flex min-h-12 items-center justify-center rounded-md border border-brand bg-page px-xl py-sm text-center text-sm font-semibold text-brand [--btn-fill:var(--color-bg-brand)] [--btn-fill-text:var(--color-text-on-brand)]"

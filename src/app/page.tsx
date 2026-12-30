@@ -13,6 +13,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal, WordReveal } from "@/components/motion/Reveal";
 import { ScrollZoomMedia } from "@/components/motion/ScrollZoomMedia";
 import { Container } from "@/components/ui/Container";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { comoFunciona, ctaFinal, homeEditorial } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -204,38 +205,20 @@ export default function HomePage() {
 
             <div className="flex w-full flex-col items-stretch justify-center gap-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-md">
               <Magnetic className="w-full sm:w-auto">
-                <Link href={ctaFinal.ctaPrimario.href} className={cn(BOTAO, BOTAO_ESCURO, "hm-shine w-full sm:w-auto")}>
-                  {ctaFinal.ctaPrimario.label}
-                </Link>
+                <a
+                  href={whatsappHref ?? "/contato"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cn(BOTAO, BOTAO_ESCURO, "hm-shine w-full gap-sm sm:w-auto")}
+                >
+                  <WhatsAppIcon className="size-5" />
+                  <span>{ctaFinal.ctaWhatsapp.label}</span>
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
               </Magnetic>
               <Link href={encerramento.ctaCatalogo.href} className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}>
                 {encerramento.ctaCatalogo.label}
               </Link>
-              {whatsappHref && (
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(BOTAO, BOTAO_ESCURO_CONTORNO, "w-full sm:w-auto")}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    aria-hidden="true"
-                    className="size-4"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M3 20l1.4-3.8A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-12.7 7.4L3 20z"
-                    />
-                  </svg>
-                  <span>{ctaFinal.ctaWhatsapp.label}</span>
-                  <span className="sr-only"> (abre em nova aba)</span>
-                </a>
-              )}
             </div>
           </Reveal>
         </Container>

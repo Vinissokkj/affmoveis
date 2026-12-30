@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
-import type { NavLink } from "@/content/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
+import { contato, type NavLink } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { EVENTO_IR_AMBIENTE } from "@/lib/eventos";
-import { useItensOrcamento } from "@/lib/orcamento";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 /**
  * Parte interativa do Header: menu principal com sublinhado animado,
- * botão "Orçamento (n)" com preenchimento animado (.hm-btn) e drawer mobile editorial.
+ * botão do WhatsApp comercial e drawer mobile editorial.
  */
 export type MainNavProps = {
   links: NavLink[];
@@ -24,7 +24,6 @@ function isActive(pathname: string, href: string) {
 
 export function MainNav({ links }: MainNavProps) {
   const pathname = usePathname();
-  const quoteCount = useItensOrcamento().length;
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -48,8 +47,6 @@ export function MainNav({ links }: MainNavProps) {
       document.removeEventListener("keydown", onKey);
     };
   }, [open]);
-
-  const quoteLabel = `Meu orçamento: ${quoteCount} ${quoteCount === 1 ? "item" : "itens"}`;
 
   const onLinkClick = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
@@ -87,15 +84,22 @@ export function MainNav({ links }: MainNavProps) {
         </ul>
       </nav>
 
-      <Button
-        href="/orcamento"
-        variant="tertiary"
-        aria-label={quoteLabel}
-        className="site-quote-btn hm-btn shrink-0 rounded-sm border border-brand bg-brand px-md py-xs text-sm font-semibold text-on-brand [--btn-fill:var(--color-bg-action)] [--btn-fill-text:var(--color-text-on-action)]"
+      <a
+        href={whatsappUrl("Olá! Vim pelo site e gostaria de um orçamento.") ?? "/contato"}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="site-whatsapp-btn inline-flex min-h-11 shrink-0 items-center gap-xs rounded-md bg-brand px-sm py-2xs text-on-brand hover:bg-brand-deep sm:gap-sm sm:pr-md"
       >
-        <span className="hidden sm:inline">Orçamento ({quoteCount})</span>
-        <span className="sm:hidden">Orç. ({quoteCount})</span>
-      </Button>
+        <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-whatsapp sm:size-9">
+          <WhatsAppIcon className="size-4 sm:size-5" />
+        </span>
+        <span className="text-sm font-semibold sm:hidden">WhatsApp</span>
+        <span className="hidden flex-col leading-tight sm:flex">
+          <span className="text-base font-semibold whitespace-nowrap tabular-nums">{contato.whatsapps[0].numero}</span>
+          <span className="text-xs font-medium">Peça seu orçamento</span>
+        </span>
+        <span className="sr-only"> (abre o WhatsApp em nova aba)</span>
+      </a>
 
       {/* Menu mobile/tablet */}
       <button

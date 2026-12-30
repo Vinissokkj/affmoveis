@@ -197,7 +197,7 @@ export function CatalogoHero() {
           {/* Chamada no canto inferior direito (lg) */}
           <div className="absolute right-0 bottom-0 z-10 hidden flex-col items-end gap-sm text-right lg:flex">
             <p className={cn(classeSerifItalica, "max-w-[12rem] text-[1.6rem] leading-[1.1] text-brand-deep italic")}>
-              Escolha o modelo, monte o seu orçamento.
+              Escolha o modelo e peça o seu orçamento.
             </p>
             <div className="flex flex-wrap items-center justify-end gap-sm">
               <a

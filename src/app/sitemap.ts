@@ -4,7 +4,6 @@ import { siteUrl } from "@/lib/seo";
 
 /**
  * sitemap.xml — só páginas públicas que já existem.
- * /orcamento e /orcamento/enviado (dados do usuário) ficam de fora.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

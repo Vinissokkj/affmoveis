@@ -3,14 +3,12 @@
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { AdicionarOrcamento } from "@/components/product/AdicionarOrcamento";
 import { produtoHref, type Produto } from "@/content/products";
 import { cn } from "@/lib/cn";
 
 /**
  * ProductCard editorial: tile suave em degradê sky com a foto flutuando, código em pílula,
- * nome abaixo. Link esticado sobre o card (::after) e botão de orçamento acima dele,
- * sem aninhar <button> dentro de <a>. No hover: elevação, zoom e botão deslizando.
+ * nome abaixo. O link é esticado sobre o card inteiro (::after). No hover: elevação e zoom.
  */
 export type ProductCardProps = {
   produto: Produto;
@@ -69,9 +67,6 @@ export function ProductCard({
             Foto em preparo
           </span>
         )}
-        <div className="absolute inset-x-sm bottom-sm z-20 flex justify-center transition-all duration-300 [@media(hover:hover)]:translate-y-3 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
-          <AdicionarOrcamento produto={produto} />
-        </div>
       </div>
 
       <div className="flex items-start justify-between gap-sm px-xs">

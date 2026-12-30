@@ -10,7 +10,6 @@ export const hero = {
   titulo: "Mobiliário escolar fabricado para durar gerações de alunos.",
   texto: `Indústria própria. Atendemos secretarias de educação, escolas e órgãos públicos com conjuntos escolares padronizados.`,
   imagemLegenda: "Fotos: cadeira com prancheta regulável em resina AFF 03 e cadeira universitária com prancheta em resina AFF 18",
-  ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaSecundario: { label: "Baixar catálogo (PDF)" },
 };
 
@@ -37,15 +36,14 @@ export const comoFunciona = {
   eyebrow: "Como funciona",
   titulo: "Orçamento em três passos",
   passos: [
-    { titulo: "Escolha os itens", texto: "Monte sua lista no catálogo, com quantidades e cores." },
-    { titulo: "Informe seus dados", texto: "Nome, empresa, telefone e e-mail." },
+    { titulo: "Escolha os modelos", texto: "Veja no catálogo os produtos, as medidas e as cores." },
+    { titulo: "Chame no WhatsApp", texto: "Diga os modelos, as quantidades e a cidade de entrega." },
     { titulo: "Receba a proposta", texto: "Nossa equipe responde em até 1 hora no horário de atendimento." },
   ],
 };
 
 export const ctaFinal = {
   titulo: "Precisa de uma cotação para sua escola ou secretaria?",
-  ctaPrimario: { label: "Solicitar orçamento", href: "/orcamento" },
   ctaWhatsapp: { label: "Falar no WhatsApp" },
 };
 
@@ -145,7 +143,6 @@ export const homeEditorial = {
       eyebrow: hero.eyebrow,
       titulo: { antes: "Mobiliário escolar", italico: "feito para", depois: "durar gerações" },
       texto: hero.texto,
-      ctaOrcamento: hero.ctaPrimario,
       ctaCatalogo: { label: "Ver catálogo", href: "/produtos" },
     },
   },
@@ -212,7 +209,7 @@ export const homeEditorial = {
   encerramento: {
     eyebrow: "Atendimento e cotações",
     titulo: ctaFinal.titulo,
-    texto: "Envie sua lista de modelos e receba a proposta da nossa equipe.",
+    texto: "Diga quais modelos você precisa no WhatsApp e receba a proposta da nossa equipe.",
     ctaCatalogo: { label: "Ver catálogo completo", href: "/produtos" },
   },
 };
