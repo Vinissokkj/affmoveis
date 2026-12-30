@@ -97,8 +97,8 @@ export const rodape: FooterColumn[] = [
   {
     titulo: "Contato",
     itens: [
-      { label: contato.telefones.join(" · ") },
       ...contato.whatsapps.map((n) => ({ label: `WhatsApp: ${n}` })),
+      ...contato.telefones.map((n) => ({ label: `Telefone: ${n}` })),
       { label: exibir(contato.email) },
       { label: empresa.instagram },
     ],
